@@ -18,7 +18,7 @@ export default function AdminSidebar({ session, logoUrl }: AdminSidebarProps) {
     const [imageError, setImageError] = useState(false);
     const pathname = usePathname();
 
-    // Close sidebar on navigation (mobile)
+    // Close sidebar on navigation (mobili)
     useEffect(() => {
         setIsOpen(false);
     }, [pathname]);

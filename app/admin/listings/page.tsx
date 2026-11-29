@@ -660,19 +660,27 @@ export default function AdminListingsPage() {
 
                       return (
                         <div key={room.id} className={`rounded-2xl border p-4 flex flex-col gap-2 ${cardStyle}`}>
-                          {editingRoom?.id === room.id ? (
+                          {editingRoom && editingRoom.id === room.id ? (
                             <div className="space-y-2">
                               <input
                                 type="text"
                                 value={editingRoom.roomNumber}
-                                onChange={(e) => setEditingRoom({ ...editingRoom, roomNumber: e.target.value })}
+                                onChange={(e) =>
+                                  setEditingRoom((prev) =>
+                                    prev ? { ...prev, roomNumber: e.target.value } : null
+                                  )
+                                }
                                 className="w-full bg-black/50 border border-white/20 rounded-lg px-2.5 py-1 text-xs text-white"
                               />
                               <input
                                 type="text"
                                 placeholder="Note/label"
                                 value={editingRoom.label}
-                                onChange={(e) => setEditingRoom({ ...editingRoom, label: e.target.value })}
+                                onChange={(e) =>
+                                  setEditingRoom((prev) =>
+                                    prev ? { ...prev, label: e.target.value } : null
+                                  )
+                                }
                                 className="w-full bg-black/50 border border-white/20 rounded-lg px-2.5 py-1 text-xs text-white"
                               />
                               <div className="flex gap-1.5">

@@ -11,7 +11,10 @@ export async function GET(request: Request) {
 
     const listings = await prisma.listing.findMany({
       where: isAdmin ? undefined : { isPublished: true },
-      include: { house: true },
+      include: {
+        house: true,
+        rooms: { orderBy: { roomNumber: "asc" } },
+      },
       orderBy: { createdAt: "desc" },
     });
 

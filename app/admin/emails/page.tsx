@@ -1,7 +1,13 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { Save } from "lucide-react";
+import { Save, AlertTriangle, CheckCircle2, Sparkles } from "lucide-react";
+
+const DEFAULT_HOUSE_RULES = `1. Maintain cleanliness in shared spaces, kitchens, and restrooms at all times.
+2. Quiet hours are observed from 10:00 PM to 6:00 AM daily.
+3. No smoking, illegal substances, or unauthorized overnight visitors inside the hostel premises.
+4. Keep your room/bed space secure and conserve electricity by turning off appliances when not in use.
+5. Rent renewals must be completed on or before your due date to avoid late penalties.`;
 
 const emailSettings = [
   { key: "notification_email", label: "Admin Notification Target Email", type: "text" },
@@ -29,7 +35,9 @@ export default function AdminEmailsPage() {
     setSaving(true);
     setSaved(false);
 
-    const settingsArray = Object.entries(settings).map(([key, value]) => ({ key, value }));
+    const settingsArray = Object.entries(settings)
+      .filter(([key]) => !key.startsWith("_"))
+      .map(([key, value]) => ({ key, value }));
 
     await fetch("/api/settings", {
       method: "POST",
@@ -45,17 +53,19 @@ export default function AdminEmailsPage() {
   if (loading) {
     return (
       <div>
-        <h1 className="font-display text-3xl text-white mb-8">Mailing & Emails</h1>
+        <h1 className="font-display text-3xl text-white mb-8">Mailing &amp; Emails</h1>
         <div className="glass p-10 text-center text-gray-500">Loading templates...</div>
       </div>
     );
   }
 
+  const smtpConfigured = settings._smtpConfigured === "true";
+
   return (
     <div>
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 gap-4">
         <div>
-          <h1 className="font-display text-3xl text-white">Mailing & Emails</h1>
+          <h1 className="font-display text-3xl text-white">Mailing &amp; Emails</h1>
           <p className="text-[#b1b1ba] text-sm mt-1">Manage email targets, automated message templates, and communications.</p>
         </div>
         <button onClick={handleSave} disabled={saving}
@@ -63,6 +73,23 @@ export default function AdminEmailsPage() {
           <Save size={16} /> {saving ? "Saving..." : "Save Templates"}
         </button>
       </div>
+
+      {!smtpConfigured ? (
+        <div className="bg-amber-500/10 border border-amber-500/30 text-amber-200 p-4 rounded-xl mb-6 flex items-start gap-3">
+          <AlertTriangle size={20} className="text-amber-400 shrink-0 mt-0.5" />
+          <div className="text-sm">
+            <p className="font-bold text-amber-300">SMTP Email Credentials Are Not Configured</p>
+            <p className="text-xs text-amber-200/80 mt-1">
+              <code>SMTP_HOST</code>, <code>SMTP_USER</code>, and <code>SMTP_PASSWORD</code> are currently empty in your deployment environment variables. Welcome messages, house rules, and reminder emails will not send until those Vercel/<code>.env</code> credentials are set.
+            </p>
+          </div>
+        </div>
+      ) : (
+        <div className="bg-green-500/10 border border-green-500/20 text-green-300 p-4 rounded-xl mb-6 flex items-center gap-3 text-sm">
+          <CheckCircle2 size={18} className="text-green-400 shrink-0" />
+          <span>SMTP server is configured and ready to deliver welcome &amp; house rules emails.</span>
+        </div>
+      )}
 
       {saved && (
         <div className="bg-green-500/10 border border-green-500/30 text-green-400 p-4 rounded-xl mb-6 text-sm text-center font-bold animate-in fade-in slide-in-from-top-4">
@@ -73,7 +100,18 @@ export default function AdminEmailsPage() {
       <div className="glass p-6 md:p-8 space-y-8">
         {emailSettings.map((s) => (
           <div key={s.key} className="pb-6 border-b border-[rgba(255,255,255,0.05)] last:border-0 last:pb-0">
-            <label className="block text-sm font-bold mb-2 text-white">{s.label}</label>
+            <div className="flex items-center justify-between gap-3 mb-2">
+              <label className="block text-sm font-bold text-white">{s.label}</label>
+              {s.key === "house_rules" && !settings[s.key] && (
+                <button
+                  type="button"
+                  onClick={() => setSettings({ ...settings, house_rules: DEFAULT_HOUSE_RULES })}
+                  className="text-xs px-3 py-1 rounded-full bg-[#ff7a1a]/15 text-[#ff7a1a] border border-[#ff7a1a]/30 hover:bg-[#ff7a1a]/25 transition flex items-center gap-1 font-semibold"
+                >
+                  <Sparkles size={12} /> Insert Default House Rules
+                </button>
+              )}
+            </div>
             {s.type === "textarea" ? (
               <textarea
                 value={settings[s.key] || ""}

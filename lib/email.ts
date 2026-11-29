@@ -12,6 +12,16 @@ interface EmailOptions {
   replyTo?: string;
 }
 
+export function isSmtpConfigured(): boolean {
+  return Boolean(process.env.SMTP_HOST && process.env.SMTP_USER && process.env.SMTP_PASSWORD);
+}
+
+export const DEFAULT_HOUSE_RULES = `1. Maintain cleanliness in shared spaces, kitchens, and restrooms at all times.
+2. Quiet hours are observed from 10:00 PM to 6:00 AM daily.
+3. No smoking, illegal substances, or unauthorized overnight visitors inside the hostel premises.
+4. Keep your room/bed space secure and conserve electricity by turning off appliances when not in use.
+5. Rent renewals must be completed on or before your due date to avoid late penalties.`;
+
 export async function sendEmail({ to, subject, html, type = "general", replyTo }: EmailOptions) {
   const host = process.env.SMTP_HOST;
   const port = process.env.SMTP_PORT;
@@ -34,11 +44,11 @@ export async function sendEmail({ to, subject, html, type = "general", replyTo }
 
     const whatsappSetting = await prisma.setting.findUnique({ where: { key: "whatsapp_number" } });
     const whatsappNumber = whatsappSetting?.value || "+234 814 541 6775";
-    const whatsappLink = `https://wa.me/${whatsappNumber.replace(/\\D/g, '')}`;
+    const whatsappLink = `https://wa.me/${whatsappNumber.replace(/\D/g, '')}`;
 
     const finalHtml = html
-      .replace(/\\{\\{WHATSAPP_NUMBER\\}\\}/g, whatsappNumber)
-      .replace(/\\{\\{WHATSAPP_LINK\\}\\}/g, whatsappLink);
+      .replace(/\{\{WHATSAPP_NUMBER\}\}/g, whatsappNumber)
+      .replace(/\{\{WHATSAPP_LINK\}\}/g, whatsappLink);
 
     await transporter.sendMail({ from, to, subject, html: finalHtml, replyTo });
     console.log(`[Email] Sent "${subject}" to ${to}`);

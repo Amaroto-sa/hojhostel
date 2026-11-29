@@ -4,66 +4,99 @@ import { redirect } from "next/navigation";
 import { prisma } from "@/lib/prisma";
 import BroadcastClient from "./BroadcastClient";
 
+export const dynamic = "force-dynamic";
+
 export default async function BroadcastPage() {
-    const session = await getServerSession(authOptions);
+  const session = await getServerSession(authOptions);
 
-    if (!session || (session.user.role !== "ADMIN" && session.user.role !== "SUPER_ADMIN")) {
-        redirect("/login");
-    }
+  if (!session || (session.user.role !== "ADMIN" && session.user.role !== "SUPER_ADMIN")) {
+    redirect("/login");
+  }
 
-    // Fetch broadcast history
-    const broadcasts = await prisma.broadcast.findMany({
-        orderBy: { createdAt: "desc" },
-        include: {
-            _count: {
-                select: { recipients: true }
-            },
-            recipients: {
-                select: {
-                    status: true
-                }
-            }
-        },
-        take: 20 // Get last 20 broadcasts
+  const [
+    broadcasts,
+    activeCount,
+    checkedOutCount,
+    overdueCount,
+    allResidentsCount,
+    bookingsCount,
+    templateSetting,
+  ] = await Promise.all([
+    prisma.broadcast.findMany({
+      orderBy: { createdAt: "desc" },
+      include: {
+        _count: { select: { recipients: true } },
+        recipients: { select: { status: true, error: true, phone: true } },
+      },
+      take: 25,
+    }),
+    prisma.resident.count({ where: { status: "ACTIVE" } }),
+    prisma.resident.count({ where: { status: { in: ["MOVED_OUT", "INACTIVE"] } } }),
+    prisma.resident.count({ where: { status: "OVERDUE" } }),
+    prisma.resident.count(),
+    prisma.booking.count(),
+    prisma.setting.findUnique({ where: { key: "whatsapp_broadcast_template" } }),
+  ]);
+
+  const formattedHistory = broadcasts.map((b) => {
+    let sent = 0;
+    let delivered = 0;
+    let read = 0;
+    let failed = 0;
+    const errors: { phone: string; error: string }[] = [];
+
+    b.recipients.forEach((r) => {
+      if (r.status === "SENT") sent++;
+      if (r.status === "DELIVERED") delivered++;
+      if (r.status === "READ") read++;
+      if (r.status === "FAILED") {
+        failed++;
+        if (r.error && errors.length < 5) {
+          errors.push({ phone: r.phone, error: r.error });
+        }
+      }
     });
 
-    // Format the data for the client
-    const formattedHistory = broadcasts.map(b => {
-        let sent = 0;
-        let delivered = 0;
-        let read = 0;
-        let failed = 0;
+    sent = sent + delivered + read;
 
-        b.recipients.forEach(r => {
-            if (r.status === "SENT") sent++;
-            if (r.status === "DELIVERED") delivered++;
-            if (r.status === "READ") read++;
-            if (r.status === "FAILED") failed++;
-        });
+    return {
+      id: b.id,
+      message: b.message,
+      templateName: b.templateName,
+      type: b.type,
+      status: b.status,
+      createdAt: b.createdAt.toISOString(),
+      totalRecipients: b._count.recipients,
+      stats: { sent, delivered, read, failed },
+      errors,
+    };
+  });
 
-        // Delivered and Read imply it was Sent
-        sent = sent + delivered + read;
+  const activeTemplateName =
+    templateSetting?.value?.trim() ||
+    process.env.WHATSAPP_BROADCAST_TEMPLATE ||
+    "appointment_reminder";
 
-        return {
-            id: b.id,
-            message: b.message,
-            templateName: b.templateName,
-            type: b.type,
-            status: b.status,
-            createdAt: b.createdAt.toISOString(),
-            totalRecipients: b._count.recipients,
-            stats: { sent, delivered, read, failed }
-        };
-    });
+  return (
+    <div className="p-4 md:p-8 w-full max-w-7xl mx-auto">
+      <div className="mb-8">
+        <h1 className="text-3xl font-display font-bold text-white mb-2">WhatsApp Broadcasts</h1>
+        <p className="text-[#b1b1ba]">
+          Send announcements directly to residents&apos; WhatsApp numbers — works even if they haven&apos;t messaged you first.
+        </p>
+      </div>
 
-    return (
-        <div className="p-4 md:p-8 w-full max-w-7xl mx-auto">
-            <div className="mb-8">
-                <h1 className="text-3xl font-display font-bold text-white mb-2">WhatsApp Broadcasts</h1>
-                <p className="text-[#b1b1ba]">Send announcements and track delivery to your residents.</p>
-            </div>
-
-            <BroadcastClient initialHistory={formattedHistory} />
-        </div>
-    );
+      <BroadcastClient
+        initialHistory={formattedHistory}
+        audienceCounts={{
+          activeCount,
+          checkedOutCount,
+          overdueCount,
+          allResidentsCount,
+          bookingsCount,
+        }}
+        defaultTemplateName={activeTemplateName}
+      />
+    </div>
+  );
 }

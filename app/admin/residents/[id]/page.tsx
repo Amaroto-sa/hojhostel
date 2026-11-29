@@ -37,7 +37,14 @@ export default async function ResidentDetailPage({ params }: { params: { id: str
         ACTIVE: "text-green-400 bg-green-500/10",
         INACTIVE: "text-gray-400 bg-gray-500/10",
         OVERDUE: "text-red-400 bg-red-500/10",
-        MOVED_OUT: "text-orange-400 bg-orange-500/10",
+        MOVED_OUT: "text-blue-400 bg-blue-500/10",
+    };
+
+    const statusLabels: Record<string, string> = {
+        ACTIVE: "ACTIVE RESIDENT",
+        INACTIVE: "INACTIVE",
+        OVERDUE: "OVERDUE",
+        MOVED_OUT: "CHECKED OUT",
     };
 
     return (
@@ -61,7 +68,7 @@ export default async function ResidentDetailPage({ params }: { params: { id: str
                         </div>
                         <h2 className="text-xl font-bold text-white mb-1">{resident.name}</h2>
                         <span className={`px-3 py-1 rounded-full text-xs font-bold inline-block mb-4 ${statusColors[resident.status]}`}>
-                            {resident.status.replace("_", " ")}
+                            {statusLabels[resident.status] || resident.status.replace("_", " ")}
                         </span>
 
                         <div className="space-y-3 text-sm border-t border-white/10 pt-4 mt-2">

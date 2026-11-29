@@ -16,6 +16,9 @@ export default async function AdminDashboardOverview() {
   let recentInquiries: any[] = [];
   let upcomingRenewals: any[] = [];
   let expectedCheckins: any[] = [];
+  let occupiedRooms = 0;
+  let vacantRooms = 0;
+  let referralBreakdown: { source: string; count: number }[] = [];
 
   try {
     totalListings = await prisma.listing.count();
@@ -28,6 +31,27 @@ export default async function AdminDashboardOverview() {
     totalResidents = await prisma.resident.count({
       where: { status: "ACTIVE" },
     });
+
+    [occupiedRooms, vacantRooms] = await Promise.all([
+      prisma.room.count({ where: { status: "OCCUPIED" } }),
+      prisma.room.count({ where: { status: "VACANT" } }),
+    ]);
+
+    const refBookings = await prisma.booking.findMany({
+      where: { referralSource: { not: null } },
+      select: { referralSource: true },
+    });
+    const refMap = new Map<string, number>();
+    refBookings.forEach((b) => {
+      if (b.referralSource) {
+        const key = b.referralSource.split(":")[0].trim();
+        refMap.set(key, (refMap.get(key) || 0) + 1);
+      }
+    });
+    referralBreakdown = Array.from(refMap.entries())
+      .map(([source, count]) => ({ source, count }))
+      .sort((a, b) => b.count - a.count)
+      .slice(0, 6);
 
     pendingComplaints =
       (await prisma.complaint.count({ where: { status: "OPEN" } })) +
@@ -136,6 +160,59 @@ export default async function AdminDashboardOverview() {
           description="New contact msgs"
           alert={unreadInquiries > 0}
         />
+      </div>
+
+      {/* Quick Operational Bar: Green/Red Room Status + Referral Channels + QR Shortcut */}
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 mb-8">
+        <div className="glass p-5 flex items-center justify-between">
+          <div>
+            <p className="text-xs text-gray-400 uppercase tracking-wider font-bold mb-2">Room Status Map</p>
+            <div className="flex items-center gap-3">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-green-500/15 border border-green-500/30 text-green-400 text-xs font-bold">
+                <span className="w-2 h-2 rounded-full bg-green-400"></span> {occupiedRooms} Occupied
+              </span>
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-500/15 border border-red-500/30 text-red-400 text-xs font-bold">
+                <span className="w-2 h-2 rounded-full bg-red-400"></span> {vacantRooms} Vacant
+              </span>
+            </div>
+          </div>
+          <Link href="/admin/listings" className="text-xs font-bold text-[#ff7a1a] hover:underline">
+            Room Map →
+          </Link>
+        </div>
+
+        <div className="glass p-5">
+          <div className="flex items-center justify-between mb-2">
+            <p className="text-xs text-gray-400 uppercase tracking-wider font-bold">How Guests Found Us</p>
+            <Link href="/admin/bookings" className="text-xs text-[#ff7a1a] hover:underline">Bookings</Link>
+          </div>
+          {referralBreakdown.length > 0 ? (
+            <div className="flex flex-wrap gap-1.5">
+              {referralBreakdown.map((item) => (
+                <span key={item.source} className="text-xs px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-gray-200">
+                  {item.source}: <strong className="text-[#ff7a1a]">{item.count}</strong>
+                </span>
+              ))}
+            </div>
+          ) : (
+            <p className="text-xs text-gray-500">Referral stats appear as new bookings arrive.</p>
+          )}
+        </div>
+
+        <div className="glass p-5 flex items-center justify-between gap-3">
+          <div>
+            <p className="text-xs text-gray-400 uppercase tracking-wider font-bold mb-1">Reception Express Tools</p>
+            <p className="text-xs text-[#b1b1ba]">Print QR Check-In Poster or Send Broadcast</p>
+          </div>
+          <div className="flex gap-2 shrink-0">
+            <Link href="/admin/qr" className="px-3.5 py-2 rounded-xl bg-[#ff7a1a] text-[#111] text-xs font-bold">
+              QR Poster
+            </Link>
+            <Link href="/admin/broadcast" className="px-3.5 py-2 rounded-xl bg-white/10 text-white text-xs font-bold">
+              Broadcast
+            </Link>
+          </div>
+        </div>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">

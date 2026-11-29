@@ -14,6 +14,10 @@ export const loginSchema = z.object({
 
 export const bookingSchema = z.object({
   listingId: z.string().min(1, "Please select an accommodation"),
+  roomId: z.string().optional(),
+  bookingType: z.enum(["NEW", "RENEWAL"]).optional().default("NEW"),
+  existingResidentId: z.string().optional(),
+  referralSource: z.string().optional(),
   checkInDate: z.string().min(1, "Please select a check-in date"),
   duration: z.enum(["DAILY", "WEEKLY", "MONTHLY"]),
   durationCount: z.number().min(1, "Duration must be at least 1"),
@@ -21,10 +25,11 @@ export const bookingSchema = z.object({
   residentPhone: z.string().min(7, "Please enter a valid phone number"),
   residentEmail: z.string().email("Please enter a valid email address"),
   residentAddress: z.string().optional(),
-  emergencyContact: z.string().min(7, "Please enter an emergency contact number"),
-  emergencyRel: z.string().min(2, "Please specify relationship"),
+  emergencyContact: z.string().optional(),
+  emergencyRel: z.string().optional(),
   notes: z.string().optional(),
-  idDocumentUrl: z.string().min(1, "Please upload a valid identification document"),
+  idDocumentUrl: z.string().optional(),
+  reuseStoredId: z.boolean().optional(),
 });
 
 export const listingSchema = z.object({
@@ -50,6 +55,7 @@ export const residentSchema = z.object({
   customerProfileId: z.string().min(1),
   bookingId: z.string().optional(),
   listingId: z.string().min(1, "Please select a listing"),
+  roomId: z.string().optional(),
   name: z.string().min(2, "Name is required"),
   phone: z.string().min(7, "Phone is required"),
   address: z.string().optional(),

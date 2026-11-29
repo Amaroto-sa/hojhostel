@@ -15,14 +15,16 @@ export async function GET() {
     const residents = await prisma.resident.findMany({
       include: {
         listing: { include: { house: true } },
+        room: true,
         booking: true,
         customerProfile: { include: { user: { select: { name: true, email: true } } } },
+        _count: { select: { renewals: true } },
       },
       orderBy: { createdAt: "desc" },
     });
 
     return NextResponse.json(residents);
-  } catch (error) {
+  } catch {
     return NextResponse.json({ error: "Internal server error" }, { status: 500 });
   }
 }
@@ -50,6 +52,7 @@ export async function POST(request: Request) {
         customerProfileId: data.customerProfileId,
         bookingId: data.bookingId || null,
         listingId: data.listingId,
+        roomId: data.roomId || null,
         name: data.name,
         phone: data.phone,
         address: data.address || null,
@@ -64,11 +67,17 @@ export async function POST(request: Request) {
       },
     });
 
-    // Update listing occupancy
     await prisma.listing.update({
       where: { id: data.listingId },
       data: { occupied: { increment: 1 } },
     });
+
+    if (data.roomId) {
+      await prisma.room.update({
+        where: { id: data.roomId },
+        data: { status: "OCCUPIED" },
+      });
+    }
 
     return NextResponse.json(resident, { status: 201 });
   } catch (error) {

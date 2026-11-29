@@ -66,6 +66,9 @@ export default async function Home() {
               <Link href="/availability" className="inline-flex items-center justify-center px-6 py-3.5 rounded-full font-extrabold transition-transform hover:-translate-y-0.5 bg-gradient-to-br from-[#ff7a1a] to-[#ff9f5a] text-[#101010] shadow-[0_12px_30px_rgba(255,122,26,0.25)]">
                 Check Availability
               </Link>
+              <Link href="/book?mode=renew" className="inline-flex items-center justify-center px-6 py-3.5 rounded-full font-extrabold transition-transform hover:-translate-y-0.5 bg-[#ff7a1a]/15 border border-[#ff7a1a]/35 text-[#ffd2b0] hover:bg-[#ff7a1a]/25">
+                Extend / Renew Stay
+              </Link>
               <Link href={whatsappLink} target="_blank" className="inline-flex items-center justify-center px-6 py-3.5 rounded-full font-extrabold transition-transform hover:-translate-y-0.5 bg-white/5 border border-white/10 text-white">
                 Book via WhatsApp
               </Link>
@@ -309,17 +312,23 @@ export default async function Home() {
 
       {/* ── BOOKING / INQUIRY ── */}
       <section className="py-10" id="book">
-        <div className="glass p-8 md:p-10 bg-gradient-to-br from-[rgba(255,122,26,0.1)] to-[rgba(255,255,255,0.02)]">
+        <div className="glass p-8 md:p-10 bg-gradient-to-br from-[rgba(255,122,26,0.12)] via-[rgba(255,122,26,0.03)] to-[rgba(255,255,255,0.02)] border-[#ff7a1a]/25">
           <div className="flex flex-col md:flex-row items-center justify-between gap-6">
             <div>
-              <h2 className="font-display text-[clamp(1.6rem,3vw,2.4rem)] tracking-tight mb-3">Ready to book or make an inquiry?</h2>
+              <span className="inline-block text-xs font-bold uppercase tracking-widest text-[#ff7a1a] mb-2">
+                Instant Booking &amp; 3-Click Resident Renewal · 3% Loyalty VIP on 5+ Renewals
+              </span>
+              <h2 className="font-display text-[clamp(1.6rem,3vw,2.4rem)] tracking-tight mb-3">Ready to book or extend your stay?</h2>
               <p className="text-[#b1b1ba] max-w-xl leading-relaxed">
-                Submit a booking request through our online form, or reach out directly on WhatsApp for personalized assistance.
+                Submit a new booking request online, renew your current stay with automatic detail autofill, or chat with us on WhatsApp.
               </p>
             </div>
-            <div className="flex flex-col gap-3 shrink-0">
+            <div className="flex flex-col sm:flex-row md:flex-col gap-3 shrink-0">
               <Link href="/book" className="px-8 py-3.5 rounded-full bg-gradient-to-br from-[#ff7a1a] to-[#ff9f5a] text-[#111] font-bold shadow-[0_12px_30px_rgba(255,122,26,0.25)] text-center hover:-translate-y-0.5 transition-transform">
                 Book Online
+              </Link>
+              <Link href="/book?mode=renew" className="px-8 py-3.5 rounded-full bg-[#ff7a1a]/15 border border-[#ff7a1a]/30 text-[#ffd2b0] font-bold text-center hover:-translate-y-0.5 transition-transform">
+                Extend / Renew Stay
               </Link>
               <Link href={whatsappLink} target="_blank" className="px-8 py-3.5 rounded-full bg-white/5 border border-white/10 text-white font-bold text-center hover:-translate-y-0.5 transition-transform">
                 Book via WhatsApp

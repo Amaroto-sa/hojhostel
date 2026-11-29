@@ -3,8 +3,19 @@ import { getServerSession } from "next-auth/next";
 import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { bookingSchema } from "@/lib/validations";
-import { sendEmail, bookingSubmisionEmail, adminBookingNotificationEmail, sendTelegramNotification } from "@/lib/email";
+import {
+  sendEmail,
+  bookingSubmisionEmail,
+  adminBookingNotificationEmail,
+  sendTelegramNotification,
+} from "@/lib/email";
 import { isIpRateLimited } from "@/lib/rate-limit";
+import {
+  applyLoyaltyDiscount,
+  calculateStayPrice,
+  getResidentLoyaltyStats,
+  normalizeDigits,
+} from "@/lib/loyalty";
 
 export async function GET(request: Request) {
   try {
@@ -12,25 +23,25 @@ export async function GET(request: Request) {
     const { searchParams } = new URL(request.url);
     const status = searchParams.get("status");
 
-    // Admin: get all bookings
     if (session?.user?.role === "ADMIN" || session?.user?.role === "SUPER_ADMIN") {
       const bookings = await prisma.booking.findMany({
         where: status ? { status: status as any } : undefined,
         include: {
           user: { select: { name: true, email: true } },
           listing: { include: { house: true } },
+          room: true,
         },
         orderBy: { createdAt: "desc" },
       });
       return NextResponse.json(bookings);
     }
 
-    // Customer: get own bookings
     if (session?.user) {
       const bookings = await prisma.booking.findMany({
         where: { userId: session.user.id },
         include: {
           listing: { include: { house: true } },
+          room: true,
         },
         orderBy: { createdAt: "desc" },
       });
@@ -38,7 +49,7 @@ export async function GET(request: Request) {
     }
 
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-  } catch (error) {
+  } catch {
     return NextResponse.json({ error: "Internal server error" }, { status: 500 });
   }
 }
@@ -46,8 +57,11 @@ export async function GET(request: Request) {
 export async function POST(request: Request) {
   try {
     const ip = request.headers.get("x-forwarded-for") || "unknown";
-    if (isIpRateLimited(ip)) {
-      return NextResponse.json({ error: "Requests severely rate-limited. Please wait a minute before requesting another booking." }, { status: 429 });
+    if (isIpRateLimited(ip, 6, 60000)) {
+      return NextResponse.json(
+        { error: "Too many booking requests. Please wait a minute before trying again." },
+        { status: 429 }
+      );
     }
 
     const session = await getServerSession(authOptions);
@@ -55,10 +69,6 @@ export async function POST(request: Request) {
     // Check if guest booking is enabled
     const authSetting = await prisma.setting.findUnique({ where: { key: "enable_guest_booking" } });
     const isGuestAllowed = authSetting?.value === "true";
-
-    if (!session?.user && !isGuestAllowed) {
-      return NextResponse.json({ error: "Please sign in to submit a booking" }, { status: 401 });
-    }
 
     const body = await request.json();
     const validated = bookingSchema.safeParse(body);
@@ -72,7 +82,11 @@ export async function POST(request: Request) {
 
     const data = validated.data;
 
-    // Check listing exists and has capacity
+    // QR renewals / guest bookings can proceed when guest booking is allowed or user is signed in
+    if (!session?.user && !isGuestAllowed && data.bookingType !== "RENEWAL") {
+      return NextResponse.json({ error: "Please sign in to submit a booking" }, { status: 401 });
+    }
+
     const listing = await prisma.listing.findUnique({
       where: { id: data.listingId },
       include: { house: true },
@@ -82,56 +96,146 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "Listing not found" }, { status: 404 });
     }
 
-    if (listing.status === "OCCUPIED" || listing.occupied >= listing.capacity) {
+    // Resolve prior resident/booking records for returning-guest autofill & ID reuse
+    const phoneDigits = normalizeDigits(data.residentPhone).slice(-10);
+    const matchFilters: any[] = [];
+    if (data.residentEmail) {
+      matchFilters.push({ residentEmail: { equals: data.residentEmail.trim(), mode: "insensitive" } });
+    }
+    if (phoneDigits.length >= 7) {
+      matchFilters.push({ residentPhone: { endsWith: phoneDigits } });
+    }
+
+    let priorBookingWithId: any = null;
+    if (matchFilters.length > 0) {
+      priorBookingWithId = await prisma.booking.findFirst({
+        where: {
+          OR: matchFilters,
+          idDocumentUrl: { not: null },
+        },
+        orderBy: { createdAt: "desc" },
+      });
+    }
+
+    let existingResident: any = null;
+    if (data.existingResidentId) {
+      existingResident = await prisma.resident.findUnique({
+        where: { id: data.existingResidentId },
+        include: { booking: true },
+      });
+    } else if (phoneDigits.length >= 7 || data.residentEmail) {
+      existingResident = await prisma.resident.findFirst({
+        where: {
+          OR: [
+            ...(data.residentEmail
+              ? [{ email: { equals: data.residentEmail.trim(), mode: "insensitive" as const } }]
+              : []),
+            ...(phoneDigits.length >= 7 ? [{ phone: { endsWith: phoneDigits } }] : []),
+          ],
+        },
+        include: { booking: true },
+        orderBy: { createdAt: "desc" },
+      });
+    }
+
+    const isReturningVerified = Boolean(priorBookingWithId?.idDocumentUrl || existingResident?.booking?.idDocumentUrl);
+
+    // Enforce capacity check on NEW bookings (for RENEWAL of an existing stay in the same listing, allow extending)
+    const isExtendingSameListing =
+      data.bookingType === "RENEWAL" &&
+      existingResident &&
+      existingResident.listingId === data.listingId &&
+      (existingResident.status === "ACTIVE" || existingResident.status === "OVERDUE");
+
+    if (!isExtendingSameListing && (listing.status === "OCCUPIED" || listing.occupied >= listing.capacity)) {
       return NextResponse.json({ error: "This accommodation is fully occupied" }, { status: 400 });
     }
 
-    let totalPrice = listing.price * data.durationCount;
-    if (data.duration === "MONTHLY") {
-      totalPrice = listing.price * 4 * data.durationCount; // Approx 4 weeks per month
-    } else if (data.duration === "DAILY") {
-      totalPrice = (listing.price / 7) * data.durationCount;
+    // Resolve ID document (new upload or verified reuse)
+    const effectiveIdDocumentUrl =
+      (data.idDocumentUrl && data.idDocumentUrl.trim()) ||
+      existingResident?.booking?.idDocumentUrl ||
+      priorBookingWithId?.idDocumentUrl ||
+      null;
+
+    if (!effectiveIdDocumentUrl) {
+      return NextResponse.json(
+        { error: "Please upload a valid identification document (required for first-time bookings)." },
+        { status: 400 }
+      );
     }
 
-    // Antispam duplicate check removed to allow users to book multiple spaces seamlessly if desired.
+    // Resolve emergency contact (required for first-time guests, optional/autofilled for returning guests)
+    const effectiveEmergencyContact =
+      (data.emergencyContact && data.emergencyContact.trim()) ||
+      existingResident?.emergencyContact ||
+      priorBookingWithId?.emergencyContact ||
+      "";
+    const effectiveEmergencyRel =
+      (data.emergencyRel && data.emergencyRel.trim()) ||
+      existingResident?.emergencyRel ||
+      priorBookingWithId?.emergencyRel ||
+      "";
+
+    if (!isReturningVerified && (effectiveEmergencyContact.length < 7 || effectiveEmergencyRel.length < 2)) {
+      return NextResponse.json(
+        { error: "Please provide a valid emergency contact number and relationship." },
+        { status: 400 }
+      );
+    }
+
+    // Compute price + Loyalty 3% discount check (5+ prior renewals)
+    const rawPrice = calculateStayPrice(listing.price, data.duration, data.durationCount);
+    const loyalty = await getResidentLoyaltyStats({
+      residentId: existingResident?.id,
+      phone: data.residentPhone,
+      email: data.residentEmail,
+    });
+    const pricing = applyLoyaltyDiscount(rawPrice, loyalty.renewalCount);
 
     const booking = await prisma.booking.create({
       data: {
         userId: session?.user?.id || null,
         listingId: data.listingId,
+        roomId: data.roomId || existingResident?.roomId || null,
+        bookingType: data.bookingType || "NEW",
+        existingResidentId: existingResident?.id || null,
+        referralSource: data.referralSource || (data.bookingType === "RENEWAL" ? "Returning Resident (QR)" : null),
         checkInDate: new Date(data.checkInDate),
         duration: data.duration,
         durationCount: data.durationCount,
         residentName: data.residentName,
         residentPhone: data.residentPhone,
         residentEmail: data.residentEmail,
-        residentAddress: data.residentAddress || null,
-        emergencyContact: data.emergencyContact,
-        emergencyRel: data.emergencyRel,
+        residentAddress: data.residentAddress || existingResident?.address || null,
+        emergencyContact: effectiveEmergencyContact || null,
+        emergencyRel: effectiveEmergencyRel || null,
         notes: data.notes || null,
-        totalPrice: Math.round(totalPrice),
+        totalPrice: pricing.finalAmount,
+        discountApplied: pricing.discountApplied,
         status: "PENDING",
-        idDocumentUrl: data.idDocumentUrl,
+        idDocumentUrl: effectiveIdDocumentUrl,
+        idStatus: isReturningVerified ? "APPROVED" : "PENDING",
       },
     });
 
-    // Determine the best email to reach the client
-    // Priority: residentEmail from form > session user email
     const clientEmail = data.residentEmail || session?.user?.email || null;
+    const bookingRef = booking.id.substring(booking.id.length - 8).toUpperCase();
 
-    // Send booking confirmation email to client
     if (clientEmail) {
       const emailSetting = await prisma.setting.findUnique({ where: { key: "email_booking_received" } });
-      const bookingRef = booking.id.substring(booking.id.length - 8).toUpperCase();
-      const customerEmailData = bookingSubmisionEmail(data.residentName, listing.house?.name || "HOJ Hostel", emailSetting?.value || undefined, bookingRef);
+      const customerEmailData = bookingSubmisionEmail(
+        data.residentName,
+        listing.house?.name || "HOJ Hostel",
+        emailSetting?.value || undefined,
+        bookingRef
+      );
       await sendEmail({ to: clientEmail, ...customerEmailData, type: "booking_confirmation" });
     }
 
     const isVerified = !!session?.user;
-
-    // Prepare Admin Notification Details
     const notificationDetails = {
-      bookingRef: booking.id.substring(booking.id.length - 8).toUpperCase(),
+      bookingRef,
       customerName: data.residentName,
       customerEmail: clientEmail || "Not provided",
       listingTitle: listing.title,
@@ -139,34 +243,38 @@ export async function POST(request: Request) {
       checkInDate: data.checkInDate,
       duration: data.duration,
       durationCount: data.durationCount,
-      totalPrice: Math.round(totalPrice),
+      totalPrice: pricing.finalAmount,
       residentPhone: data.residentPhone,
-      emergencyContact: data.emergencyContact,
-      emergencyRel: data.emergencyRel,
-      notes: data.notes || "None",
-      isVerified: isVerified,
+      emergencyContact: effectiveEmergencyContact || "On file",
+      emergencyRel: effectiveEmergencyRel || "On file",
+      notes: [
+        data.bookingType === "RENEWAL" ? "Type: STAY RENEWAL / EXTENSION" : "Type: NEW BOOKING",
+        data.referralSource ? `Referral: ${data.referralSource}` : "",
+        pricing.loyaltyEligible ? `Loyalty Discount: -₦${pricing.discountApplied.toLocaleString()} (3%)` : "",
+        data.notes || "",
+      ]
+        .filter(Boolean)
+        .join(" | "),
+      isVerified,
     };
 
-    // Fetch dynamic admin email from settings
     const adminEmailSetting = await prisma.setting.findUnique({ where: { key: "notification_email" } });
     const notifyAdminEmail = adminEmailSetting?.value || process.env.ADMIN_EMAIL || "houseofjessehostel@gmail.com";
 
-    // Notify admin via Email
     const adminEmailOut = adminBookingNotificationEmail(notificationDetails);
     await sendEmail({ to: notifyAdminEmail, ...adminEmailOut, type: "admin_notification" });
 
-    // Notify admin via Telegram (optional, admin-only alerts)
     const telegramMsg = `
-<b>🚨 New Booking Request</b>
-<b>Resident:</b> ${data.residentName} (${isVerified ? '✅ verified' : '❌ unverified'})
-<b>Email:</b> ${clientEmail || 'Not provided'}
-<b>Accommodation:</b> 1 Space in [${listing.title}]
-<b>Location:</b> ${listing.house?.name || "HOJ Hostel"}
+<b>🚨 ${data.bookingType === "RENEWAL" ? "New Renewal Request" : "New Booking Request"}</b>
+<b>Resident:</b> ${data.residentName} (${isVerified ? "✅ account" : isReturningVerified ? "🔁 returning" : "🆕 guest"})
+<b>Email:</b> ${clientEmail || "Not provided"}
+<b>Phone:</b> ${data.residentPhone}
+<b>Accommodation:</b> [${listing.title}] @ ${listing.house?.name || "HOJ Hostel"}
 <b>Duration:</b> ${data.durationCount} ${data.duration.toLowerCase()}
-<b>Total:</b> ₦${Math.round(totalPrice).toLocaleString()}
-<b>Check-in:</b> ${new Date(data.checkInDate).toDateString()}
+<b>Total:</b> ₦${pricing.finalAmount.toLocaleString()}${pricing.discountApplied > 0 ? ` (3% Loyalty -₦${pricing.discountApplied.toLocaleString()})` : ""}
+${data.referralSource ? `<b>Source:</b> ${data.referralSource}\n` : ""}<b>Check-in:</b> ${new Date(data.checkInDate).toDateString()}
 
-<a href="${process.env.NEXTAUTH_URL || 'https://hojhostel.vercel.app'}/admin/bookings">View in Admin Panel</a>
+<a href="${process.env.NEXTAUTH_URL || "https://hojhostel.vercel.app"}/admin/bookings">View in Admin Panel</a>
     `.trim();
 
     await sendTelegramNotification(telegramMsg);

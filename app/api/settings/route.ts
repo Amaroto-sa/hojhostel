@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { getServerSession } from "next-auth/next";
 import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
+import { isSmtpConfigured } from "@/lib/email";
 
 export async function GET() {
   try {
@@ -15,7 +16,9 @@ export async function GET() {
       "notification_email", 
       "email_booking_approved", 
       "email_booking_rejected", 
-      "security_alerts_enabled"
+      "security_alerts_enabled",
+      "whatsapp_broadcast_template",
+      "whatsapp_rent_template"
     ];
     
     settings.forEach((s) => { 
@@ -23,6 +26,11 @@ export async function GET() {
         settingsMap[s.key] = s.value; 
       }
     });
+
+    if (isAdmin) {
+      settingsMap["_smtpConfigured"] = isSmtpConfigured() ? "true" : "false";
+    }
+
     return NextResponse.json(settingsMap);
   } catch (error) {
     return NextResponse.json({ error: "Internal server error" }, { status: 500 });
@@ -41,10 +49,11 @@ export async function POST(request: Request) {
     if (body.bulk && Array.isArray(body.settings)) {
       const results = [];
       for (const s of body.settings) {
+        if (!s.key || s.key.startsWith("_")) continue;
         const setting = await prisma.setting.upsert({
           where: { key: s.key },
-          update: { value: s.value },
-          create: { key: s.key, value: s.value },
+          update: { value: String(s.value ?? "") },
+          create: { key: s.key, value: String(s.value ?? "") },
         });
         results.push(setting);
       }

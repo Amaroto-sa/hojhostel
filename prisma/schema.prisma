@@ -144,9 +144,33 @@ model Listing {
 
   bookings    Booking[]
   residents   Resident[]
+  rooms       Room[]
 
   createdAt   DateTime      @default(now())
   updatedAt   DateTime      @updatedAt
+}
+
+model Room {
+  id         String     @id @default(cuid())
+  listingId  String
+  listing    Listing    @relation(fields: [listingId], references: [id], onDelete: Cascade)
+  roomNumber String
+  label      String?
+  status     RoomStatus @default(VACANT)
+
+  residents  Resident[]
+  bookings   Booking[]
+
+  createdAt  DateTime   @default(now())
+  updatedAt  DateTime   @updatedAt
+
+  @@unique([listingId, roomNumber])
+}
+
+enum RoomStatus {
+  VACANT
+  OCCUPIED
+  MAINTENANCE
 }
 
 enum ListingType {
@@ -164,35 +188,42 @@ enum ListingStatus {
 }
 
 model Booking {
-  id              String        @id @default(cuid())
-  userId          String?
-  user            User?         @relation(fields: [userId], references: [id])
-  listingId       String
-  listing         Listing       @relation(fields: [listingId], references: [id])
+  id                 String        @id @default(cuid())
+  userId             String?
+  user               User?         @relation(fields: [userId], references: [id])
+  listingId          String
+  listing            Listing       @relation(fields: [listingId], references: [id])
+  roomId             String?
+  room               Room?         @relation(fields: [roomId], references: [id], onDelete: SetNull)
 
-  status          BookingStatus @default(PENDING)
-  checkInDate     DateTime
-  duration        StayDuration
-  durationCount   Int           @default(1)
+  bookingType        String        @default("NEW") // NEW | RENEWAL
+  existingResidentId String?
+  referralSource     String?
 
-  residentName    String
-  residentPhone   String
-  residentEmail   String?
-  residentAddress String?
-  emergencyContact String
-  emergencyRel    String
-  notes           String?       @db.Text
+  status             BookingStatus @default(PENDING)
+  checkInDate        DateTime
+  duration           StayDuration
+  durationCount      Int           @default(1)
 
-  totalPrice      Float?
+  residentName       String
+  residentPhone      String
+  residentEmail      String?
+  residentAddress    String?
+  emergencyContact   String?
+  emergencyRel       String?
+  notes              String?       @db.Text
 
-  residents       Resident[]
-  receipts        Receipt[]
+  totalPrice         Float?
+  discountApplied    Float         @default(0)
 
-  idDocumentUrl   String?
-  idStatus        IdStatus      @default(PENDING)
+  residents          Resident[]
+  receipts           Receipt[]
 
-  createdAt       DateTime      @default(now())
-  updatedAt       DateTime      @updatedAt
+  idDocumentUrl      String?
+  idStatus           IdStatus      @default(PENDING)
+
+  createdAt          DateTime      @default(now())
+  updatedAt          DateTime      @updatedAt
 }
 
 enum BookingStatus {
@@ -224,6 +255,8 @@ model Resident {
   booking           Booking?        @relation(fields: [bookingId], references: [id])
   listingId         String?
   listing           Listing?        @relation(fields: [listingId], references: [id])
+  roomId            String?
+  room              Room?           @relation(fields: [roomId], references: [id], onDelete: SetNull)
 
   name              String
   phone             String
@@ -236,6 +269,7 @@ model Resident {
   duration          StayDuration
   durationCount     Int             @default(1)
   dueDate           DateTime
+  lastReminderSentAt DateTime?
   status            ResidentStatus  @default(ACTIVE)
 
   renewals          Renewal[]
@@ -338,6 +372,8 @@ model Renewal {
   newDueDate      DateTime
   duration        StayDuration
   durationCount   Int
+  amountPaid      Float        @default(0)
+  discountApplied Float        @default(0)
   notes           String?
   createdAt       DateTime     @default(now())
 }

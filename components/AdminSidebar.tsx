@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
     LayoutDashboard, Users, Home, Calendar, Settings,
-    LogOut, Star, ImageIcon, UserCircle, Menu, X, AlertCircle, Mail, ShieldCheck, Wallet, CheckSquare, Bell, MessageSquare
+    LogOut, Star, ImageIcon, UserCircle, Menu, X, AlertCircle, Mail, ShieldCheck, Wallet, CheckSquare, Bell, MessageSquare, QrCode
 } from "lucide-react";
 
 interface AdminSidebarProps {
@@ -30,8 +30,9 @@ export default function AdminSidebar({ session, logoUrl }: AdminSidebarProps) {
         { href: "/admin/notices", label: "System Notices", icon: Bell },
         { href: "/admin/clearance", label: "Move-Out Checklists", icon: CheckSquare },
         { href: "/admin/users", label: "User Accounts", icon: UserCircle },
-        { href: "/admin/listings", label: "Listings & Houses", icon: Home },
+        { href: "/admin/listings", label: "Listings & Room Map", icon: Home },
         { href: "/admin/bookings", label: "Bookings", icon: Calendar },
+        { href: "/admin/qr", label: "QR Code Check-In", icon: QrCode },
         { href: "/admin/residents", label: "Residents", icon: Users },
         { href: "/admin/complaints", label: "Complaints", icon: AlertCircle },
         { href: "/admin/inquiries", label: "Inquiries", icon: Mail },

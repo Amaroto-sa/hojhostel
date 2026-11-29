@@ -26,7 +26,6 @@ const defaultSettings = [
   { key: "security_alerts_enabled", label: "Security: Admin Login Alerts (Email & Telegram)", type: "checkbox" },
   { key: "tawkto_property_id", label: "Live Chat: Tawk.to Property ID", type: "text" },
   { key: "tawkto_widget_id", label: "Live Chat: Tawk.to Widget ID (usually '1default' or similar)", type: "text" },
-  { key: "auto_responder_enabled", label: "Public Site: Enable Instant Auto-Responder Assistant", type: "checkbox" },
   { key: "whatsapp_broadcast_template", label: "WhatsApp: Broadcast Meta Template Name (default: appointment_reminder)", type: "text" },
   { key: "whatsapp_rent_template", label: "WhatsApp: Rent Reminder Meta Template Name (default: hoj_rent_reminder)", type: "text" },
 ];

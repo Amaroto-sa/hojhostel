@@ -5,7 +5,6 @@ import Providers from "@/components/Providers";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import TawkToWidget from "@/components/TawkToWidget";
-import AutoResponderWidget from "@/components/AutoResponderWidget";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 
@@ -55,7 +54,6 @@ export default function RootLayout({
           <Navbar />
           <main className="relative z-10 min-h-screen">{children}</main>
           <Footer />
-          <AutoResponderWidget />
           <TawkToWidget />
         </Providers>
       </body>

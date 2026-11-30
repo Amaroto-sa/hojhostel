@@ -119,14 +119,15 @@ export default async function AdminDashboardOverview() {
 
   return (
     <div>
-      <h1 className="font-display text-4xl mb-2 text-white">
-        Admin Dashboard
-      </h1>
-      <p className="text-[#b1b1ba] mb-10">
-        Overview of house, listings, and resident occupancy.
+      <span className="inline-block text-xs font-bold uppercase tracking-widest text-[#a8803c] mb-1">
+        Management Overview
+      </span>
+      <h1 className="font-display text-3xl md:text-4xl mb-2 text-[#14352b]">Admin Dashboard</h1>
+      <p className="text-[#4a5750] mb-8">
+        Overview of houses, listings, room occupancy, and resident activity.
       </p>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 mb-10">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 mb-8">
         <StatCard
           title="Total Revenue"
           value={`₦${estimatedRevenue.toLocaleString()}`}
@@ -155,9 +156,9 @@ export default async function AdminDashboardOverview() {
           alert={pendingComplaints > 0}
         />
         <StatCard
-          title="Unread Msgs"
+          title="Unread Messages"
           value={unreadInquiries}
-          description="New contact msgs"
+          description="New contact messages"
           alert={unreadInquiries > 0}
         />
       </div>
@@ -166,49 +167,76 @@ export default async function AdminDashboardOverview() {
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 mb-8">
         <div className="glass p-5 flex items-center justify-between">
           <div>
-            <p className="text-xs text-gray-400 uppercase tracking-wider font-bold mb-2">Room Status Map</p>
-            <div className="flex items-center gap-3">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-green-500/15 border border-green-500/30 text-green-400 text-xs font-bold">
-                <span className="w-2 h-2 rounded-full bg-green-400"></span> {occupiedRooms} Occupied
+            <p className="text-xs text-[#14352b] uppercase tracking-wider font-bold mb-2">
+              Room Status Map
+            </p>
+            <div className="flex items-center gap-2.5 flex-wrap">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-green-100 border border-green-400 text-green-900 text-xs font-bold">
+                <span className="w-2 h-2 rounded-full bg-green-600" /> {occupiedRooms} Occupied
               </span>
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-500/15 border border-red-500/30 text-red-400 text-xs font-bold">
-                <span className="w-2 h-2 rounded-full bg-red-400"></span> {vacantRooms} Vacant
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-100 border border-red-400 text-red-900 text-xs font-bold">
+                <span className="w-2 h-2 rounded-full bg-red-600" /> {vacantRooms} Vacant
               </span>
             </div>
           </div>
-          <Link href="/admin/listings" className="text-xs font-bold text-[#ff7a1a] hover:underline">
+          <Link
+            href="/admin/listings"
+            className="text-xs font-bold text-[#14352b] hover:text-[#a8803c] underline"
+          >
             Room Map →
           </Link>
         </div>
 
         <div className="glass p-5">
           <div className="flex items-center justify-between mb-2">
-            <p className="text-xs text-gray-400 uppercase tracking-wider font-bold">How Guests Found Us</p>
-            <Link href="/admin/bookings" className="text-xs text-[#ff7a1a] hover:underline">Bookings</Link>
+            <p className="text-xs text-[#14352b] uppercase tracking-wider font-bold">
+              How Guests Found Us
+            </p>
+            <Link
+              href="/admin/bookings"
+              className="text-xs font-bold text-[#14352b] hover:text-[#a8803c] underline"
+            >
+              Bookings
+            </Link>
           </div>
           {referralBreakdown.length > 0 ? (
             <div className="flex flex-wrap gap-1.5">
               {referralBreakdown.map((item) => (
-                <span key={item.source} className="text-xs px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-gray-200">
-                  {item.source}: <strong className="text-[#ff7a1a]">{item.count}</strong>
+                <span
+                  key={item.source}
+                  className="text-xs px-2.5 py-1 rounded-full bg-[#f7f1ea] border border-[#ddd3c6] text-[#1b2420] font-medium"
+                >
+                  {item.source}: <strong className="text-[#14352b]">{item.count}</strong>
                 </span>
               ))}
             </div>
           ) : (
-            <p className="text-xs text-gray-500">Referral stats appear as new bookings arrive.</p>
+            <p className="text-xs text-[#4a5750]">
+              Referral stats appear as new bookings arrive.
+            </p>
           )}
         </div>
 
         <div className="glass p-5 flex items-center justify-between gap-3">
           <div>
-            <p className="text-xs text-gray-400 uppercase tracking-wider font-bold mb-1">Reception Express Tools</p>
-            <p className="text-xs text-[#b1b1ba]">Print QR Check-In Poster or Send Broadcast</p>
+            <p className="text-xs text-[#14352b] uppercase tracking-wider font-bold mb-1">
+              Reception Express Tools
+            </p>
+            <p className="text-xs text-[#4a5750]">
+              Print QR Check-In Poster or Send Broadcast
+            </p>
           </div>
           <div className="flex gap-2 shrink-0">
-            <Link href="/admin/qr" className="px-3.5 py-2 rounded-xl bg-[#ff7a1a] text-[#111] text-xs font-bold">
+            <Link
+              href="/admin/qr"
+              className="px-3.5 py-2 rounded-full bg-[#14352b] hover:bg-[#0e2820] text-white text-xs font-semibold transition-colors"
+            >
               QR Poster
             </Link>
-            <Link href="/admin/broadcast" className="px-3.5 py-2 rounded-xl bg-white/10 text-white text-xs font-bold">
+            <Link
+              href="/admin/broadcast"
+              className="px-3.5 py-2 rounded-full bg-[#c9a15a] hover:bg-[#d6b06c] text-[#0e2820] text-xs font-bold transition-colors"
+            >
               Broadcast
             </Link>
           </div>
@@ -219,25 +247,23 @@ export default async function AdminDashboardOverview() {
         <div className="lg:col-span-2 space-y-6">
           <div className="glass p-6">
             <div className="flex justify-between items-center mb-4">
-              <h2 className="font-display text-xl text-white">
-                Recent Pending Bookings
-              </h2>
+              <h2 className="font-display text-xl text-[#14352b]">Recent Pending Bookings</h2>
               <Link
                 href="/admin/bookings"
-                className="text-sm text-[#ff7a1a] hover:underline"
+                className="text-sm font-semibold text-[#14352b] hover:text-[#a8803c] underline"
               >
                 View all
               </Link>
             </div>
 
-            <div className="border border-[rgba(255,255,255,0.08)] rounded-xl overflow-hidden bg-[rgba(255,255,255,0.03)]">
+            <div className="border border-[#ddd3c6] rounded-xl overflow-hidden bg-white">
               <table className="w-full text-sm text-left">
-                <thead className="bg-[#121216] text-[#b1b1ba] border-b border-[rgba(255,255,255,0.08)]">
+                <thead className="bg-[#f7f1ea] text-[#14352b] border-b border-[#ddd3c6]">
                   <tr>
-                    <th className="py-3 px-4 font-medium">Customer</th>
-                    <th className="py-3 px-4 font-medium">Requested Space</th>
-                    <th className="py-3 px-4 font-medium">Check-In</th>
-                    <th className="py-3 px-4 font-medium text-right">Action</th>
+                    <th className="py-3 px-4 font-bold">Customer</th>
+                    <th className="py-3 px-4 font-bold">Requested Space</th>
+                    <th className="py-3 px-4 font-bold">Check-In</th>
+                    <th className="py-3 px-4 font-bold text-right">Action</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -245,29 +271,25 @@ export default async function AdminDashboardOverview() {
                     recentPending.map((booking) => (
                       <tr
                         key={booking.id}
-                        className="border-b border-[rgba(255,255,255,0.04)] hover:bg-[rgba(255,255,255,0.02)]"
+                        className="border-b border-[#ddd3c6]/60 hover:bg-[#f7f1ea]/50"
                       >
-                        <td className="py-3 px-4 text-white">
-                          <div className="font-medium">
-                            {booking.residentName}
-                          </div>
-                          <div className="text-xs text-gray-500">
-                            {booking.residentPhone}
-                          </div>
+                        <td className="py-3 px-4 text-[#1b2420]">
+                          <div className="font-semibold">{booking.residentName}</div>
+                          <div className="text-xs text-[#4a5750]">{booking.residentPhone}</div>
                         </td>
-                        <td className="py-3 px-4 text-gray-300">
+                        <td className="py-3 px-4 text-[#1b2420] font-medium">
                           {booking.listing?.title}
-                          <div className="text-xs text-gray-500">
+                          <div className="text-xs text-[#4a5750]">
                             {booking.durationCount} {booking.duration}
                           </div>
                         </td>
-                        <td className="py-3 px-4 text-gray-300">
+                        <td className="py-3 px-4 text-[#1b2420]">
                           {new Date(booking.checkInDate).toLocaleDateString()}
                         </td>
                         <td className="py-3 px-4 text-right">
                           <Link
                             href="/admin/bookings"
-                            className="text-xs px-3 py-1.5 rounded-full bg-white/10 text-white hover:bg-white/20 transition"
+                            className="text-xs px-3.5 py-1.5 rounded-full bg-[#14352b] text-white hover:bg-[#0e2820] font-semibold transition"
                           >
                             Review
                           </Link>
@@ -276,10 +298,7 @@ export default async function AdminDashboardOverview() {
                     ))
                   ) : (
                     <tr>
-                      <td
-                        colSpan={4}
-                        className="py-8 text-center text-gray-500"
-                      >
+                      <td colSpan={4} className="py-8 text-center text-[#4a5750]">
                         No pending bookings at the moment.
                       </td>
                     </tr>
@@ -292,47 +311,44 @@ export default async function AdminDashboardOverview() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div className="glass p-6">
               <div className="flex justify-between items-center mb-4">
-                <h2 className="font-display text-xl text-white">
-                  Recent Inquiries
-                </h2>
+                <h2 className="font-display text-xl text-[#14352b]">Recent Inquiries</h2>
                 <Link
                   href="/admin/inquiries"
-                  className="text-sm text-[#ff7a1a] hover:underline"
+                  className="text-sm font-semibold text-[#14352b] hover:text-[#a8803c] underline"
                 >
                   View all
                 </Link>
               </div>
 
-              <div className="flex flex-col gap-4">
+              <div className="flex flex-col gap-3.5">
                 {recentInquiries.length > 0 ? (
                   recentInquiries.map((inq) => (
                     <div
                       key={inq.id}
-                      className={`p-4 rounded-xl border ${inq.status === "UNREAD"
-                        ? "border-[#ff7a1a]/30 bg-[rgba(255,122,26,0.05)]"
-                        : "border-white/5 bg-white/5"
-                        }`}
+                      className={`p-4 rounded-xl border ${
+                        inq.status === "UNREAD"
+                          ? "border-[#c9a15a] bg-[#f7f1ea]"
+                          : "border-[#ddd3c6] bg-white"
+                      }`}
                     >
                       <div className="flex justify-between mb-1">
-                        <strong className="text-white text-sm truncate">
-                          {inq.name}
-                        </strong>
+                        <strong className="text-[#14352b] text-sm truncate">{inq.name}</strong>
                         {inq.status === "UNREAD" && (
-                          <span className="text-[10px] bg-[#ff7a1a] text-[#111] font-bold px-1.5 rounded">
+                          <span className="text-[10px] bg-[#14352b] text-white font-bold px-2 py-0.5 rounded-full">
                             NEW
                           </span>
                         )}
                       </div>
-                      <div className="text-[#b1b1ba] text-xs mb-2">
+                      <div className="text-[#1b2420] font-medium text-xs mb-1.5">
                         {inq.subject}
                       </div>
-                      <p className="text-gray-400 text-xs line-clamp-2 italic">
-                        "{inq.message}"
+                      <p className="text-[#4a5750] text-xs line-clamp-2 italic">
+                        &ldquo;{inq.message}&rdquo;
                       </p>
                     </div>
                   ))
                 ) : (
-                  <div className="py-8 text-center text-gray-500 text-sm italic">
+                  <div className="py-8 text-center text-[#4a5750] text-sm italic">
                     No inquiries received yet.
                   </div>
                 )}
@@ -341,18 +357,16 @@ export default async function AdminDashboardOverview() {
 
             <div className="glass p-6">
               <div className="flex justify-between items-center mb-4">
-                <h2 className="font-display text-xl text-white">
-                  Expected Check-Ins
-                </h2>
+                <h2 className="font-display text-xl text-[#14352b]">Expected Check-Ins</h2>
                 <Link
                   href="/admin/bookings"
-                  className="text-sm text-[#ff7a1a] hover:underline"
+                  className="text-sm font-semibold text-[#14352b] hover:text-[#a8803c] underline"
                 >
                   View all
                 </Link>
               </div>
 
-              <div className="flex flex-col gap-4">
+              <div className="flex flex-col gap-3.5">
                 {expectedCheckins.length > 0 ? (
                   expectedCheckins.map((booking) => {
                     const isToday =
@@ -362,43 +376,38 @@ export default async function AdminDashboardOverview() {
                     return (
                       <div
                         key={booking.id}
-                        className={`p-4 rounded-xl border flex flex-col ${isToday
-                          ? "border-green-500/30 bg-green-500/5"
-                          : "border-blue-500/20 bg-blue-500/5"
-                          }`}
+                        className={`p-4 rounded-xl border flex flex-col ${
+                          isToday
+                            ? "border-emerald-400 bg-emerald-50"
+                            : "border-[#ddd3c6] bg-[#f7f1ea]"
+                        }`}
                       >
                         <div className="flex justify-between mb-1">
-                          <strong className="text-white text-sm truncate">
+                          <strong className="text-[#14352b] text-sm truncate">
                             {booking.residentName}
                           </strong>
                           {isToday && (
-                            <span className="text-[10px] bg-green-500 text-green-950 font-bold px-1.5 rounded">
+                            <span className="text-[10px] bg-emerald-700 text-white font-bold px-2 py-0.5 rounded-full">
                               ARRIVING TODAY
                             </span>
                           )}
                         </div>
 
-                        <div className="text-xs text-gray-400 mb-2">
-                          {booking.listing?.title} • {booking.durationCount}{" "}
-                          {booking.duration}
+                        <div className="text-xs text-[#4a5750] mb-2">
+                          {booking.listing?.title} • {booking.durationCount} {booking.duration}
                         </div>
 
-                        <div className="mt-auto pt-2 justify-between flex items-center border-t border-white/5 w-full text-xs">
-                          <span className="text-gray-300 font-medium">
-                            Date:{" "}
-                            {new Date(
-                              booking.checkInDate
-                            ).toLocaleDateString()}
+                        <div className="mt-auto pt-2 justify-between flex items-center border-t border-[#ddd3c6] w-full text-xs">
+                          <span className="text-[#1b2420] font-semibold">
+                            Date: {new Date(booking.checkInDate).toLocaleDateString()}
                           </span>
-                          <span className="text-gray-500">
-                            {booking.residentPhone}
-                          </span>
+                          <span className="text-[#4a5750]">{booking.residentPhone}</span>
                         </div>
                       </div>
                     );
                   })
                 ) : (
-                  <div className="py-8 text-center text-gray-500 text-sm italic border border-dashed border-[rgba(255,255,255,0.1)] rounded-xl">
+                  <div className="py-8 text-center text-[#4a5750] text-sm italic border border-dashed border-[#ddd3c6] rounded-xl">
                     No upcoming check-ins scheduled.
                   </div>
                 )}
@@ -409,18 +418,16 @@ export default async function AdminDashboardOverview() {
 
         <div className="glass p-6">
           <div className="flex justify-between items-center mb-4">
-            <h2 className="font-display text-xl text-white">
-              Upcoming Due Dates
-            </h2>
+            <h2 className="font-display text-xl text-[#14352b]">Upcoming Due Dates</h2>
             <Link
               href="/admin/residents"
-              className="text-sm text-[#b1b1ba] hover:underline"
+              className="text-sm font-semibold text-[#14352b] hover:text-[#a8803c] underline"
             >
               View all
             </Link>
           </div>
 
-          <div className="space-y-4">
+          <div className="space-y-3.5">
             {upcomingRenewals.length > 0 ? (
               upcomingRenewals.map((resident) => {
                 const isOverdue = new Date(resident.dueDate) < new Date();
@@ -428,37 +435,36 @@ export default async function AdminDashboardOverview() {
                 return (
                   <div
                     key={resident.id}
-                    className={`p-4 rounded-xl border ${isOverdue
-                      ? "border-red-500/30 bg-red-500/5"
-                      : "border-[#ff7a1a]/20 bg-[rgba(255,122,26,0.05)]"
-                      } flex flex-col`}
+                    className={`p-4 rounded-xl border ${
+                      isOverdue
+                        ? "border-red-300 bg-red-50"
+                        : "border-amber-300 bg-amber-50/70"
+                    } flex flex-col`}
                   >
-                    <div className="flex justify-between items-start mb-2">
-                      <strong className="text-white text-sm">
-                        {resident.name}
-                      </strong>
+                    <div className="flex justify-between items-start mb-1.5">
+                      <strong className="text-[#14352b] text-sm">{resident.name}</strong>
                       <span
-                        className={`text-xs px-2 py-0.5 rounded flex items-center gap-1 font-bold ${isOverdue
-                          ? "bg-red-500/20 text-red-400"
-                          : "bg-[#ff7a1a]/20 text-[#ff7a1a]"
-                          }`}
+                        className={`text-xs px-2 py-0.5 rounded-full font-bold ${
+                          isOverdue
+                            ? "bg-red-200 text-red-900"
+                            : "bg-amber-200 text-amber-900"
+                        }`}
                       >
                         {isOverdue ? "OVERDUE" : "DUE SOON"}
                       </span>
                     </div>
 
-                    <div className="text-xs text-gray-400 mb-2">
-                      {resident.listing?.title} • {resident.durationCount}{" "}
-                      {resident.duration}
+                    <div className="text-xs text-[#4a5750] mb-2">
+                      {resident.listing?.title} • {resident.durationCount} {resident.duration}
                     </div>
 
-                    <div className="mt-auto pt-2 border-t border-white/5 flex justify-between items-center">
-                      <span className="text-xs text-gray-300">
+                    <div className="mt-auto pt-2 border-t border-[#ddd3c6] flex justify-between items-center">
+                      <span className="text-xs font-semibold text-[#1b2420]">
                         {new Date(resident.dueDate).toLocaleDateString()}
                       </span>
                       <Link
                         href="/admin/residents"
-                        className="text-xs text-[#b1b1ba] hover:text-white"
+                        className="text-xs font-bold text-[#14352b] hover:text-[#a8803c]"
                       >
                         Manage &rarr;
                       </Link>
@@ -467,7 +473,7 @@ export default async function AdminDashboardOverview() {
                 );
               })
             ) : (
-              <div className="text-sm text-gray-500 text-center py-6 border border-dashed border-[rgba(255,255,255,0.1)] rounded-xl">
+              <div className="text-sm text-[#4a5750] text-center py-6 border border-dashed border-[#ddd3c6] rounded-xl">
                 No renewals due in the next 14 days.
               </div>
             )}
@@ -490,30 +496,38 @@ function StatCard({
   alert?: boolean;
 }) {
   const numericValue =
-    typeof value === "number"
-      ? value
-      : Number(String(value).replace(/[^\d.-]/g, ""));
+    typeof value === "number" ? value : Number(String(value).replace(/[^\d.-]/g, ""));
 
   const showAlert = alert && !Number.isNaN(numericValue) && numericValue > 0;
 
   return (
     <div
-      className={`p-6 rounded-2xl border ${showAlert
-        ? "border-[#ff7a1a]/30 bg-[rgba(255,122,26,0.08)]"
-        : "border-[rgba(255,255,255,0.08)] bg-[rgba(255,255,255,0.03)]"
-        } relative overflow-hidden flex flex-col justify-center`}
+      className={`p-6 rounded-2xl border ${
+        showAlert
+          ? "border-[#c9a15a] bg-[#14352b] text-white"
+          : "border-[#ddd3c6] bg-white text-[#1b2420]"
+      } relative overflow-hidden flex flex-col justify-center shadow-sm`}
     >
-      <h3 className="text-gray-400 text-sm font-medium mb-1">{title}</h3>
+      <h3
+        className={`text-xs font-bold uppercase tracking-wider mb-1 ${
+          showAlert ? "text-[#c9a15a]" : "text-[#4a5750]"
+        }`}
+      >
+        {title}
+      </h3>
       <div
-        className={`text-3xl lg:text-4xl font-display font-bold ${showAlert ? "text-[#ff7a1a]" : "text-white"
-          } mb-2 truncate`}
+        className={`text-3xl lg:text-4xl font-display font-bold ${
+          showAlert ? "text-white" : "text-[#14352b]"
+        } mb-1.5 truncate`}
         title={String(value)}
       >
         {value}
       </div>
-      <p className="text-xs text-[#b1b1ba]">{description}</p>
+      <p className={`text-xs ${showAlert ? "text-[#e9e2d6]" : "text-[#4a5750]"}`}>
+        {description}
+      </p>
       {showAlert && (
-        <div className="absolute top-4 right-4 w-3 h-3 rounded-full bg-[#ff7a1a] animate-pulse"></div>
+        <div className="absolute top-4 right-4 w-3 h-3 rounded-full bg-[#c9a15a] animate-pulse" />
       )}
     </div>
   );

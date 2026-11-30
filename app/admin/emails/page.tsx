@@ -12,10 +12,22 @@ const DEFAULT_HOUSE_RULES = `1. Maintain cleanliness in shared spaces, kitchens,
 const emailSettings = [
   { key: "notification_email", label: "Admin Notification Target Email", type: "text" },
   { key: "contact_email", label: "Public Contact Email", type: "text" },
-  { key: "email_booking_received", label: "Template: Booking Received (Initial Confirmation)", type: "textarea" },
-  { key: "email_booking_approved", label: "Template: Booking Approved / Instructions", type: "textarea" },
+  {
+    key: "email_booking_received",
+    label: "Template: Booking Received (Initial Confirmation)",
+    type: "textarea",
+  },
+  {
+    key: "email_booking_approved",
+    label: "Template: Booking Approved / Instructions",
+    type: "textarea",
+  },
   { key: "email_booking_rejected", label: "Template: Booking Rejected", type: "textarea" },
-  { key: "house_rules", label: "Template: House Rules (Attached to approvals)", type: "textarea" },
+  {
+    key: "house_rules",
+    label: "Template: House Rules (Attached to approvals)",
+    type: "textarea",
+  },
 ];
 
 export default function AdminEmailsPage() {
@@ -25,10 +37,12 @@ export default function AdminEmailsPage() {
   const [saved, setSaved] = useState(false);
 
   useEffect(() => {
-    fetch("/api/settings").then(r => r.json()).then(data => {
-      setSettings(data);
-      setLoading(false);
-    });
+    fetch("/api/settings")
+      .then((r) => r.json())
+      .then((data) => {
+        setSettings(data);
+        setLoading(false);
+      });
   }, []);
 
   async function handleSave() {
@@ -53,8 +67,8 @@ export default function AdminEmailsPage() {
   if (loading) {
     return (
       <div>
-        <h1 className="font-display text-3xl text-white mb-8">Mailing &amp; Emails</h1>
-        <div className="glass p-10 text-center text-gray-500">Loading templates...</div>
+        <h1 className="font-display text-3xl text-[#14352b] mb-8">Mailing &amp; Emails</h1>
+        <div className="glass p-10 text-center text-[#4a5750]">Loading templates...</div>
       </div>
     );
   }
@@ -65,50 +79,68 @@ export default function AdminEmailsPage() {
     <div>
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 gap-4">
         <div>
-          <h1 className="font-display text-3xl text-white">Mailing &amp; Emails</h1>
-          <p className="text-[#b1b1ba] text-sm mt-1">Manage email targets, automated message templates, and communications.</p>
+          <span className="inline-block text-xs font-bold uppercase tracking-widest text-[#a8803c] mb-1">
+            Automated Templates
+          </span>
+          <h1 className="font-display text-3xl text-[#14352b]">Mailing &amp; Emails</h1>
+          <p className="text-[#4a5750] text-sm mt-1">
+            Manage email targets, automated message templates, and house rules.
+          </p>
         </div>
-        <button onClick={handleSave} disabled={saving}
-          className="flex items-center gap-2 px-6 py-2.5 rounded-full bg-gradient-to-br from-[#ff7a1a] to-[#ff9f5a] text-[#111] font-bold text-sm disabled:opacity-50 shrink-0 shadow-[0_4px_14px_0_rgba(255,122,26,0.2)]">
+        <button
+          type="button"
+          onClick={handleSave}
+          disabled={saving}
+          className="flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#14352b] hover:bg-[#0e2820] text-white font-semibold text-sm disabled:opacity-50 shrink-0 transition-colors"
+        >
           <Save size={16} /> {saving ? "Saving..." : "Save Templates"}
         </button>
       </div>
 
       {!smtpConfigured ? (
-        <div className="bg-amber-500/10 border border-amber-500/30 text-amber-200 p-4 rounded-xl mb-6 flex items-start gap-3">
-          <AlertTriangle size={20} className="text-amber-400 shrink-0 mt-0.5" />
+        <div className="bg-amber-50 border border-amber-300 text-amber-900 p-4 rounded-xl mb-6 flex items-start gap-3">
+          <AlertTriangle size={20} className="text-amber-700 shrink-0 mt-0.5" />
           <div className="text-sm">
-            <p className="font-bold text-amber-300">SMTP Email Credentials Are Not Configured</p>
-            <p className="text-xs text-amber-200/80 mt-1">
-              <code>SMTP_HOST</code>, <code>SMTP_USER</code>, and <code>SMTP_PASSWORD</code> are currently empty in your deployment environment variables. Welcome messages, house rules, and reminder emails will not send until those Vercel/<code>.env</code> credentials are set.
+            <p className="font-bold text-amber-900">
+              SMTP Email Credentials Are Not Configured in This Environment
+            </p>
+            <p className="text-xs text-amber-800 mt-1">
+              Ensure <code>SMTP_HOST</code>, <code>SMTP_USER</code>, and{" "}
+              <code>SMTP_PASSWORD</code> are set in your Vercel environment variables so welcome
+              messages and house rules deliver automatically.
             </p>
           </div>
         </div>
       ) : (
-        <div className="bg-green-500/10 border border-green-500/20 text-green-300 p-4 rounded-xl mb-6 flex items-center gap-3 text-sm">
-          <CheckCircle2 size={18} className="text-green-400 shrink-0" />
-          <span>SMTP server is configured and ready to deliver welcome &amp; house rules emails.</span>
+        <div className="bg-emerald-50 border border-emerald-300 text-emerald-900 font-medium p-4 rounded-xl mb-6 flex items-center gap-3 text-sm">
+          <CheckCircle2 size={18} className="text-emerald-700 shrink-0" />
+          <span>
+            SMTP server is configured and ready to deliver welcome &amp; house rules emails.
+          </span>
         </div>
       )}
 
       {saved && (
-        <div className="bg-green-500/10 border border-green-500/30 text-green-400 p-4 rounded-xl mb-6 text-sm text-center font-bold animate-in fade-in slide-in-from-top-4">
+        <div className="bg-emerald-50 border border-emerald-300 text-emerald-900 p-4 rounded-xl mb-6 text-sm text-center font-bold">
           Email templates and targets saved successfully!
         </div>
       )}
 
       <div className="glass p-6 md:p-8 space-y-8">
         {emailSettings.map((s) => (
-          <div key={s.key} className="pb-6 border-b border-[rgba(255,255,255,0.05)] last:border-0 last:pb-0">
+          <div
+            key={s.key}
+            className="pb-6 border-b border-[#ddd3c6] last:border-0 last:pb-0"
+          >
             <div className="flex items-center justify-between gap-3 mb-2">
-              <label className="block text-sm font-bold text-white">{s.label}</label>
+              <label className="block text-sm font-bold text-[#14352b]">{s.label}</label>
               {s.key === "house_rules" && !settings[s.key] && (
                 <button
                   type="button"
                   onClick={() => setSettings({ ...settings, house_rules: DEFAULT_HOUSE_RULES })}
-                  className="text-xs px-3 py-1 rounded-full bg-[#ff7a1a]/15 text-[#ff7a1a] border border-[#ff7a1a]/30 hover:bg-[#ff7a1a]/25 transition flex items-center gap-1 font-semibold"
+                  className="text-xs px-3.5 py-1.5 rounded-full bg-[#14352b] text-white hover:bg-[#0e2820] transition flex items-center gap-1 font-semibold"
                 >
-                  <Sparkles size={12} /> Insert Default House Rules
+                  <Sparkles size={12} className="text-[#c9a15a]" /> Insert Default House Rules
                 </button>
               )}
             </div>
@@ -118,7 +150,7 @@ export default function AdminEmailsPage() {
                 onChange={(e) => setSettings({ ...settings, [s.key]: e.target.value })}
                 rows={6}
                 placeholder="Enter custom HTML or plain text message..."
-                className="w-full bg-[rgba(255,255,255,0.06)] border border-[rgba(255,255,255,0.1)] rounded-xl px-4 py-3 text-white focus:outline-none focus:border-[#ff7a1a] transition-colors resize-y leading-relaxed"
+                className="w-full bg-[#f7f1ea] border border-[#ddd3c6] rounded-xl px-4 py-3 text-[#1b2420] font-medium focus:outline-none focus:border-[#14352b] transition-colors resize-y leading-relaxed"
               />
             ) : (
               <input
@@ -126,11 +158,13 @@ export default function AdminEmailsPage() {
                 value={settings[s.key] || ""}
                 onChange={(e) => setSettings({ ...settings, [s.key]: e.target.value })}
                 placeholder="your@email.com"
-                className="w-full bg-[rgba(255,255,255,0.06)] border border-[rgba(255,255,255,0.1)] rounded-xl px-4 py-3 text-white focus:outline-none focus:border-[#ff7a1a] transition-colors"
+                className="w-full bg-[#f7f1ea] border border-[#ddd3c6] rounded-xl px-4 py-3 text-[#1b2420] font-medium focus:outline-none focus:border-[#14352b] transition-colors"
               />
             )}
-            <p className="text-xs text-gray-500 mt-2">
-              {s.type === "textarea" ? "You can use basic line breaks. The system will auto-format it securely within the HOJ template wrapper." : "This address will receive automated updates."}
+            <p className="text-xs text-[#4a5750] mt-2">
+              {s.type === "textarea"
+                ? "You can use basic line breaks. The system will auto-format it securely within the HOJ template wrapper."
+                : "This address will receive automated updates."}
             </p>
           </div>
         ))}

@@ -49,7 +49,10 @@ export default function AdminResidentsPage() {
   }
 
   async function updateStatus(id: string, status: string) {
-    if (status === "MOVED_OUT" && !confirm("Mark this resident as Checked Out and free their room?")) {
+    if (
+      status === "MOVED_OUT" &&
+      !confirm("Mark this resident as Checked Out and free their room?")
+    ) {
       return;
     }
     await fetch(`/api/residents/${id}`, {
@@ -149,10 +152,10 @@ export default function AdminResidentsPage() {
   };
 
   const statusColors: Record<string, string> = {
-    ACTIVE: "text-green-400 bg-green-500/10",
-    OVERDUE: "text-red-400 bg-red-500/10",
-    INACTIVE: "text-gray-400 bg-gray-500/10",
-    MOVED_OUT: "text-blue-400 bg-blue-500/10",
+    ACTIVE: "text-emerald-800 bg-emerald-50 border border-emerald-300",
+    OVERDUE: "text-red-800 bg-red-50 border border-red-300",
+    INACTIVE: "text-stone-700 bg-stone-100 border border-stone-300",
+    MOVED_OUT: "text-blue-800 bg-blue-50 border border-blue-300",
   };
 
   const statusLabels: Record<string, string> = {
@@ -218,30 +221,35 @@ export default function AdminResidentsPage() {
     <div>
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-8">
         <div>
-          <h1 className="font-display text-3xl text-white">Resident Management</h1>
-          <p className="text-[#b1b1ba] text-sm mt-1">
-            Track active residents, checked-out residents, room numbers, loyalty renewals, and due dates.
+          <span className="inline-block text-xs font-bold uppercase tracking-widest text-[#a8803c] mb-1">
+            Occupancy &amp; Renewals
+          </span>
+          <h1 className="font-display text-3xl text-[#14352b]">Resident Management</h1>
+          <p className="text-[#4a5750] text-sm mt-1">
+            Track active residents, checked-out residents, room numbers, loyalty renewals, and due
+            dates.
           </p>
         </div>
 
         <div className="flex flex-col sm:flex-row gap-3">
           <button
+            type="button"
             onClick={exportCSV}
             title="Export to CSV"
-            className="flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-white text-sm hover:bg-white/10 transition"
+            className="flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-white border border-[#ddd3c6] text-[#14352b] font-semibold text-sm hover:bg-[#f7f1ea] transition"
           >
             <Download size={16} /> Export
           </button>
           <div className="relative">
             <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-              <Search size={16} className="text-gray-500" />
+              <Search size={16} className="text-[#4a5750]" />
             </div>
             <input
               type="text"
               placeholder="Search residents or room..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full sm:w-[250px] bg-[rgba(255,255,255,0.06)] border border-[rgba(255,255,255,0.1)] rounded-xl pl-10 pr-4 py-2.5 text-sm text-white focus:outline-none focus:border-[#ff7a1a] transition-all placeholder:text-gray-500"
+              className="w-full sm:w-[250px] bg-white border border-[#ddd3c6] rounded-xl pl-10 pr-4 py-2.5 text-sm text-[#1b2420] font-medium focus:outline-none focus:border-[#14352b] transition-all placeholder:text-[#5d6a63]/75"
             />
           </div>
 
@@ -249,47 +257,59 @@ export default function AdminResidentsPage() {
             <select
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value)}
-              className="appearance-none w-full bg-[rgba(255,255,255,0.06)] border border-[rgba(255,255,255,0.1)] rounded-xl pl-10 pr-8 py-2.5 text-sm text-[#b1b1ba] focus:outline-none focus:border-[#ff7a1a] transition-all cursor-pointer"
+              className="appearance-none w-full bg-white border border-[#ddd3c6] rounded-xl pl-10 pr-8 py-2.5 text-sm text-[#14352b] font-semibold focus:outline-none focus:border-[#14352b] transition-all cursor-pointer"
             >
-              <option value="ALL" className="bg-[#0a0a0c]">All Status</option>
-              <option value="ACTIVE" className="bg-[#0a0a0c]">Active Residents</option>
-              <option value="OVERDUE" className="bg-[#0a0a0c]">Overdue</option>
-              <option value="MOVED_OUT" className="bg-[#0a0a0c]">Checked Out Residents</option>
-              <option value="INACTIVE" className="bg-[#0a0a0c]">Inactive</option>
+              <option value="ALL">All Status</option>
+              <option value="ACTIVE">Active Residents</option>
+              <option value="OVERDUE">Overdue</option>
+              <option value="MOVED_OUT">Checked Out Residents</option>
+              <option value="INACTIVE">Inactive</option>
             </select>
             <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-              <Filter size={14} className="text-gray-500" />
+              <Filter size={14} className="text-[#14352b]" />
             </div>
           </div>
         </div>
       </div>
 
       {/* 2-Day Prior Due Date Alerts */}
-      {residents.filter((r) => r.status === "ACTIVE" && (isOverdue(r.dueDate) || isDueSoon(r.dueDate))).length > 0 && (
-        <div className="bg-[rgba(255,122,26,0.08)] border border-[rgba(255,122,26,0.2)] rounded-2xl p-5 mb-8">
-          <h3 className="flex items-center gap-2 font-bold text-[#ff7a1a] mb-3">
-            <AlertTriangle size={18} /> Due Within 2 Days / Overdue Renewals
+      {residents.filter(
+        (r) => r.status === "ACTIVE" && (isOverdue(r.dueDate) || isDueSoon(r.dueDate))
+      ).length > 0 && (
+        <div className="bg-amber-50 border border-amber-300 rounded-2xl p-5 mb-8">
+          <h3 className="flex items-center gap-2 font-bold text-amber-900 mb-3">
+            <AlertTriangle size={18} className="text-amber-700" /> Due Within 2 Days / Overdue
+            Renewals
           </h3>
           <div className="space-y-2">
             {residents
-              .filter((r) => r.status === "ACTIVE" && (isOverdue(r.dueDate) || isDueSoon(r.dueDate)))
+              .filter(
+                (r) => r.status === "ACTIVE" && (isOverdue(r.dueDate) || isDueSoon(r.dueDate))
+              )
               .map((r: any) => (
                 <div
                   key={r.id}
-                  className="flex flex-wrap items-center justify-between gap-2 text-sm p-3 rounded-xl bg-[rgba(0,0,0,0.2)]"
+                  className="flex flex-wrap items-center justify-between gap-2 text-sm p-3 rounded-xl bg-white border border-amber-200"
                 >
-                  <span className="text-white font-medium">
+                  <span className="text-[#14352b] font-semibold">
                     {r.name} — {r.listing?.title}
                     {r.room?.roomNumber ? ` (${r.room.roomNumber})` : ""}
                   </span>
                   <div className="flex items-center gap-3">
-                    <span className={isOverdue(r.dueDate) ? "text-red-400 font-bold" : "text-yellow-400"}>
+                    <span
+                      className={
+                        isOverdue(r.dueDate)
+                          ? "text-red-700 font-bold"
+                          : "text-amber-800 font-semibold"
+                      }
+                    >
                       Due: {new Date(r.dueDate).toLocaleDateString()}{" "}
                       {isOverdue(r.dueDate) ? "(OVERDUE)" : "(Due in ≤ 2 Days)"}
                     </span>
                     <button
+                      type="button"
                       onClick={() => openRenewModal(r)}
-                      className="px-3 py-1 rounded-lg bg-green-500/10 text-green-400 font-medium text-xs hover:bg-green-500/20 transition flex items-center gap-1"
+                      className="px-3 py-1 rounded-full bg-[#14352b] text-white font-semibold text-xs hover:bg-[#0e2820] transition flex items-center gap-1"
                     >
                       <RefreshCw size={12} /> Renew
                     </button>
@@ -303,27 +323,29 @@ export default function AdminResidentsPage() {
       {/* Residents Table */}
       <div className="glass overflow-x-auto">
         <table className="w-full text-sm text-left">
-          <thead className="bg-[#121216] text-[#b1b1ba] border-b border-[rgba(255,255,255,0.08)]">
+          <thead className="bg-[#f7f1ea] text-[#14352b] border-b border-[#ddd3c6]">
             <tr>
-              <th className="py-3 px-5 font-medium">Resident</th>
-              <th className="py-3 px-5 font-medium">Listing &amp; Room</th>
-              <th className="py-3 px-5 font-medium">Check-in</th>
-              <th className="py-3 px-5 font-medium">Due Date</th>
-              <th className="py-3 px-5 font-medium">Status</th>
-              <th className="py-3 px-5 font-medium text-right">Actions</th>
+              <th className="py-3.5 px-5 font-bold">Resident</th>
+              <th className="py-3.5 px-5 font-bold">Listing &amp; Room</th>
+              <th className="py-3.5 px-5 font-bold">Check-in</th>
+              <th className="py-3.5 px-5 font-bold">Due Date</th>
+              <th className="py-3.5 px-5 font-bold">Status</th>
+              <th className="py-3.5 px-5 font-bold text-right">Actions</th>
             </tr>
           </thead>
           <tbody>
             {loading ? (
               <tr>
-                <td colSpan={6} className="py-10 text-center text-gray-500">Loading...</td>
+                <td colSpan={6} className="py-10 text-center text-[#4a5750]">
+                  Loading...
+                </td>
               </tr>
             ) : filteredResidents.length === 0 ? (
               <tr>
                 <td colSpan={6} className="py-12">
                   <div className="text-center flex flex-col items-center">
-                    <Search size={32} className="text-white/10 mb-3" />
-                    <p className="text-gray-400 font-medium">No residents found</p>
+                    <Search size={32} className="text-[#14352b]/20 mb-3" />
+                    <p className="text-[#4a5750] font-medium">No residents found</p>
                   </div>
                 </td>
               </tr>
@@ -332,44 +354,50 @@ export default function AdminResidentsPage() {
                 const renewalsCount = r._count?.renewals || 0;
                 const isLoyaltyVip = renewalsCount >= 5;
                 const listingRooms = rooms.filter(
-                  (rm) => rm.listingId === r.listingId && (rm.status === "VACANT" || rm.id === r.roomId)
+                  (rm) =>
+                    rm.listingId === r.listingId &&
+                    (rm.status === "VACANT" || rm.id === r.roomId)
                 );
 
                 return (
-                  <tr key={r.id} className="border-b border-[rgba(255,255,255,0.05)] hover:bg-[rgba(255,255,255,0.02)]">
+                  <tr
+                    key={r.id}
+                    className="border-b border-[#ddd3c6]/60 hover:bg-[#f7f1ea]/50"
+                  >
                     <td className="py-4 px-5">
                       <div className="flex items-center gap-2">
-                        <span className="font-medium text-white">{r.name}</span>
+                        <span className="font-semibold text-[#14352b]">{r.name}</span>
                         {isLoyaltyVip ? (
-                          <span className="inline-flex items-center gap-1 text-[10px] px-2 py-0.5 rounded-full bg-[#ff7a1a]/20 text-[#ff7a1a] font-bold">
+                          <span className="inline-flex items-center gap-1 text-[10px] px-2 py-0.5 rounded-full bg-[#c9a15a] text-[#0e2820] font-bold">
                             <Award size={10} /> 3% VIP ({renewalsCount}x)
                           </span>
                         ) : renewalsCount > 0 ? (
-                          <span className="text-[10px] px-2 py-0.5 rounded-full bg-white/5 text-gray-400">
+                          <span className="text-[10px] px-2 py-0.5 rounded-full bg-[#f7f1ea] border border-[#ddd3c6] text-[#4a5750] font-semibold">
                             {renewalsCount}/5 renewals
                           </span>
                         ) : null}
                       </div>
-                      <span className="text-xs text-gray-500">
+                      <span className="text-xs text-[#4a5750] font-medium">
                         {r.phone} {r.email ? `· ${r.email}` : ""}
                       </span>
                       <br />
-                      <span className="text-xs text-gray-600">
+                      <span className="text-xs text-[#5d6a63]">
                         {r.emergencyContact} ({r.emergencyRel})
                       </span>
                     </td>
 
-                    <td className="py-4 px-5 text-[#b1b1ba]">
+                    <td className="py-4 px-5 text-[#1b2420] font-medium">
                       <div>
                         {r.listing?.house?.name} — {r.listing?.title}
                       </div>
-                      {(r.status === "ACTIVE" || r.status === "OVERDUE") && listingRooms.length > 0 ? (
+                      {(r.status === "ACTIVE" || r.status === "OVERDUE") &&
+                      listingRooms.length > 0 ? (
                         <div className="mt-1.5 flex items-center gap-1.5">
-                          <DoorOpen size={12} className="text-[#ff7a1a]" />
+                          <DoorOpen size={13} className="text-[#14352b]" />
                           <select
                             value={r.roomId || ""}
                             onChange={(e) => updateRoomAssignment(r.id, e.target.value)}
-                            className="bg-black/40 border border-white/10 rounded-lg px-2 py-1 text-xs text-white"
+                            className="bg-[#f7f1ea] border border-[#ddd3c6] rounded-lg px-2 py-1 text-xs text-[#1b2420] font-semibold"
                           >
                             <option value="">Assign Room...</option>
                             {listingRooms.map((rm) => (
@@ -380,38 +408,46 @@ export default function AdminResidentsPage() {
                           </select>
                         </div>
                       ) : r.room?.roomNumber ? (
-                        <span className="inline-block mt-1 text-[11px] px-2 py-0.5 rounded bg-green-500/15 text-green-400 font-semibold">
+                        <span className="inline-block mt-1 text-[11px] px-2 py-0.5 rounded-full bg-green-100 border border-green-400 text-green-900 font-bold">
                           {r.room.roomNumber}
                         </span>
                       ) : null}
                     </td>
 
-                    <td className="py-4 px-5 text-[#b1b1ba]">
+                    <td className="py-4 px-5 text-[#1b2420]">
                       {new Date(r.checkInDate).toLocaleDateString()}
                     </td>
 
                     <td className="py-4 px-5">
                       <span
-                        className={`font-medium ${
+                        className={`font-bold ${
                           isOverdue(r.dueDate)
-                            ? "text-red-400"
+                            ? "text-red-700"
                             : isDueSoon(r.dueDate)
-                            ? "text-yellow-400"
-                            : "text-white"
+                            ? "text-amber-700"
+                            : "text-[#14352b]"
                         }`}
                       >
                         {new Date(r.dueDate).toLocaleDateString()}
                       </span>
                       <br />
-                      <span className="text-xs text-gray-600">
+                      <span className="text-xs text-[#4a5750]">
                         {r.durationCount}{" "}
-                        {r.duration === "DAILY" ? "day" : r.duration === "WEEKLY" ? "week" : "month"}
+                        {r.duration === "DAILY"
+                          ? "day"
+                          : r.duration === "WEEKLY"
+                          ? "week"
+                          : "month"}
                         {r.durationCount > 1 ? "s" : ""}
                       </span>
                     </td>
 
                     <td className="py-4 px-5">
-                      <span className={`px-2.5 py-1 rounded-full text-xs font-bold ${statusColors[r.status]}`}>
+                      <span
+                        className={`px-2.5 py-1 rounded-full text-xs font-bold ${
+                          statusColors[r.status] || ""
+                        }`}
+                      >
                         {statusLabels[r.status] || r.status}
                       </span>
                     </td>
@@ -421,28 +457,35 @@ export default function AdminResidentsPage() {
                         {(r.status === "ACTIVE" || r.status === "OVERDUE") && (
                           <>
                             {(isOverdue(r.dueDate) || isDueSoon(r.dueDate)) && (
-                              <div className="flex gap-1.5 mr-2 pr-2 border-r border-white/10">
+                              <div className="flex gap-1.5 mr-2 pr-2 border-r border-[#ddd3c6]">
                                 {r.phone && (
                                   <>
                                     <a
-                                      href={`https://wa.me/${r.phone.replace(/\D/g, "")}?text=${encodeURIComponent(
+                                      href={`https://wa.me/${r.phone.replace(
+                                        /\D/g,
+                                        ""
+                                      )}?text=${encodeURIComponent(
                                         `Hi ${r.name}, this is a gentle reminder from House of Jesse Hostel regarding your stay at ${
                                           r.listing?.title || "our hostel"
                                         }. Your rent is ${
-                                          isOverdue(r.dueDate) ? "*currently OVERDUE*" : "*DUE SOON*"
-                                        } (Due Date: ${new Date(r.dueDate).toDateString()}). Please check in with administration and renew your stay to avoid inconveniences. Thank you!`
+                                          isOverdue(r.dueDate)
+                                            ? "*currently OVERDUE*"
+                                            : "*DUE SOON*"
+                                        } (Due Date: ${new Date(
+                                          r.dueDate
+                                        ).toDateString()}). Please check in with administration and renew your stay to avoid inconveniences. Thank you!`
                                       )}`}
                                       target="_blank"
                                       rel="noopener noreferrer"
                                       title="WhatsApp Reminder"
-                                      className="p-1.5 rounded-lg bg-[#25D366]/10 hover:bg-[#25D366]/20 transition text-[#25D366]"
+                                      className="p-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 border border-emerald-300 transition text-emerald-800"
                                     >
                                       <MessageCircle size={15} />
                                     </a>
                                     <a
                                       href={`tel:${r.phone}`}
                                       title="Call Resident"
-                                      className="p-1.5 rounded-lg bg-blue-500/10 hover:bg-blue-500/20 transition text-blue-400"
+                                      className="p-1.5 rounded-lg bg-blue-50 hover:bg-blue-100 border border-blue-300 transition text-blue-800"
                                     >
                                       <Phone size={15} />
                                     </a>
@@ -454,7 +497,7 @@ export default function AdminResidentsPage() {
                                       "Rent Reminder - House of Jesse Hostel"
                                     )}`}
                                     title="Email Reminder"
-                                    className="p-1.5 rounded-lg bg-indigo-500/10 hover:bg-indigo-500/20 transition text-indigo-400"
+                                    className="p-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 border border-amber-300 transition text-amber-800"
                                   >
                                     <Mail size={15} />
                                   </a>
@@ -462,27 +505,29 @@ export default function AdminResidentsPage() {
                               </div>
                             )}
                             <button
+                              type="button"
                               onClick={() => openRenewModal(r)}
                               title="Renew / Extend Stay"
-                              className="px-3 py-1.5 rounded-lg bg-green-500/10 text-green-400 font-medium text-xs hover:bg-green-500/20 transition flex items-center gap-1"
+                              className="px-3 py-1.5 rounded-full bg-[#14352b] text-white font-semibold text-xs hover:bg-[#0e2820] transition flex items-center gap-1"
                             >
-                              <RefreshCw size={14} /> Renew
+                              <RefreshCw size={13} /> Renew
                             </button>
                             <button
+                              type="button"
                               onClick={() => updateStatus(r.id, "MOVED_OUT")}
                               title="Mark Checked Out"
-                              className="p-2 rounded-lg hover:bg-red-500/10 transition"
+                              className="p-2 rounded-lg hover:bg-red-50 transition"
                             >
-                              <MoveOut size={16} className="text-red-400" />
+                              <MoveOut size={16} className="text-red-700" />
                             </button>
                           </>
                         )}
                         <Link
                           href={`/admin/residents/${r.id}`}
                           title="View History & Receipts"
-                          className="p-2 rounded-lg hover:bg-[rgba(255,255,255,0.05)] transition"
+                          className="p-2 rounded-lg hover:bg-[#f7f1ea] transition"
                         >
-                          <FileText size={16} className="text-[#b1b1ba]" />
+                          <FileText size={16} className="text-[#14352b]" />
                         </Link>
                       </div>
                     </td>
@@ -497,36 +542,46 @@ export default function AdminResidentsPage() {
       {/* Renew Modal */}
       {renewModal.open && renewModal.resident && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4">
-          <div className="bg-[#14141a] border border-[rgba(255,255,255,0.1)] rounded-2xl shadow-2xl w-full max-w-md p-6 md:p-8 relative">
+          <div className="bg-white border border-[#ddd3c6] rounded-2xl shadow-2xl w-full max-w-md p-6 md:p-8 relative text-[#1b2420]">
             <button
+              type="button"
               onClick={() => setRenewModal({ open: false, resident: null })}
-              className="absolute top-4 right-4 text-gray-500 hover:text-white transition"
+              className="absolute top-4 right-4 text-[#4a5750] hover:text-[#14352b] transition"
             >
               <X size={20} />
             </button>
 
-            <h2 className="font-display text-2xl text-white mb-1">Extend Stay</h2>
-            <p className="text-[#b1b1ba] text-sm mb-6">
-              Renew stay for <strong className="text-white">{renewModal.resident.name}</strong>
+            <h2 className="font-display text-2xl text-[#14352b] mb-1">Extend Stay</h2>
+            <p className="text-[#4a5750] text-sm mb-6">
+              Renew stay for{" "}
+              <strong className="text-[#14352b]">{renewModal.resident.name}</strong>
             </p>
 
-            <div className="bg-[rgba(255,255,255,0.04)] border border-[rgba(255,255,255,0.08)] rounded-xl p-4 mb-6 space-y-2 text-sm">
+            <div className="bg-[#f7f1ea] border border-[#ddd3c6] rounded-xl p-4 mb-6 space-y-2 text-sm">
               <div className="flex justify-between">
-                <span className="text-gray-500">Accommodation</span>
-                <span className="text-white font-medium">{renewModal.resident.listing?.title}</span>
+                <span className="text-[#4a5750]">Accommodation</span>
+                <span className="text-[#1b2420] font-semibold">
+                  {renewModal.resident.listing?.title}
+                </span>
               </div>
               <div className="flex justify-between">
-                <span className="text-gray-500">Completed Renewals</span>
-                <span className={pricePreview.eligible ? "text-green-400 font-bold" : "text-white"}>
+                <span className="text-[#4a5750]">Completed Renewals</span>
+                <span
+                  className={
+                    pricePreview.eligible
+                      ? "text-emerald-800 font-bold"
+                      : "text-[#1b2420] font-semibold"
+                  }
+                >
                   {renewModal.resident._count?.renewals || 0} / 5{" "}
                   {pricePreview.eligible && "(3% VIP Eligible!)"}
                 </span>
               </div>
               <div className="flex justify-between">
-                <span className="text-gray-500">Current Due Date</span>
+                <span className="text-[#4a5750]">Current Due Date</span>
                 <span
-                  className={`font-medium ${
-                    isOverdue(renewModal.resident.dueDate) ? "text-red-400" : "text-white"
+                  className={`font-bold ${
+                    isOverdue(renewModal.resident.dueDate) ? "text-red-700" : "text-[#14352b]"
                   }`}
                 >
                   {new Date(renewModal.resident.dueDate).toLocaleDateString()}
@@ -536,7 +591,7 @@ export default function AdminResidentsPage() {
 
             <div className="space-y-4 mb-6">
               <div>
-                <label className="block text-sm font-medium mb-2 text-gray-300">
+                <label className="block text-xs font-bold uppercase tracking-wider text-[#14352b] mb-2">
                   Extension Duration
                 </label>
                 <select
@@ -544,15 +599,15 @@ export default function AdminResidentsPage() {
                   onChange={(e) =>
                     setRenewForm({ ...renewForm, extensionDuration: e.target.value })
                   }
-                  className="w-full bg-[rgba(255,255,255,0.06)] border border-[rgba(255,255,255,0.1)] rounded-xl px-4 py-3 text-white focus:outline-none focus:border-[#ff7a1a] transition-colors"
+                  className="w-full bg-[#f7f1ea] border border-[#ddd3c6] rounded-xl px-4 py-3 text-[#1b2420] font-medium focus:outline-none focus:border-[#14352b]"
                 >
-                  <option value="DAILY" className="bg-[#0a0a0c]">Daily</option>
-                  <option value="WEEKLY" className="bg-[#0a0a0c]">Weekly</option>
-                  <option value="MONTHLY" className="bg-[#0a0a0c]">Monthly</option>
+                  <option value="DAILY">Daily</option>
+                  <option value="WEEKLY">Weekly</option>
+                  <option value="MONTHLY">Monthly</option>
                 </select>
               </div>
               <div>
-                <label className="block text-sm font-medium mb-2 text-gray-300">
+                <label className="block text-xs font-bold uppercase tracking-wider text-[#14352b] mb-2">
                   Number of{" "}
                   {renewForm.extensionDuration === "DAILY"
                     ? "Days"
@@ -565,44 +620,48 @@ export default function AdminResidentsPage() {
                   min="1"
                   value={renewForm.extensionCount}
                   onChange={(e) => setRenewForm({ ...renewForm, extensionCount: e.target.value })}
-                  className="w-full bg-[rgba(255,255,255,0.06)] border border-[rgba(255,255,255,0.1)] rounded-xl px-4 py-3 text-white focus:outline-none focus:border-[#ff7a1a] transition-colors"
+                  className="w-full bg-[#f7f1ea] border border-[#ddd3c6] rounded-xl px-4 py-3 text-[#1b2420] font-medium focus:outline-none focus:border-[#14352b]"
                 />
               </div>
             </div>
 
-            <div className="bg-[rgba(255,122,26,0.08)] border border-[rgba(255,122,26,0.15)] rounded-xl p-4 mb-6 space-y-1.5">
+            <div className="bg-[#14352b] text-white rounded-xl p-4 mb-6 space-y-1.5">
               <div className="flex items-center justify-between">
-                <span className="text-sm text-[#ffd2b0] font-medium">New Due Date</span>
-                <span className="text-[#ff7a1a] font-bold">{previewNewDueDate()}</span>
+                <span className="text-sm text-[#e9e2d6] font-medium">New Due Date</span>
+                <span className="text-[#c9a15a] font-bold">{previewNewDueDate()}</span>
               </div>
               <div className="flex items-center justify-between text-sm">
-                <span className="text-gray-300">Amount Due</span>
+                <span className="text-[#e9e2d6]">Amount Due</span>
                 <div className="text-right">
                   {pricePreview.eligible && (
-                    <span className="text-xs text-green-400 mr-2">
+                    <span className="text-xs text-[#c9a15a] mr-2 font-semibold">
                       (-₦{pricePreview.discount.toLocaleString()} 3% VIP)
                     </span>
                   )}
-                  <span className="text-white font-bold">₦{pricePreview.total.toLocaleString()}</span>
+                  <span className="text-white font-bold">
+                    ₦{pricePreview.total.toLocaleString()}
+                  </span>
                 </div>
               </div>
             </div>
 
             <div className="flex gap-3">
               <button
+                type="button"
                 onClick={() => setRenewModal({ open: false, resident: null })}
-                className="flex-1 py-3 rounded-xl bg-[rgba(255,255,255,0.05)] border border-[rgba(255,255,255,0.1)] text-white font-medium text-sm hover:bg-[rgba(255,255,255,0.08)] transition"
+                className="flex-1 py-3 rounded-full bg-[#f7f1ea] border border-[#ddd3c6] text-[#1b2420] font-semibold text-sm hover:bg-[#ddd3c6]/50 transition"
               >
                 Cancel
               </button>
               <button
+                type="button"
                 onClick={handleRenew}
                 disabled={
                   renewing ||
                   renewForm.extensionCount === "" ||
                   Number(renewForm.extensionCount) < 1
                 }
-                className="flex-1 py-3 rounded-xl bg-gradient-to-br from-[#ff7a1a] to-[#ff9f5a] text-[#111] font-bold text-sm disabled:opacity-50 shadow-[0_10px_30px_rgba(255,122,26,0.25)] hover:scale-[1.01] transition-transform flex items-center justify-center gap-2"
+                className="flex-1 py-3 rounded-full bg-[#14352b] hover:bg-[#0e2820] text-white font-semibold text-sm disabled:opacity-50 transition-colors flex items-center justify-center gap-2"
               >
                 <CheckCircle size={16} /> {renewing ? "Extending..." : "Confirm Extension"}
               </button>

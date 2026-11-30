@@ -18,24 +18,24 @@ export default async function AdminLayout({
 
   const logoSetting = await prisma.setting.findUnique({ where: { key: "logo_url" } });
   const logoUrl = logoSetting?.value;
-  
+
   const botSetting = await prisma.setting.findUnique({ where: { key: "system_bot_enabled" } });
   const isBotEnabled = botSetting?.value === "true";
 
   return (
-    <div className="admin-shell min-h-screen bg-[#080809] text-[#f5f5f7] lg:flex">
+    <div className="admin-shell min-h-screen bg-[#f7f1ea] text-[#1b2420] lg:flex">
       <AdminSidebar session={session} logoUrl={logoUrl} />
 
       {/* Main content */}
       <main className="flex-1 w-full lg:pt-0 pt-16 transition-all duration-300">
         <div className="p-4 md:p-8 lg:p-10 w-full max-w-[1400px] mx-auto overflow-x-auto">
-          <div className="rounded-3xl bg-[rgba(255,255,255,0.015)] border border-white/5 p-4 md:p-8 min-h-[calc(100vh-140px)] shadow-2xl">
+          <div className="rounded-3xl bg-white/75 border border-[#ddd3c6] p-4 md:p-8 min-h-[calc(100vh-140px)] shadow-[0_12px_35px_rgba(14,40,32,0.06)]">
             {children}
           </div>
         </div>
       </main>
 
-      {/* Beta System Bot */}
+      {/* Admin Assistant */}
       {isBotEnabled && <DraggableBot />}
     </div>
   );

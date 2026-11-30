@@ -1,7 +1,19 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { Plus, Edit, Trash2, Eye, EyeOff, Star, DoorOpen, Wrench, UserPlus, Check, X } from "lucide-react";
+import {
+  Plus,
+  Edit,
+  Trash2,
+  Eye,
+  EyeOff,
+  Star,
+  DoorOpen,
+  Wrench,
+  UserPlus,
+  Check,
+  X,
+} from "lucide-react";
 
 export default function AdminListingsPage() {
   const [listings, setListings] = useState<any[]>([]);
@@ -17,16 +29,30 @@ export default function AdminListingsPage() {
 
   const [editingId, setEditingId] = useState<string | null>(null);
   const [editingHouseId, setEditingHouseId] = useState<string | null>(null);
-  const [editingRoom, setEditingRoom] = useState<{ id: string; roomNumber: string; label: string } | null>(null);
+  const [editingRoom, setEditingRoom] = useState<{
+    id: string;
+    roomNumber: string;
+    label: string;
+  } | null>(null);
   const [assigningRoomId, setAssigningRoomId] = useState<string | null>(null);
 
   const [form, setForm] = useState<any>({
-    houseId: "", title: "", type: "BED_SPACE", price: "", capacity: "",
-    description: "", isFeatured: false, isPublished: true,
+    houseId: "",
+    title: "",
+    type: "BED_SPACE",
+    price: "",
+    capacity: "",
+    description: "",
+    isFeatured: false,
+    isPublished: true,
   });
 
   const [houseForm, setHouseForm] = useState({
-    name: "", location: "", address: "", description: "", isActive: true,
+    name: "",
+    location: "",
+    address: "",
+    description: "",
+    isActive: true,
   });
 
   const [roomForm, setRoomForm] = useState({
@@ -80,7 +106,16 @@ export default function AdminListingsPage() {
 
     setShowForm(false);
     setEditingId(null);
-    setForm({ houseId: "", title: "", type: "BED_SPACE", price: "", capacity: "", description: "", isFeatured: false, isPublished: true });
+    setForm({
+      houseId: "",
+      title: "",
+      type: "BED_SPACE",
+      price: "",
+      capacity: "",
+      description: "",
+      isFeatured: false,
+      isPublished: true,
+    });
     fetchData();
   }
 
@@ -101,9 +136,14 @@ export default function AdminListingsPage() {
 
   function startEdit(listing: any) {
     setForm({
-      houseId: listing.houseId, title: listing.title, type: listing.type,
-      price: listing.price, capacity: listing.capacity, description: listing.description || "",
-      isFeatured: listing.isFeatured, isPublished: listing.isPublished,
+      houseId: listing.houseId,
+      title: listing.title,
+      type: listing.type,
+      price: listing.price,
+      capacity: listing.capacity,
+      description: listing.description || "",
+      isFeatured: listing.isFeatured,
+      isPublished: listing.isPublished,
     });
     setEditingId(listing.id);
     setShowForm(true);
@@ -126,15 +166,23 @@ export default function AdminListingsPage() {
   }
 
   async function handleDeleteHouse(id: string) {
-    if (!confirm("Are you sure? This will delete the house AND all its associated listings and bookings!")) return;
+    if (
+      !confirm(
+        "Are you sure? This will delete the house AND all its associated listings and bookings!"
+      )
+    )
+      return;
     await fetch(`/api/houses/${id}`, { method: "DELETE" });
     fetchData();
   }
 
   function startEditHouse(house: any) {
     setHouseForm({
-      name: house.name, location: house.location, address: house.address || "",
-      description: house.description || "", isActive: house.isActive,
+      name: house.name,
+      location: house.location,
+      address: house.address || "",
+      description: house.description || "",
+      isActive: house.isActive,
     });
     setEditingHouseId(house.id);
     setShowHouseForm(true);
@@ -209,10 +257,10 @@ export default function AdminListingsPage() {
   }
 
   const statusColors: Record<string, string> = {
-    AVAILABLE: "text-green-400 bg-green-500/10",
-    LIMITED: "text-yellow-400 bg-yellow-500/10",
-    OCCUPIED: "text-red-400 bg-red-500/10",
-    MAINTENANCE: "text-gray-400 bg-gray-500/10",
+    AVAILABLE: "text-emerald-800 bg-emerald-50 border border-emerald-300",
+    LIMITED: "text-amber-800 bg-amber-50 border border-amber-300",
+    OCCUPIED: "text-stone-800 bg-stone-100 border border-stone-300",
+    MAINTENANCE: "text-gray-700 bg-gray-100 border border-gray-300",
   };
 
   const occupiedRoomsCount = rooms.filter((r) => r.status === "OCCUPIED").length;
@@ -223,38 +271,53 @@ export default function AdminListingsPage() {
     <div>
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 gap-4">
         <div>
-          <h1 className="font-display text-3xl text-white">Listings, Houses &amp; Room Map</h1>
-          <p className="text-[#b1b1ba] text-sm mt-1">
+          <span className="inline-block text-xs font-bold uppercase tracking-widest text-[#a8803c] mb-1">
+            Property &amp; Room Inventory
+          </span>
+          <h1 className="font-display text-3xl text-[#14352b]">
+            Listings, Houses &amp; Room Map
+          </h1>
+          <p className="text-[#4a5750] text-sm mt-1">
             Manage properties, listings, and labeled room numbers (Green = Occupied, Red = Vacant).
           </p>
         </div>
-        <div className="flex bg-[rgba(255,255,255,0.05)] border border-[rgba(255,255,255,0.08)] rounded-full p-1">
+        <div className="flex bg-[#f7f1ea] border border-[#ddd3c6] rounded-full p-1">
           <button
+            type="button"
             onClick={() => setActiveTab("houses")}
             className={`px-4 py-2 rounded-full text-sm font-bold transition ${
-              activeTab === "houses" ? "bg-[#ff7a1a] text-[#111]" : "text-[#b1b1ba] hover:text-white"
+              activeTab === "houses"
+                ? "bg-[#14352b] text-white"
+                : "text-[#4a5750] hover:text-[#14352b]"
             }`}
           >
             Houses
           </button>
           <button
+            type="button"
             onClick={() => setActiveTab("listings")}
             className={`px-4 py-2 rounded-full text-sm font-bold transition ${
-              activeTab === "listings" ? "bg-[#ff7a1a] text-[#111]" : "text-[#b1b1ba] hover:text-white"
+              activeTab === "listings"
+                ? "bg-[#14352b] text-white"
+                : "text-[#4a5750] hover:text-[#14352b]"
             }`}
           >
             Listings
           </button>
           <button
+            type="button"
             onClick={() => setActiveTab("rooms")}
             className={`px-4 py-2 rounded-full text-sm font-bold transition flex items-center gap-1.5 ${
-              activeTab === "rooms" ? "bg-[#ff7a1a] text-[#111]" : "text-[#b1b1ba] hover:text-white"
+              activeTab === "rooms"
+                ? "bg-[#14352b] text-white"
+                : "text-[#4a5750] hover:text-[#14352b]"
             }`}
           >
             <DoorOpen size={15} /> Room Map ({rooms.length})
           </button>
         </div>
         <button
+          type="button"
           onClick={() => {
             if (activeTab === "listings") {
               setShowForm(true);
@@ -270,7 +333,7 @@ export default function AdminListingsPage() {
               setShowRoomForm(true);
             }
           }}
-          className="flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-br from-[#ff7a1a] to-[#ff9f5a] text-[#111] font-bold text-sm"
+          className="flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#14352b] hover:bg-[#0e2820] text-white font-semibold text-sm transition-colors"
         >
           <Plus size={16} />{" "}
           {activeTab === "listings"
@@ -283,63 +346,126 @@ export default function AdminListingsPage() {
 
       {/* Create/Edit Listing Form */}
       {showForm && (
-        <div className="glass p-6 mb-8 border-[#ff7a1a]/20">
-          <h2 className="font-display text-xl mb-4 text-white">{editingId ? "Edit Listing" : "Create New Listing"}</h2>
+        <div className="glass p-6 mb-8">
+          <h2 className="font-display text-xl mb-4 text-[#14352b]">
+            {editingId ? "Edit Listing" : "Create New Listing"}
+          </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5 mb-5">
             <div>
-              <label className="block text-sm font-medium mb-2 text-gray-300">House / Location *</label>
-              <select value={form.houseId} onChange={(e) => setForm({ ...form, houseId: e.target.value })}
-                className="w-full bg-[rgba(255,255,255,0.06)] border border-[rgba(255,255,255,0.1)] rounded-xl px-4 py-3 text-white focus:outline-none focus:border-[#ff7a1a]">
-                <option value="" className="bg-[#121216] text-white">Select house</option>
-                {houses.map((h: any) => <option key={h.id} value={h.id} className="bg-[#121216] text-white">{h.name} — {h.location}</option>)}
+              <label className="block text-xs font-bold uppercase tracking-wider text-[#14352b] mb-2">
+                House / Location *
+              </label>
+              <select
+                value={form.houseId}
+                onChange={(e) => setForm({ ...form, houseId: e.target.value })}
+                className="w-full bg-[#f7f1ea] border border-[#ddd3c6] rounded-xl px-4 py-3 text-[#1b2420] font-medium focus:outline-none focus:border-[#14352b]"
+              >
+                <option value="">Select house</option>
+                {houses.map((h: any) => (
+                  <option key={h.id} value={h.id}>
+                    {h.name} — {h.location}
+                  </option>
+                ))}
               </select>
             </div>
             <div>
-              <label className="block text-sm font-medium mb-2 text-gray-300">Title *</label>
-              <input type="text" value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })}
-                placeholder="e.g. 7 Bed Spaces" className="w-full bg-[rgba(255,255,255,0.06)] border border-[rgba(255,255,255,0.1)] rounded-xl px-4 py-3 text-white focus:outline-none focus:border-[#ff7a1a]" />
+              <label className="block text-xs font-bold uppercase tracking-wider text-[#14352b] mb-2">
+                Title *
+              </label>
+              <input
+                type="text"
+                value={form.title}
+                onChange={(e) => setForm({ ...form, title: e.target.value })}
+                placeholder="e.g. 7 Bed Spaces"
+                className="w-full bg-[#f7f1ea] border border-[#ddd3c6] rounded-xl px-4 py-3 text-[#1b2420] font-medium focus:outline-none focus:border-[#14352b]"
+              />
             </div>
             <div>
-              <label className="block text-sm font-medium mb-2 text-gray-300">Type *</label>
-              <select value={form.type} onChange={(e) => setForm({ ...form, type: e.target.value })}
-                className="w-full bg-[rgba(255,255,255,0.06)] border border-[rgba(255,255,255,0.1)] rounded-xl px-4 py-3 text-white focus:outline-none focus:border-[#ff7a1a]">
-                <option value="BED_SPACE" className="bg-[#121216] text-white">Bed Space</option>
-                <option value="SINGLE_ROOM" className="bg-[#121216] text-white">Single Room</option>
-                <option value="PREMIUM_SINGLE_ROOM" className="bg-[#121216] text-white">Premium Single Room</option>
-                <option value="APARTMENT" className="bg-[#121216] text-white">Apartment</option>
+              <label className="block text-xs font-bold uppercase tracking-wider text-[#14352b] mb-2">
+                Type *
+              </label>
+              <select
+                value={form.type}
+                onChange={(e) => setForm({ ...form, type: e.target.value })}
+                className="w-full bg-[#f7f1ea] border border-[#ddd3c6] rounded-xl px-4 py-3 text-[#1b2420] font-medium focus:outline-none focus:border-[#14352b]"
+              >
+                <option value="BED_SPACE">Bed Space</option>
+                <option value="SINGLE_ROOM">Single Room</option>
+                <option value="PREMIUM_SINGLE_ROOM">Premium Single Room</option>
+                <option value="APARTMENT">Apartment</option>
               </select>
             </div>
             <div>
-              <label className="block text-sm font-medium mb-2 text-gray-300">Price (₦ / week) *</label>
-              <input type="number" value={form.price} onChange={(e) => setForm({ ...form, price: e.target.value })}
-                className="w-full bg-[rgba(255,255,255,0.06)] border border-[rgba(255,255,255,0.1)] rounded-xl px-4 py-3 text-white focus:outline-none focus:border-[#ff7a1a]" />
+              <label className="block text-xs font-bold uppercase tracking-wider text-[#14352b] mb-2">
+                Price (₦ / week) *
+              </label>
+              <input
+                type="number"
+                value={form.price}
+                onChange={(e) => setForm({ ...form, price: e.target.value })}
+                className="w-full bg-[#f7f1ea] border border-[#ddd3c6] rounded-xl px-4 py-3 text-[#1b2420] font-medium focus:outline-none focus:border-[#14352b]"
+              />
             </div>
             <div>
-              <label className="block text-sm font-medium mb-2 text-gray-300">Capacity *</label>
-              <input type="number" value={form.capacity} onChange={(e) => setForm({ ...form, capacity: e.target.value })} min="1"
-                className="w-full bg-[rgba(255,255,255,0.06)] border border-[rgba(255,255,255,0.1)] rounded-xl px-4 py-3 text-white focus:outline-none focus:border-[#ff7a1a]" />
+              <label className="block text-xs font-bold uppercase tracking-wider text-[#14352b] mb-2">
+                Capacity *
+              </label>
+              <input
+                type="number"
+                value={form.capacity}
+                onChange={(e) => setForm({ ...form, capacity: e.target.value })}
+                min="1"
+                className="w-full bg-[#f7f1ea] border border-[#ddd3c6] rounded-xl px-4 py-3 text-[#1b2420] font-medium focus:outline-none focus:border-[#14352b]"
+              />
             </div>
             <div>
-              <label className="block text-sm font-medium mb-2 text-gray-300">Description</label>
-              <input type="text" value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })}
-                className="w-full bg-[rgba(255,255,255,0.06)] border border-[rgba(255,255,255,0.1)] rounded-xl px-4 py-3 text-white focus:outline-none focus:border-[#ff7a1a]" />
+              <label className="block text-xs font-bold uppercase tracking-wider text-[#14352b] mb-2">
+                Description
+              </label>
+              <input
+                type="text"
+                value={form.description}
+                onChange={(e) => setForm({ ...form, description: e.target.value })}
+                className="w-full bg-[#f7f1ea] border border-[#ddd3c6] rounded-xl px-4 py-3 text-[#1b2420] font-medium focus:outline-none focus:border-[#14352b]"
+              />
             </div>
           </div>
           <div className="flex items-center gap-6 mb-6">
-            <label className="flex items-center gap-2 text-sm text-gray-300 cursor-pointer">
-              <input type="checkbox" checked={form.isFeatured} onChange={(e) => setForm({ ...form, isFeatured: e.target.checked })} className="accent-[#ff7a1a]" />
+            <label className="flex items-center gap-2 text-sm text-[#1b2420] font-medium cursor-pointer">
+              <input
+                type="checkbox"
+                checked={form.isFeatured}
+                onChange={(e) => setForm({ ...form, isFeatured: e.target.checked })}
+                className="accent-[#14352b]"
+              />
               Mark as Featured
             </label>
-            <label className="flex items-center gap-2 text-sm text-gray-300 cursor-pointer">
-              <input type="checkbox" checked={form.isPublished} onChange={(e) => setForm({ ...form, isPublished: e.target.checked })} className="accent-[#ff7a1a]" />
+            <label className="flex items-center gap-2 text-sm text-[#1b2420] font-medium cursor-pointer">
+              <input
+                type="checkbox"
+                checked={form.isPublished}
+                onChange={(e) => setForm({ ...form, isPublished: e.target.checked })}
+                className="accent-[#14352b]"
+              />
               Published (visible on site)
             </label>
           </div>
           <div className="flex gap-3">
-            <button onClick={handleSave} className="px-6 py-2.5 rounded-full bg-gradient-to-br from-[#ff7a1a] to-[#ff9f5a] text-[#111] font-bold text-sm">
+            <button
+              type="button"
+              onClick={handleSave}
+              className="px-6 py-2.5 rounded-full bg-[#14352b] hover:bg-[#0e2820] text-white font-semibold text-sm transition-colors"
+            >
               {editingId ? "Save Changes" : "Create Listing"}
             </button>
-            <button onClick={() => { setShowForm(false); setEditingId(null); }} className="px-6 py-2.5 rounded-full bg-[rgba(255,255,255,0.05)] border border-[rgba(255,255,255,0.1)] text-white font-bold text-sm">
+            <button
+              type="button"
+              onClick={() => {
+                setShowForm(false);
+                setEditingId(null);
+              }}
+              className="px-6 py-2.5 rounded-full bg-[#f7f1ea] border border-[#ddd3c6] text-[#1b2420] font-semibold text-sm"
+            >
               Cancel
             </button>
           </div>
@@ -350,41 +476,85 @@ export default function AdminListingsPage() {
       {activeTab === "houses" && (
         <div className="space-y-6">
           {showHouseForm && (
-            <div className="glass p-6 border-[#ff7a1a]/20">
-              <h2 className="font-display text-xl mb-4 text-white">{editingHouseId ? "Edit House" : "Create New House"}</h2>
+            <div className="glass p-6">
+              <h2 className="font-display text-xl mb-4 text-[#14352b]">
+                {editingHouseId ? "Edit House" : "Create New House"}
+              </h2>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-5 mb-5">
                 <div>
-                  <label className="block text-sm font-medium mb-2 text-gray-300">House Name *</label>
-                  <input type="text" value={houseForm.name} onChange={(e) => setHouseForm({ ...houseForm, name: e.target.value })}
-                    placeholder="e.g. Royal Villa" className="w-full bg-[rgba(255,255,255,0.06)] border border-[rgba(255,255,255,0.1)] rounded-xl px-4 py-3 text-white focus:outline-none focus:border-[#ff7a1a]" />
+                  <label className="block text-xs font-bold uppercase tracking-wider text-[#14352b] mb-2">
+                    House Name *
+                  </label>
+                  <input
+                    type="text"
+                    value={houseForm.name}
+                    onChange={(e) => setHouseForm({ ...houseForm, name: e.target.value })}
+                    placeholder="e.g. HOJ 1: Golden Rays Estate"
+                    className="w-full bg-[#f7f1ea] border border-[#ddd3c6] rounded-xl px-4 py-3 text-[#1b2420] font-medium focus:outline-none focus:border-[#14352b]"
+                  />
                 </div>
                 <div>
-                  <label className="block text-sm font-medium mb-2 text-gray-300">Location Label *</label>
-                  <input type="text" value={houseForm.location} onChange={(e) => setHouseForm({ ...houseForm, location: e.target.value })}
-                    placeholder="e.g. Ajah" className="w-full bg-[rgba(255,255,255,0.06)] border border-[rgba(255,255,255,0.1)] rounded-xl px-4 py-3 text-white focus:outline-none focus:border-[#ff7a1a]" />
+                  <label className="block text-xs font-bold uppercase tracking-wider text-[#14352b] mb-2">
+                    Location Label *
+                  </label>
+                  <input
+                    type="text"
+                    value={houseForm.location}
+                    onChange={(e) => setHouseForm({ ...houseForm, location: e.target.value })}
+                    placeholder="e.g. Olokonla, Ajah, Lagos"
+                    className="w-full bg-[#f7f1ea] border border-[#ddd3c6] rounded-xl px-4 py-3 text-[#1b2420] font-medium focus:outline-none focus:border-[#14352b]"
+                  />
                 </div>
                 <div>
-                  <label className="block text-sm font-medium mb-2 text-gray-300">Full Address</label>
-                  <input type="text" value={houseForm.address} onChange={(e) => setHouseForm({ ...houseForm, address: e.target.value })}
-                    className="w-full bg-[rgba(255,255,255,0.06)] border border-[rgba(255,255,255,0.1)] rounded-xl px-4 py-3 text-white focus:outline-none focus:border-[#ff7a1a]" />
+                  <label className="block text-xs font-bold uppercase tracking-wider text-[#14352b] mb-2">
+                    Full Address
+                  </label>
+                  <input
+                    type="text"
+                    value={houseForm.address}
+                    onChange={(e) => setHouseForm({ ...houseForm, address: e.target.value })}
+                    className="w-full bg-[#f7f1ea] border border-[#ddd3c6] rounded-xl px-4 py-3 text-[#1b2420] font-medium focus:outline-none focus:border-[#14352b]"
+                  />
                 </div>
                 <div>
-                  <label className="block text-sm font-medium mb-2 text-gray-300">Description</label>
-                  <input type="text" value={houseForm.description} onChange={(e) => setHouseForm({ ...houseForm, description: e.target.value })}
-                    className="w-full bg-[rgba(255,255,255,0.06)] border border-[rgba(255,255,255,0.1)] rounded-xl px-4 py-3 text-white focus:outline-none focus:border-[#ff7a1a]" />
+                  <label className="block text-xs font-bold uppercase tracking-wider text-[#14352b] mb-2">
+                    Description
+                  </label>
+                  <input
+                    type="text"
+                    value={houseForm.description}
+                    onChange={(e) => setHouseForm({ ...houseForm, description: e.target.value })}
+                    className="w-full bg-[#f7f1ea] border border-[#ddd3c6] rounded-xl px-4 py-3 text-[#1b2420] font-medium focus:outline-none focus:border-[#14352b]"
+                  />
                 </div>
               </div>
               <div className="flex items-center gap-6 mb-6">
-                <label className="flex items-center gap-2 text-sm text-gray-300 cursor-pointer">
-                  <input type="checkbox" checked={houseForm.isActive} onChange={(e) => setHouseForm({ ...houseForm, isActive: e.target.checked })} className="accent-[#ff7a1a]" />
+                <label className="flex items-center gap-2 text-sm text-[#1b2420] font-medium cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={houseForm.isActive}
+                    onChange={(e) => setHouseForm({ ...houseForm, isActive: e.target.checked })}
+                    className="accent-[#14352b]"
+                  />
                   Active / Open for bookings
                 </label>
               </div>
               <div className="flex gap-3">
-                <button onClick={handleSaveHouse} className="px-6 py-2.5 rounded-full bg-gradient-to-br from-[#ff7a1a] to-[#ff9f5a] text-[#111] font-bold text-sm">
+                <button
+                  type="button"
+                  onClick={handleSaveHouse}
+                  className="px-6 py-2.5 rounded-full bg-[#14352b] hover:bg-[#0e2820] text-white font-semibold text-sm transition-colors"
+                >
                   {editingHouseId ? "Save Changes" : "Create House"}
                 </button>
-                <button onClick={() => { setShowHouseForm(false); setEditingHouseId(null); }} className="px-6 py-2.5 rounded-full bg-[rgba(255,255,255,0.05)] border border-[rgba(255,255,255,0.1)] text-white font-bold text-sm">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setShowHouseForm(false);
+                    setEditingHouseId(null);
+                  }}
+                  className="px-6 py-2.5 rounded-full bg-[#f7f1ea] border border-[#ddd3c6] text-[#1b2420] font-semibold text-sm"
+                >
                   Cancel
                 </button>
               </div>
@@ -393,20 +563,34 @@ export default function AdminListingsPage() {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
             {loading ? (
-              <div className="text-gray-500 text-center col-span-3">Loading...</div>
+              <div className="text-[#4a5750] text-center col-span-3">Loading...</div>
             ) : houses.length === 0 ? (
-              <div className="glass p-10 text-center text-gray-500 rounded-2xl col-span-3">No houses created yet. Create a house to add listings.</div>
+              <div className="glass p-10 text-center text-[#4a5750] rounded-2xl col-span-3">
+                No houses created yet. Create a house to add listings.
+              </div>
             ) : (
               houses.map((h: any) => (
                 <div key={h.id} className="glass p-5 flex flex-col items-start gap-2 relative">
-                  <h3 className="font-bold text-lg text-white">{h.name}</h3>
-                  <p className="text-[#b1b1ba] text-sm">{h.location}</p>
-                  <div className="text-xs text-gray-500 mb-2">
+                  <h3 className="font-display font-bold text-lg text-[#14352b]">{h.name}</h3>
+                  <p className="text-[#4a5750] text-sm font-medium">{h.location}</p>
+                  <div className="text-xs text-[#4a5750] mb-2">
                     {h.listings?.length || 0} Listings inside
                   </div>
-                  <div className="flex gap-2 mt-auto w-full pt-4 border-t border-[rgba(255,255,255,0.05)]">
-                    <button onClick={() => startEditHouse(h)} className="flex-1 px-3 py-2 bg-[rgba(255,255,255,0.05)] hover:bg-[rgba(255,255,255,0.1)] rounded-xl text-sm font-medium text-white transition flex items-center justify-center gap-2"><Edit size={14} /> Edit</button>
-                    <button onClick={() => handleDeleteHouse(h.id)} className="px-3 py-2 bg-red-500/10 hover:bg-red-500/20 rounded-xl text-red-500 font-medium transition flex items-center justify-center"><Trash2 size={14} /></button>
+                  <div className="flex gap-2 mt-auto w-full pt-4 border-t border-[#ddd3c6]">
+                    <button
+                      type="button"
+                      onClick={() => startEditHouse(h)}
+                      className="flex-1 px-3 py-2 bg-[#f7f1ea] hover:bg-[#ddd3c6]/60 border border-[#ddd3c6] rounded-xl text-sm font-semibold text-[#14352b] transition flex items-center justify-center gap-2"
+                    >
+                      <Edit size={14} /> Edit
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => handleDeleteHouse(h.id)}
+                      className="px-3 py-2 bg-red-50 hover:bg-red-100 border border-red-300 rounded-xl text-red-700 font-semibold transition flex items-center justify-center"
+                    >
+                      <Trash2 size={14} />
+                    </button>
                   </div>
                 </div>
               ))
@@ -419,56 +603,98 @@ export default function AdminListingsPage() {
       {activeTab === "listings" && (
         <div className="glass overflow-hidden">
           <table className="w-full text-sm text-left">
-            <thead className="bg-[#121216] text-[#b1b1ba] border-b border-[rgba(255,255,255,0.08)]">
+            <thead className="bg-[#f7f1ea] text-[#14352b] border-b border-[#ddd3c6]">
               <tr>
-                <th className="py-3 px-5 font-medium">Listing</th>
-                <th className="py-3 px-5 font-medium">House</th>
-                <th className="py-3 px-5 font-medium">Price</th>
-                <th className="py-3 px-5 font-medium">Capacity</th>
-                <th className="py-3 px-5 font-medium">Status</th>
-                <th className="py-3 px-5 font-medium text-right">Actions</th>
+                <th className="py-3.5 px-5 font-bold">Listing</th>
+                <th className="py-3.5 px-5 font-bold">House</th>
+                <th className="py-3.5 px-5 font-bold">Price</th>
+                <th className="py-3.5 px-5 font-bold">Capacity &amp; Rooms</th>
+                <th className="py-3.5 px-5 font-bold">Status</th>
+                <th className="py-3.5 px-5 font-bold text-right">Actions</th>
               </tr>
             </thead>
             <tbody>
               {loading ? (
-                <tr><td colSpan={6} className="py-10 text-center text-gray-500">Loading...</td></tr>
+                <tr>
+                  <td colSpan={6} className="py-10 text-center text-[#4a5750]">
+                    Loading...
+                  </td>
+                </tr>
               ) : listings.length === 0 ? (
-                <tr><td colSpan={6} className="py-10 text-center text-gray-500">No listings yet. Create your first listing above.</td></tr>
+                <tr>
+                  <td colSpan={6} className="py-10 text-center text-[#4a5750]">
+                    No listings yet. Create your first listing above.
+                  </td>
+                </tr>
               ) : (
                 listings.map((l: any) => (
-                  <tr key={l.id} className="border-b border-[rgba(255,255,255,0.05)] hover:bg-[rgba(255,255,255,0.02)]">
+                  <tr
+                    key={l.id}
+                    className="border-b border-[#ddd3c6]/60 hover:bg-[#f7f1ea]/50"
+                  >
                     <td className="py-4 px-5">
                       <div className="flex items-center gap-2">
-                        {l.isFeatured && <Star size={14} className="text-[#ff7a1a]" />}
-                        <span className="font-medium text-white">{l.title}</span>
+                        {l.isFeatured && <Star size={14} className="text-[#a8803c]" />}
+                        <span className="font-semibold text-[#14352b]">{l.title}</span>
                       </div>
-                      <span className="text-xs text-gray-500">{l.type.replace(/_/g, " ")}</span>
+                      <span className="text-xs text-[#4a5750]">{l.type.replace(/_/g, " ")}</span>
                     </td>
-                    <td className="py-4 px-5 text-[#b1b1ba]">{l.house?.name}</td>
-                    <td className="py-4 px-5 text-[#ff7a1a] font-semibold">₦{l.price?.toLocaleString()}/wk</td>
-                    <td className="py-4 px-5 text-[#b1b1ba]">
-                      <div>{l.occupied}/{l.capacity}</div>
+                    <td className="py-4 px-5 text-[#1b2420] font-medium">{l.house?.name}</td>
+                    <td className="py-4 px-5 text-[#14352b] font-bold">
+                      ₦{l.price?.toLocaleString()}/wk
+                    </td>
+                    <td className="py-4 px-5 text-[#1b2420] font-medium">
+                      <div>
+                        {l.occupied}/{l.capacity}
+                      </div>
                       {Array.isArray(l.rooms) && l.rooms.length > 0 && (
                         <div className="flex items-center gap-1.5 mt-1 text-[11px]">
-                          <span className="px-1.5 py-0.5 rounded bg-green-500/15 text-green-400 border border-green-500/30 font-bold">
+                          <span className="px-2 py-0.5 rounded-full bg-green-100 text-green-900 border border-green-400 font-bold">
                             {l.rooms.filter((r: any) => r.status === "OCCUPIED").length} Occupied
                           </span>
-                          <span className="px-1.5 py-0.5 rounded bg-red-500/15 text-red-400 border border-red-500/30 font-bold">
+                          <span className="px-2 py-0.5 rounded-full bg-red-100 text-red-900 border border-red-400 font-bold">
                             {l.rooms.filter((r: any) => r.status === "VACANT").length} Vacant
                           </span>
                         </div>
                       )}
                     </td>
                     <td className="py-4 px-5">
-                      <span className={`px-2 py-1 rounded-full text-xs font-bold ${statusColors[l.status]}`}>{l.status}</span>
+                      <span
+                        className={`px-2.5 py-1 rounded-full text-xs font-bold ${
+                          statusColors[l.status] || ""
+                        }`}
+                      >
+                        {l.status}
+                      </span>
                     </td>
                     <td className="py-4 px-5 text-right">
                       <div className="flex items-center justify-end gap-2">
-                        <button onClick={() => toggleStatus(l.id, "isPublished", l.isPublished)} className="p-2 rounded-lg hover:bg-[rgba(255,255,255,0.05)]" title={l.isPublished ? "Unpublish" : "Publish"}>
-                          {l.isPublished ? <Eye size={16} className="text-green-400" /> : <EyeOff size={16} className="text-gray-500" />}
+                        <button
+                          type="button"
+                          onClick={() => toggleStatus(l.id, "isPublished", l.isPublished)}
+                          className="p-2 rounded-lg hover:bg-[#f7f1ea]"
+                          title={l.isPublished ? "Unpublish" : "Publish"}
+                        >
+                          {l.isPublished ? (
+                            <Eye size={16} className="text-emerald-700" />
+                          ) : (
+                            <EyeOff size={16} className="text-[#4a5750]" />
+                          )}
                         </button>
-                        <button onClick={() => startEdit(l)} className="p-2 rounded-lg hover:bg-[rgba(255,255,255,0.05)]"><Edit size={16} className="text-[#b1b1ba]" /></button>
-                        <button onClick={() => handleDelete(l.id)} className="p-2 rounded-lg hover:bg-red-500/10"><Trash2 size={16} className="text-red-400" /></button>
+                        <button
+                          type="button"
+                          onClick={() => startEdit(l)}
+                          className="p-2 rounded-lg hover:bg-[#f7f1ea]"
+                        >
+                          <Edit size={16} className="text-[#14352b]" />
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => handleDelete(l.id)}
+                          className="p-2 rounded-lg hover:bg-red-50"
+                        >
+                          <Trash2 size={16} className="text-red-700" />
+                        </button>
                       </div>
                     </td>
                   </tr>
@@ -485,37 +711,45 @@ export default function AdminListingsPage() {
           {/* Legend & Summary */}
           <div className="glass p-5 flex flex-wrap items-center justify-between gap-4">
             <div className="flex flex-wrap items-center gap-4 text-sm">
-              <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-green-500/15 border border-green-500/30 text-green-400 font-bold">
-                <span className="w-2.5 h-2.5 rounded-full bg-green-400"></span>
+              <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-green-100 border border-green-400 text-green-900 font-bold">
+                <span className="w-2.5 h-2.5 rounded-full bg-green-600" />
                 Occupied: {occupiedRoomsCount}
               </span>
-              <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-red-500/15 border border-red-500/30 text-red-400 font-bold">
-                <span className="w-2.5 h-2.5 rounded-full bg-red-400"></span>
+              <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-red-100 border border-red-400 text-red-900 font-bold">
+                <span className="w-2.5 h-2.5 rounded-full bg-red-600" />
                 Vacant: {vacantRoomsCount}
               </span>
-              <span className="text-xs text-[#b1b1ba]">
+              <span className="text-xs text-[#4a5750] font-medium">
                 Green room numbers are occupied; Red room numbers are vacant.
               </span>
             </div>
           </div>
 
           {showRoomForm && (
-            <form onSubmit={handleCreateRooms} className="glass p-6 border-[#ff7a1a]/20 space-y-5">
+            <form onSubmit={handleCreateRooms} className="glass p-6 space-y-5">
               <div className="flex items-center justify-between">
-                <h2 className="font-display text-xl text-white">Add &amp; Label Room Numbers</h2>
-                <button type="button" onClick={() => setShowRoomForm(false)} className="text-gray-400 hover:text-white">
+                <h2 className="font-display text-xl text-[#14352b]">
+                  Add &amp; Label Room Numbers
+                </h2>
+                <button
+                  type="button"
+                  onClick={() => setShowRoomForm(false)}
+                  className="text-[#4a5750] hover:text-[#14352b]"
+                >
                   <X size={18} />
                 </button>
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-sm text-gray-300 mb-1.5">Listing *</label>
+                  <label className="block text-xs font-bold uppercase tracking-wider text-[#14352b] mb-1.5">
+                    Listing *
+                  </label>
                   <select
                     required
                     value={roomForm.listingId}
                     onChange={(e) => setRoomForm({ ...roomForm, listingId: e.target.value })}
-                    className="w-full bg-[#0a0a0c] border border-white/10 rounded-xl px-4 py-3 text-white text-sm"
+                    className="w-full bg-[#f7f1ea] border border-[#ddd3c6] rounded-xl px-4 py-3 text-[#1b2420] font-medium text-sm"
                   >
                     <option value="">Select listing</option>
                     {listings.map((l) => (
@@ -527,15 +761,17 @@ export default function AdminListingsPage() {
                 </div>
 
                 <div>
-                  <label className="block text-sm text-gray-300 mb-1.5">Creation Mode</label>
+                  <label className="block text-xs font-bold uppercase tracking-wider text-[#14352b] mb-1.5">
+                    Creation Mode
+                  </label>
                   <div className="grid grid-cols-2 gap-2">
                     <button
                       type="button"
                       onClick={() => setRoomForm({ ...roomForm, mode: "bulk" })}
                       className={`py-2.5 rounded-xl border text-xs font-bold ${
                         roomForm.mode === "bulk"
-                          ? "bg-[#ff7a1a]/15 border-[#ff7a1a] text-[#ff7a1a]"
-                          : "bg-white/5 border-white/10 text-[#b1b1ba]"
+                          ? "bg-[#14352b] border-[#14352b] text-white"
+                          : "bg-[#f7f1ea] border-[#ddd3c6] text-[#1b2420]"
                       }`}
                     >
                       Bulk Generate (e.g. Room 1–7)
@@ -545,8 +781,8 @@ export default function AdminListingsPage() {
                       onClick={() => setRoomForm({ ...roomForm, mode: "single" })}
                       className={`py-2.5 rounded-xl border text-xs font-bold ${
                         roomForm.mode === "single"
-                          ? "bg-[#ff7a1a]/15 border-[#ff7a1a] text-[#ff7a1a]"
-                          : "bg-white/5 border-white/10 text-[#b1b1ba]"
+                          ? "bg-[#14352b] border-[#14352b] text-white"
+                          : "bg-[#f7f1ea] border-[#ddd3c6] text-[#1b2420]"
                       }`}
                     >
                       Single Room Label
@@ -558,64 +794,81 @@ export default function AdminListingsPage() {
               {roomForm.mode === "bulk" ? (
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                   <div>
-                    <label className="block text-xs text-gray-400 mb-1">Prefix (e.g. Room or Bed)</label>
+                    <label className="block text-xs font-bold uppercase tracking-wider text-[#14352b] mb-1">
+                      Prefix (e.g. Room or Bed)
+                    </label>
                     <input
                       type="text"
                       value={roomForm.prefix}
                       onChange={(e) => setRoomForm({ ...roomForm, prefix: e.target.value })}
-                      className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-2.5 text-white text-sm"
+                      className="w-full bg-[#f7f1ea] border border-[#ddd3c6] rounded-xl px-4 py-2.5 text-[#1b2420] font-medium text-sm"
                     />
                   </div>
                   <div>
-                    <label className="block text-xs text-gray-400 mb-1">Start Number</label>
+                    <label className="block text-xs font-bold uppercase tracking-wider text-[#14352b] mb-1">
+                      Start Number
+                    </label>
                     <input
                       type="number"
                       min="1"
                       value={roomForm.startNumber}
-                      onChange={(e) => setRoomForm({ ...roomForm, startNumber: Number(e.target.value) })}
-                      className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-2.5 text-white text-sm"
+                      onChange={(e) =>
+                        setRoomForm({ ...roomForm, startNumber: Number(e.target.value) })
+                      }
+                      className="w-full bg-[#f7f1ea] border border-[#ddd3c6] rounded-xl px-4 py-2.5 text-[#1b2420] font-medium text-sm"
                     />
                   </div>
                   <div>
-                    <label className="block text-xs text-gray-400 mb-1">How Many Rooms/Beds</label>
+                    <label className="block text-xs font-bold uppercase tracking-wider text-[#14352b] mb-1">
+                      How Many Rooms/Beds
+                    </label>
                     <input
                       type="number"
                       min="1"
                       max="50"
                       value={roomForm.bulkCount}
-                      onChange={(e) => setRoomForm({ ...roomForm, bulkCount: Number(e.target.value) })}
-                      className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-2.5 text-white text-sm"
+                      onChange={(e) =>
+                        setRoomForm({ ...roomForm, bulkCount: Number(e.target.value) })
+                      }
+                      className="w-full bg-[#f7f1ea] border border-[#ddd3c6] rounded-xl px-4 py-2.5 text-[#1b2420] font-medium text-sm"
                     />
                   </div>
                 </div>
               ) : (
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-xs text-gray-400 mb-1">Room / Bed Number *</label>
+                    <label className="block text-xs font-bold uppercase tracking-wider text-[#14352b] mb-1">
+                      Room / Bed Number *
+                    </label>
                     <input
                       type="text"
                       required
                       placeholder="e.g. Room 101 or Bed A1"
                       value={roomForm.roomNumber}
                       onChange={(e) => setRoomForm({ ...roomForm, roomNumber: e.target.value })}
-                      className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-2.5 text-white text-sm"
+                      className="w-full bg-[#f7f1ea] border border-[#ddd3c6] rounded-xl px-4 py-2.5 text-[#1b2420] font-medium text-sm"
                     />
                   </div>
                   <div>
-                    <label className="block text-xs text-gray-400 mb-1">Label / Wing Note (Optional)</label>
+                    <label className="block text-xs font-bold uppercase tracking-wider text-[#14352b] mb-1">
+                      Label / Wing Note (Optional)
+                    </label>
                     <input
                       type="text"
                       placeholder="e.g. Ground Floor, Window Bed"
                       value={roomForm.label}
                       onChange={(e) => setRoomForm({ ...roomForm, label: e.target.value })}
-                      className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-2.5 text-white text-sm"
+                      className="w-full bg-[#f7f1ea] border border-[#ddd3c6] rounded-xl px-4 py-2.5 text-[#1b2420] font-medium text-sm"
                     />
                   </div>
                 </div>
               )}
 
               <div className="flex gap-3">
-                <button type="submit" className="px-6 py-2.5 rounded-full bg-[#ff7a1a] text-[#111] font-bold text-sm">
+                <button
+                  type="submit"
+                  className="px-6 py-2.5 rounded-full bg-[#14352b] hover:bg-[#0e2820] text-white font-semibold text-sm transition-colors"
+                >
                   Create Room Labels
                 </button>
               </div>
@@ -626,17 +879,19 @@ export default function AdminListingsPage() {
             const listingRooms = rooms.filter((r) => r.listingId === l.id);
             return (
               <div key={l.id} className="glass p-6 space-y-4">
-                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-3">
+                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#ddd3c6] pb-3">
                   <div>
-                    <h3 className="font-display text-xl text-white">
+                    <h3 className="font-display text-xl text-[#14352b]">
                       {l.house?.name} — {l.title}
                     </h3>
-                    <p className="text-xs text-[#b1b1ba]">
-                      {listingRooms.length} labeled units · {listingRooms.filter((r) => r.status === "OCCUPIED").length} Occupied ·{" "}
+                    <p className="text-xs text-[#4a5750] font-medium">
+                      {listingRooms.length} labeled units ·{" "}
+                      {listingRooms.filter((r) => r.status === "OCCUPIED").length} Occupied ·{" "}
                       {listingRooms.filter((r) => r.status === "VACANT").length} Vacant
                     </p>
                   </div>
                   <button
+                    type="button"
                     onClick={() => {
                       setRoomForm({
                         listingId: l.id,
@@ -649,14 +904,16 @@ export default function AdminListingsPage() {
                       });
                       setShowRoomForm(true);
                     }}
-                    className="text-xs px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-white hover:bg-white/10 transition"
+                    className="text-xs px-3.5 py-1.5 rounded-full bg-[#f7f1ea] border border-[#ddd3c6] text-[#14352b] font-semibold hover:bg-[#14352b] hover:text-white transition"
                   >
                     + Label Rooms Here
                   </button>
                 </div>
 
                 {listingRooms.length === 0 ? (
-                  <p className="text-sm text-gray-500 italic">No room numbers labeled yet for this listing.</p>
+                  <p className="text-sm text-[#4a5750] italic">
+                    No room numbers labeled yet for this listing.
+                  </p>
                 ) : (
                   <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3">
                     {listingRooms.map((room: any) => {
@@ -665,13 +922,16 @@ export default function AdminListingsPage() {
                       const isMaint = room.status === "MAINTENANCE";
 
                       const cardStyle = isMaint
-                        ? "bg-gray-500/10 border-gray-500/30 text-gray-300"
+                        ? "bg-gray-100 border-gray-300 text-gray-800"
                         : isOccupied
-                        ? "bg-green-500/15 border-green-500/40 text-green-300"
-                        : "bg-red-500/15 border-red-500/40 text-red-300";
+                        ? "bg-green-100 border-green-400 text-green-950"
+                        : "bg-red-100 border-red-400 text-red-950";
 
                       return (
-                        <div key={room.id} className={`rounded-2xl border p-4 flex flex-col gap-2 ${cardStyle}`}>
+                        <div
+                          key={room.id}
+                          className={`rounded-2xl border p-4 flex flex-col gap-2 ${cardStyle}`}
+                        >
                           {editingRoom && editingRoom.id === room.id ? (
                             <div className="space-y-2">
                               <input
@@ -682,7 +942,7 @@ export default function AdminListingsPage() {
                                     prev ? { ...prev, roomNumber: e.target.value } : null
                                   )
                                 }
-                                className="w-full bg-black/50 border border-white/20 rounded-lg px-2.5 py-1 text-xs text-white"
+                                className="w-full bg-white border border-[#ddd3c6] rounded-lg px-2.5 py-1 text-xs text-[#1b2420] font-semibold"
                               />
                               <input
                                 type="text"
@@ -693,13 +953,21 @@ export default function AdminListingsPage() {
                                     prev ? { ...prev, label: e.target.value } : null
                                   )
                                 }
-                                className="w-full bg-black/50 border border-white/20 rounded-lg px-2.5 py-1 text-xs text-white"
+                                className="w-full bg-white border border-[#ddd3c6] rounded-lg px-2.5 py-1 text-xs text-[#1b2420]"
                               />
                               <div className="flex gap-1.5">
-                                <button onClick={handleSaveRoomLabel} className="flex-1 py-1 bg-green-600 text-white rounded text-xs font-bold flex items-center justify-center gap-1">
+                                <button
+                                  type="button"
+                                  onClick={handleSaveRoomLabel}
+                                  className="flex-1 py-1 bg-[#14352b] text-white rounded text-xs font-bold flex items-center justify-center gap-1"
+                                >
                                   <Check size={12} /> Save
                                 </button>
-                                <button onClick={() => setEditingRoom(null)} className="px-2 py-1 bg-white/10 text-white rounded text-xs">
+                                <button
+                                  type="button"
+                                  onClick={() => setEditingRoom(null)}
+                                  className="px-2 py-1 bg-white border border-[#ddd3c6] text-[#1b2420] rounded text-xs"
+                                >
                                   Cancel
                                 </button>
                               </div>
@@ -708,16 +976,22 @@ export default function AdminListingsPage() {
                             <>
                               <div className="flex items-start justify-between gap-2">
                                 <div>
-                                  <span className="font-bold text-base text-white block">{room.roomNumber}</span>
-                                  {room.label && <span className="text-[11px] text-gray-300">{room.label}</span>}
+                                  <span className="font-bold text-base block">
+                                    {room.roomNumber}
+                                  </span>
+                                  {room.label && (
+                                    <span className="text-[11px] opacity-85 font-medium">
+                                      {room.label}
+                                    </span>
+                                  )}
                                 </div>
                                 <span
                                   className={`text-[10px] font-black uppercase px-2 py-0.5 rounded-full ${
                                     isMaint
-                                      ? "bg-gray-500/30 text-gray-200"
+                                      ? "bg-gray-600 text-white"
                                       : isOccupied
-                                      ? "bg-green-500 text-green-950"
-                                      : "bg-red-500 text-white"
+                                      ? "bg-green-700 text-white"
+                                      : "bg-red-700 text-white"
                                   }`}
                                 >
                                   {isMaint ? "MAINT" : isOccupied ? "OCCUPIED" : "VACANT"}
@@ -726,14 +1000,14 @@ export default function AdminListingsPage() {
 
                               <div className="text-xs mt-1">
                                 {occupant ? (
-                                  <div className="text-white/90 font-medium truncate">
+                                  <div className="font-semibold truncate">
                                     {occupant.name}
-                                    <span className="block text-[10px] text-green-300/80">
+                                    <span className="block text-[10px] opacity-80">
                                       Due: {new Date(occupant.dueDate).toLocaleDateString()}
                                     </span>
                                   </div>
                                 ) : (
-                                  <span className="text-xs opacity-75">
+                                  <span className="text-xs opacity-80 font-medium">
                                     {isMaint ? "Under maintenance" : "Ready for occupancy"}
                                   </span>
                                 )}
@@ -743,7 +1017,7 @@ export default function AdminListingsPage() {
                                 <select
                                   defaultValue={occupant?.id || ""}
                                   onChange={(e) => handleAssignResident(room.id, e.target.value)}
-                                  className="w-full bg-black/70 border border-white/20 rounded-lg px-2 py-1.5 text-xs text-white mt-1"
+                                  className="w-full bg-white border border-[#ddd3c6] rounded-lg px-2 py-1.5 text-xs text-[#1b2420] font-medium mt-1"
                                 >
                                   <option value="">-- Unassign (Mark Vacant) --</option>
                                   {activeResidents.map((r) => (
@@ -754,15 +1028,21 @@ export default function AdminListingsPage() {
                                 </select>
                               )}
 
-                              <div className="flex items-center gap-1.5 mt-auto pt-2 border-t border-white/10">
+                              <div className="flex items-center gap-1.5 mt-auto pt-2 border-t border-black/10">
                                 <button
-                                  onClick={() => setAssigningRoomId(assigningRoomId === room.id ? null : room.id)}
+                                  type="button"
+                                  onClick={() =>
+                                    setAssigningRoomId(
+                                      assigningRoomId === room.id ? null : room.id
+                                    )
+                                  }
                                   title="Assign / Unassign Resident"
-                                  className="p-1.5 rounded-lg bg-black/25 hover:bg-black/45 text-white transition"
+                                  className="p-1.5 rounded-lg bg-white/80 hover:bg-white text-[#14352b] border border-black/10 transition"
                                 >
                                   <UserPlus size={13} />
                                 </button>
                                 <button
+                                  type="button"
                                   onClick={() =>
                                     setEditingRoom({
                                       id: room.id,
@@ -771,21 +1051,23 @@ export default function AdminListingsPage() {
                                     })
                                   }
                                   title="Rename Room Number"
-                                  className="p-1.5 rounded-lg bg-black/25 hover:bg-black/45 text-white transition"
+                                  className="p-1.5 rounded-lg bg-white/80 hover:bg-white text-[#14352b] border border-black/10 transition"
                                 >
                                   <Edit size={13} />
                                 </button>
                                 <button
+                                  type="button"
                                   onClick={() => handleToggleMaintenance(room)}
                                   title="Toggle Maintenance"
-                                  className="p-1.5 rounded-lg bg-black/25 hover:bg-black/45 text-white transition"
+                                  className="p-1.5 rounded-lg bg-white/80 hover:bg-white text-[#14352b] border border-black/10 transition"
                                 >
                                   <Wrench size={13} />
                                 </button>
                                 <button
+                                  type="button"
                                   onClick={() => handleDeleteRoom(room.id)}
                                   title="Delete Room Label"
-                                  className="p-1.5 rounded-lg bg-black/25 hover:bg-red-600/50 text-white ml-auto transition"
+                                  className="p-1.5 rounded-lg bg-white/80 hover:bg-red-600 hover:text-white text-red-700 border border-black/10 ml-auto transition"
                                 >
                                   <Trash2 size={13} />
                                 </button>

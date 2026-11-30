@@ -78,11 +78,17 @@ export default async function BroadcastPage() {
     "appointment_reminder";
 
   return (
-    <div className="p-4 md:p-8 w-full max-w-7xl mx-auto">
+    <div className="w-full max-w-7xl mx-auto">
       <div className="mb-8">
-        <h1 className="text-3xl font-display font-bold text-white mb-2">WhatsApp Broadcasts</h1>
-        <p className="text-[#b1b1ba]">
-          Send announcements directly to residents&apos; WhatsApp numbers — works even if they haven&apos;t messaged you first.
+        <span className="inline-block text-xs font-bold uppercase tracking-widest text-[#a8803c] mb-1">
+          Meta Cloud API
+        </span>
+        <h1 className="text-3xl font-display font-bold text-[#14352b] mb-2">
+          WhatsApp Broadcasts
+        </h1>
+        <p className="text-[#4a5750]">
+          Send announcements directly to residents&apos; WhatsApp numbers — works even if they
+          haven&apos;t messaged you first.
         </p>
       </div>
 

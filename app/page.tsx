@@ -20,13 +20,6 @@ import {
 // Ensure the page fetches fresh data from the database
 export const dynamic = "force-dynamic";
 
-const DEFAULT_ROOM_PHOTOS = [
-  "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=900&q=80",
-  "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=900&q=80",
-  "https://images.unsplash.com/photo-1595526114035-0d45ed16cfbf?auto=format&fit=crop&w=900&q=80",
-  "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=900&q=80",
-];
-
 export default async function Home() {
   let houses: any[] = [];
   let listings: any[] = [];
@@ -66,6 +59,7 @@ export default async function Home() {
     "House of Jesse Hostel isn't just a place to sleep — it's your comfortable, affordable, and conveniently located accommodation with flexible payment.";
   const heroImageUrl =
     settingsMap["hero_image_url"] ||
+    galleryImages[0]?.url ||
     "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=1200&q=80";
 
   const displayListings =
@@ -387,45 +381,42 @@ export default async function Home() {
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-              {displayListings.map((item: any, idx: number) => {
-                const photo =
-                  (Array.isArray(item.images) && item.images[0]) ||
-                  DEFAULT_ROOM_PHOTOS[idx % DEFAULT_ROOM_PHOTOS.length];
+              {displayListings.map((item: any) => {
+                const uploadedPhoto =
+                  Array.isArray(item.images) && item.images.length > 0 ? item.images[0] : null;
                 return (
                   <article
                     key={item.id || item.title}
-                    className={`bg-white rounded-2xl overflow-hidden border flex flex-col shadow-[0_10px_28px_rgba(14,40,32,0.06)] transition-transform hover:-translate-y-1 ${
+                    className={`bg-white rounded-2xl overflow-hidden border flex flex-col shadow-[0_10px_28px_rgba(14,40,32,0.06)] transition-transform hover:-translate-y-1 relative ${
                       item.isFeatured ? "border-[#c9a15a] ring-1 ring-[#c9a15a]/40" : "border-[#ddd3c6]"
                     }`}
                   >
-                    <div
-                      className="aspect-[16/10] bg-[#cfc3b2] bg-cover bg-center relative"
-                      style={{ backgroundImage: `url('${photo}')` }}
-                    >
-                      {item.isFeatured && (
-                        <span className="absolute top-3 right-3 bg-[#c9a15a] text-[#0e2820] text-xs font-bold px-3 py-1 rounded-full shadow">
-                          Premium Choice
-                        </span>
-                      )}
-                      {item.house && (
-                        <span className="absolute bottom-3 left-3 bg-[#0e2820]/90 text-white text-xs font-medium px-3 py-1 rounded-full">
-                          {item.house.name}
-                        </span>
-                      )}
-                    </div>
+                    {uploadedPhoto && (
+                      <div
+                        className="aspect-[16/10] bg-[#cfc3b2] bg-cover bg-center relative"
+                        style={{ backgroundImage: `url('${uploadedPhoto}')` }}
+                      />
+                    )}
+
+                    {item.isFeatured && (
+                      <span className="absolute top-3 right-3 bg-[#c9a15a] text-[#0e2820] text-xs font-bold px-3 py-1 rounded-full shadow">
+                        Premium
+                      </span>
+                    )}
 
                     <div className="p-6 flex-1 flex flex-col">
-                      <div className="flex items-baseline justify-between gap-2 mb-2">
-                        <h3 className="font-display font-semibold text-xl text-[#14352b]">
-                          {item.title}
-                        </h3>
-                        <p className="text-[#14352b] font-bold text-lg whitespace-nowrap">
-                          ₦{item.price.toLocaleString()}
-                          <span className="text-xs text-[#4a5750] font-normal"> / week</span>
-                        </p>
-                      </div>
+                      <h3 className="font-display font-semibold text-xl text-[#14352b] mb-1">
+                        {item.title}
+                      </h3>
+                      {item.house && (
+                        <p className="text-xs text-[#4a5750] font-medium mb-2">{item.house.name}</p>
+                      )}
+                      <p className="text-[#14352b] font-bold text-xl mb-4">
+                        ₦{item.price.toLocaleString()}
+                        <span className="text-xs text-[#4a5750] font-normal"> / week</span>
+                      </p>
 
-                      <ul className="space-y-1.5 my-3 text-sm text-[#4a5750] flex-1">
+                      <ul className="space-y-2 mb-5 text-sm text-[#4a5750] flex-1">
                         {(item.amenities && item.amenities.length > 0
                           ? item.amenities
                           : ["Access to all amenities", "Flexible duration"]
@@ -439,18 +430,18 @@ export default async function Home() {
                           ))}
                       </ul>
 
-                      <div className="pt-4 mt-2 border-t border-[#ddd3c6] flex items-center justify-between">
+                      <div className="pt-4 mt-auto border-t border-[#ddd3c6] flex items-center justify-between">
                         <Link
                           href={item.id ? `/book?listingId=${item.id}` : "/book"}
                           className="font-semibold text-sm text-[#14352b] border-b-2 border-[#c9a15a] pb-0.5 hover:text-[#a8803c] inline-flex items-center gap-1.5"
                         >
-                          Book or Inquire <ArrowRight size={14} />
+                          Inquire / Book <ArrowRight size={14} />
                         </Link>
                         <Link
                           href="/availability"
                           className="text-xs font-semibold text-[#4a5750] hover:text-[#14352b]"
                         >
-                          Check rooms
+                          Check availability
                         </Link>
                       </div>
                     </div>

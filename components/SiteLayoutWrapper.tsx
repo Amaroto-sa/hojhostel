@@ -15,7 +15,7 @@ export default function SiteLayoutWrapper({ children }: { children: React.ReactN
 
     // During SSR, rendered output must match initial client output.
     // We first render the content without nav/footer if we're not sure,
-    // or use a consistent placeholder.
+    // or use a consistent placeholdew.
     if (!mounted) {
         return (
             <div className="min-h-screen">

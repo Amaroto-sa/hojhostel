@@ -9,28 +9,39 @@ const config: Config = {
     theme: {
         extend: {
             colors: {
+                hoj: {
+                    green: "#14352b",
+                    deep: "#0e2820",
+                    gold: "#c9a15a",
+                    goldDark: "#a8803c",
+                    cream: "#f7f1ea",
+                    ink: "#1b2420",
+                    muted: "#4a5750",
+                    line: "#ddd3c6",
+                },
                 background: {
-                    DEFAULT: "#0a0a0c",
-                    soft: "#121216"
+                    DEFAULT: "#f7f1ea",
+                    soft: "#efe7dc"
                 },
                 panel: {
-                    DEFAULT: "rgba(255,255,255,0.06)",
-                    2: "rgba(255,255,255,0.09)"
+                    DEFAULT: "#ffffff",
+                    2: "#f7f1ea"
                 },
-                line: "rgba(255,255,255,0.1)",
+                line: "#ddd3c6",
                 text: {
-                    DEFAULT: "#f5f5f7",
-                    muted: "#b1b1ba"
+                    DEFAULT: "#1b2420",
+                    muted: "#4a5750"
                 },
                 orange: {
-                    DEFAULT: "#ff7a1a",
-                    2: "#ff9f5a",
-                    soft: "rgba(255,122,26,0.15)"
+                    DEFAULT: "#c9a15a",
+                    2: "#a8803c",
+                    soft: "rgba(201,161,90,0.15)"
                 }
             },
             fontFamily: {
-                sans: ["var(--font-inter)"],
-                display: ["var(--font-clash-display)"],
+                sans: ["var(--sans)"],
+                display: ["var(--serif)"],
+                serif: ["var(--serif)"],
             },
             boxShadow: {
                 glow: "0 10px 30px rgba(255,122,26,0.28)",

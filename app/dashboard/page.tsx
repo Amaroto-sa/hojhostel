@@ -51,7 +51,9 @@ export default async function CustomerDashboard() {
       take: 3,
     });
 
-    const contactEmailSetting = await prisma.setting.findUnique({ where: { key: "contact_email" } });
+    const contactEmailSetting = await prisma.setting.findUnique({
+      where: { key: "contact_email" },
+    });
     if (contactEmailSetting?.value) {
       contactEmail = contactEmailSetting.value;
     }
@@ -70,26 +72,31 @@ export default async function CustomerDashboard() {
   }
 
   const statusColors: Record<string, string> = {
-    PENDING: "bg-yellow-500/20 text-yellow-400 border-yellow-500/20",
-    APPROVED: "bg-green-500/20 text-green-400 border-green-500/20",
-    REJECTED: "bg-red-500/20 text-red-400 border-red-500/20",
-    CANCELLED: "bg-gray-500/20 text-gray-400 border-gray-500/20",
-    COMPLETED: "bg-blue-500/20 text-blue-400 border-blue-500/20",
+    PENDING: "bg-amber-50 text-amber-800 border-amber-300",
+    APPROVED: "bg-emerald-50 text-emerald-800 border-emerald-300",
+    REJECTED: "bg-red-50 text-red-800 border-red-300",
+    CANCELLED: "bg-stone-100 text-stone-700 border-stone-300",
+    COMPLETED: "bg-blue-50 text-blue-800 border-blue-300",
   };
 
   const loyaltyPct = Math.min(100, Math.round((loyalty.renewalCount / loyalty.threshold) * 100));
 
   return (
-    <div className="container mx-auto px-4 w-[92%] max-w-[1180px] py-10">
+    <div className="mx-auto w-[min(1200px,100%-2rem)] py-10">
       {/* Header */}
       <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-10 gap-4">
         <div>
-          <h1 className="font-display text-4xl mb-2">My Dashboard</h1>
-          <p className="text-[#b1b1ba]">Welcome back, {session.user.name || session.user.email}</p>
+          <span className="inline-block text-xs font-bold uppercase tracking-widest text-[#a8803c] mb-1">
+            Resident Portal
+          </span>
+          <h1 className="font-display text-4xl text-[#14352b] mb-1">My Dashboard</h1>
+          <p className="text-[#4a5750]">
+            Welcome back, <strong className="text-[#1b2420]">{session.user.name || session.user.email}</strong>
+          </p>
         </div>
         <Link
           href="/api/auth/signout"
-          className="flex items-center gap-2 text-sm text-gray-400 hover:text-white transition"
+          className="inline-flex items-center gap-2 text-sm font-semibold text-[#14352b] hover:text-red-700 px-4 py-2 rounded-full bg-white border border-[#ddd3c6] transition-colors"
         >
           <LogOut size={16} /> Sign Out
         </Link>
@@ -103,22 +110,30 @@ export default async function CustomerDashboard() {
               {globals.map((n) => (
                 <div
                   key={n.id}
-                  className="relative overflow-hidden glass p-4 border-l-4 pr-10"
+                  className="relative overflow-hidden bg-white border border-[#ddd3c6] rounded-2xl p-5 border-l-4 pr-12 shadow-sm"
                   style={{
                     borderLeftColor:
-                      n.type === "URGENT" ? "#ef4444" : n.type === "WARNING" ? "#eab308" : "#3b82f6",
+                      n.type === "URGENT"
+                        ? "#dc2626"
+                        : n.type === "WARNING"
+                        ? "#d97706"
+                        : "#14352b",
                   }}
                 >
                   <div
                     className={`absolute top-0 right-0 px-3 py-1 text-[10px] font-black uppercase text-white rounded-bl-lg ${
-                      n.type === "URGENT" ? "bg-red-500" : n.type === "WARNING" ? "bg-yellow-500" : "bg-blue-500"
+                      n.type === "URGENT"
+                        ? "bg-red-600"
+                        : n.type === "WARNING"
+                        ? "bg-amber-600"
+                        : "bg-[#14352b]"
                     }`}
                   >
                     {n.type}
                   </div>
-                  <h3 className="font-bold text-white mb-1.5">{n.title}</h3>
-                  <p className="text-gray-300 text-sm">{n.content}</p>
-                  <p className="text-xs text-gray-500 mt-2 font-medium">
+                  <h3 className="font-bold text-[#14352b] mb-1.5">{n.title}</h3>
+                  <p className="text-[#1b2420] text-sm">{n.content}</p>
+                  <p className="text-xs text-[#4a5750] mt-2 font-medium">
                     {new Date(n.createdAt).toLocaleDateString()}
                   </p>
                 </div>
@@ -127,54 +142,60 @@ export default async function CustomerDashboard() {
           )}
 
           {/* Current Stay */}
-          <div className="glass p-8">
+          <div className="bg-white border border-[#ddd3c6] rounded-2xl p-8 shadow-sm">
             <div className="flex items-center justify-between mb-6">
-              <h2 className="font-display text-2xl flex items-center gap-2">
-                <Clock size={20} className="text-[#ff7a1a]" /> Current Stay
+              <h2 className="font-display text-2xl text-[#14352b] flex items-center gap-2">
+                <Clock size={20} className="text-[#a8803c]" /> Current Stay
               </h2>
               <Link
                 href="/book?mode=renew"
-                className="inline-flex items-center gap-1.5 text-xs font-bold px-4 py-2 rounded-full bg-[#ff7a1a]/15 text-[#ff7a1a] border border-[#ff7a1a]/30 hover:bg-[#ff7a1a] hover:text-[#111] transition"
+                className="inline-flex items-center gap-1.5 text-xs font-bold px-4 py-2 rounded-full bg-[#14352b] text-white hover:bg-[#0e2820] transition-colors"
               >
                 <RefreshCw size={13} /> Extend Stay
               </Link>
             </div>
-            {profile?.residents?.filter((r: any) => r.status === "ACTIVE" || r.status === "OVERDUE").length ? (
+            {profile?.residents?.filter(
+              (r: any) => r.status === "ACTIVE" || r.status === "OVERDUE"
+            ).length ? (
               profile.residents
                 .filter((r: any) => r.status === "ACTIVE" || r.status === "OVERDUE")
                 .map((res: any) => (
                   <div
                     key={res.id}
-                    className="p-5 bg-[rgba(255,255,255,0.06)] border border-[rgba(255,255,255,0.1)] rounded-2xl mb-4"
+                    className="p-5 bg-[#f7f1ea] border border-[#ddd3c6] rounded-2xl mb-4"
                   >
                     <div className="flex justify-between items-start mb-4">
                       <div>
-                        <h3 className="font-bold text-lg text-[#ff7a1a]">
+                        <h3 className="font-display font-semibold text-lg text-[#14352b]">
                           {res.listing?.house?.name} — {res.listing?.title}
                           {res.room?.roomNumber ? ` (${res.room.roomNumber})` : ""}
                         </h3>
-                        <p className="text-sm text-[#b1b1ba]">{res.listing?.house?.location}</p>
+                        <p className="text-sm text-[#4a5750]">{res.listing?.house?.location}</p>
                       </div>
                       <span
                         className={`px-3 py-1 text-xs font-bold rounded-full border ${
                           res.status === "OVERDUE"
-                            ? "bg-red-500/20 text-red-400 border-red-500/20"
-                            : "bg-green-500/20 text-green-400 border-green-500/20"
+                            ? "bg-red-100 text-red-800 border-red-300"
+                            : "bg-emerald-100 text-emerald-800 border-emerald-300"
                         }`}
                       >
-                        {res.status}
+                        {res.status === "ACTIVE" ? "Active Resident" : res.status}
                       </span>
                     </div>
-                    <div className="grid grid-cols-2 gap-4 text-sm mt-4 pt-4 border-t border-[rgba(255,255,255,0.08)]">
+                    <div className="grid grid-cols-2 gap-4 text-sm mt-4 pt-4 border-t border-[#ddd3c6]">
                       <div>
-                        <span className="text-gray-400 block mb-1">Check-in</span>
-                        <strong className="text-white">
+                        <span className="text-[#4a5750] block mb-1 text-xs font-semibold uppercase">
+                          Check-in
+                        </span>
+                        <strong className="text-[#1b2420]">
                           {new Date(res.checkInDate).toLocaleDateString()}
                         </strong>
                       </div>
                       <div>
-                        <span className="text-gray-400 block mb-1">Due Date</span>
-                        <strong className="text-[#ff7a1a]">
+                        <span className="text-[#4a5750] block mb-1 text-xs font-semibold uppercase">
+                          Due Date
+                        </span>
+                        <strong className="text-[#14352b]">
                           {new Date(res.dueDate).toLocaleDateString()}
                         </strong>
                       </div>
@@ -182,11 +203,13 @@ export default async function CustomerDashboard() {
                   </div>
                 ))
             ) : (
-              <div className="text-center py-10 bg-[rgba(255,255,255,0.06)] border-[rgba(255,255,255,0.1)] border rounded-2xl border-dashed">
-                <p className="text-[#b1b1ba] mb-4">You have no active stays currently.</p>
+              <div className="text-center py-10 bg-[#f7f1ea] border-[#ddd3c6] border rounded-2xl border-dashed">
+                <p className="text-[#4a5750] mb-4 font-medium">
+                  You have no active stays currently.
+                </p>
                 <Link
                   href="/book"
-                  className="inline-flex px-5 py-2.5 bg-gradient-to-br from-[#ff7a1a] to-[#ff9f5a] text-[#111] font-bold rounded-full"
+                  className="inline-flex px-6 py-2.5 bg-[#14352b] hover:bg-[#0e2820] text-white font-semibold rounded-full text-sm transition-colors"
                 >
                   Book a Space
                 </Link>
@@ -195,24 +218,24 @@ export default async function CustomerDashboard() {
           </div>
 
           {/* Booking History */}
-          <div className="glass p-8">
-            <h2 className="font-display text-2xl mb-6 flex items-center gap-2">
-              <Calendar size={20} className="text-[#ff7a1a]" /> My Bookings
+          <div className="bg-white border border-[#ddd3c6] rounded-2xl p-8 shadow-sm">
+            <h2 className="font-display text-2xl text-[#14352b] mb-6 flex items-center gap-2">
+              <Calendar size={20} className="text-[#a8803c]" /> My Bookings
             </h2>
             {bookings.length > 0 ? (
               <div className="space-y-4">
                 {bookings.map((booking: any) => (
                   <div
                     key={booking.id}
-                    className="p-5 bg-[rgba(255,255,255,0.04)] border border-[rgba(255,255,255,0.08)] rounded-2xl"
+                    className="p-5 bg-[#f7f1ea] border border-[#ddd3c6] rounded-2xl"
                   >
                     <div className="flex justify-between items-start mb-3">
                       <div>
-                        <h3 className="font-bold text-white">
+                        <h3 className="font-bold text-[#14352b]">
                           {booking.listing?.title}
                           {booking.room?.roomNumber ? ` (${booking.room.roomNumber})` : ""}
                         </h3>
-                        <p className="text-xs text-[#b1b1ba]">
+                        <p className="text-xs text-[#4a5750]">
                           {booking.listing?.house?.name} · {booking.listing?.house?.location}
                         </p>
                       </div>
@@ -224,29 +247,31 @@ export default async function CustomerDashboard() {
                         {booking.status}
                       </span>
                     </div>
-                    <div className="grid grid-cols-3 gap-3 text-sm mt-3 pt-3 border-t border-[rgba(255,255,255,0.06)]">
+                    <div className="grid grid-cols-3 gap-3 text-sm mt-3 pt-3 border-t border-[#ddd3c6]">
                       <div>
-                        <span className="text-gray-500 block text-xs">Check-in</span>
-                        <span className="text-white text-sm">
+                        <span className="text-[#4a5750] block text-xs font-medium">Check-in</span>
+                        <span className="text-[#1b2420] font-semibold text-sm">
                           {new Date(booking.checkInDate).toLocaleDateString()}
                         </span>
                       </div>
                       <div>
-                        <span className="text-gray-500 block text-xs">Duration</span>
-                        <span className="text-white text-sm">
+                        <span className="text-[#4a5750] block text-xs font-medium">Duration</span>
+                        <span className="text-[#1b2420] font-semibold text-sm">
                           {booking.durationCount} {booking.duration?.toLowerCase()}
                         </span>
                       </div>
                       {booking.totalPrice !== null && booking.totalPrice !== undefined && (
                         <div>
-                          <span className="text-gray-500 block text-xs">Est. Total</span>
-                          <span className="text-[#ff7a1a] text-sm font-bold">
+                          <span className="text-[#4a5750] block text-xs font-medium">
+                            Est. Total
+                          </span>
+                          <span className="text-[#14352b] text-sm font-bold">
                             ₦{booking.totalPrice.toLocaleString()}
                           </span>
                         </div>
                       )}
                     </div>
-                    <p className="text-xs text-gray-500 mt-3">
+                    <p className="text-xs text-[#4a5750] mt-3">
                       Submitted {new Date(booking.createdAt).toLocaleDateString()}
                     </p>
                     {booking.status === "PENDING" && <CancelBookingButton bookingId={booking.id} />}
@@ -254,7 +279,7 @@ export default async function CustomerDashboard() {
                 ))}
               </div>
             ) : (
-              <div className="text-center py-8 text-gray-500 text-sm">
+              <div className="text-center py-8 text-[#4a5750] text-sm">
                 No booking requests submitted yet.
               </div>
             )}
@@ -264,102 +289,104 @@ export default async function CustomerDashboard() {
         {/* Sidebar */}
         <div className="space-y-6">
           {/* Loyalty Rewards Progress */}
-          <div className="glass p-6 border-[#ff7a1a]/25">
-            <h2 className="font-display text-xl mb-2 flex items-center gap-2">
-              <Award size={18} className="text-[#ff7a1a]" /> Loyalty Status
+          <div className="bg-[#14352b] text-white rounded-2xl p-6 shadow-sm">
+            <h2 className="font-display text-xl mb-2 flex items-center gap-2 text-[#c9a15a]">
+              <Award size={18} /> Loyalty Status
             </h2>
-            <p className="text-xs text-[#b1b1ba] mb-3">
+            <p className="text-xs text-[#e9e2d6] mb-3 leading-relaxed">
               {loyalty.eligible
                 ? "VIP Unlocked! You enjoy 3% off every stay renewal."
                 : `${loyalty.renewalCount} of ${loyalty.threshold} renewals toward your 3% VIP discount.`}
             </p>
-            <div className="w-full h-2.5 bg-white/10 rounded-full overflow-hidden mb-2">
+            <div className="w-full h-2.5 bg-white/15 rounded-full overflow-hidden mb-2">
               <div
-                className="h-full bg-gradient-to-r from-[#ff7a1a] to-[#ff9f5a] transition-all"
+                className="h-full bg-[#c9a15a] transition-all"
                 style={{ width: `${loyaltyPct}%` }}
-              ></div>
+              />
             </div>
             <div className="flex justify-between text-[11px] font-bold">
-              <span className="text-[#ff7a1a]">{loyalty.renewalCount} renewals</span>
-              <span className={loyalty.eligible ? "text-green-400" : "text-gray-400"}>
-                {loyalty.eligible ? "3% OFF ACTIVE" : `${Math.max(0, loyalty.threshold - loyalty.renewalCount)} left`}
+              <span className="text-[#c9a15a]">{loyalty.renewalCount} renewals</span>
+              <span className={loyalty.eligible ? "text-emerald-300" : "text-[#e9e2d6]"}>
+                {loyalty.eligible
+                  ? "3% OFF ACTIVE"
+                  : `${Math.max(0, loyalty.threshold - loyalty.renewalCount)} left`}
               </span>
             </div>
           </div>
 
           {/* Profile Card */}
-          <div className="glass p-6">
-            <h2 className="font-display text-xl mb-4 flex items-center gap-2">
-              <User size={18} className="text-[#ff7a1a]" /> Profile
+          <div className="bg-white border border-[#ddd3c6] rounded-2xl p-6 shadow-sm">
+            <h2 className="font-display text-xl text-[#14352b] mb-4 flex items-center gap-2">
+              <User size={18} className="text-[#a8803c]" /> Profile
             </h2>
             <div className="space-y-3 text-sm">
               <div className="flex justify-between">
-                <span className="text-gray-400">Name</span>
-                <span className="text-white font-medium">{session.user.name || "Not set"}</span>
+                <span className="text-[#4a5750]">Name</span>
+                <span className="text-[#1b2420] font-semibold">
+                  {session.user.name || "Not set"}
+                </span>
               </div>
               <div className="flex justify-between">
-                <span className="text-gray-400">Email</span>
-                <span className="text-white font-medium truncate max-w-[150px]">
+                <span className="text-[#4a5750]">Email</span>
+                <span className="text-[#1b2420] font-semibold truncate max-w-[160px]">
                   {session.user.email}
                 </span>
               </div>
               <div className="flex justify-between">
-                <span className="text-gray-400">Phone</span>
-                <span className="text-white font-medium">{profile?.phone || "Not set"}</span>
+                <span className="text-[#4a5750]">Phone</span>
+                <span className="text-[#1b2420] font-semibold">
+                  {profile?.phone || "Not set"}
+                </span>
               </div>
             </div>
           </div>
 
           {/* Quick Actions */}
-          <div className="glass p-6">
-            <h2 className="font-display text-xl mb-4">Quick Actions</h2>
+          <div className="bg-white border border-[#ddd3c6] rounded-2xl p-6 shadow-sm">
+            <h2 className="font-display text-xl text-[#14352b] mb-4">Quick Actions</h2>
             <div className="space-y-3">
               <Link
                 href="/book?mode=renew"
-                className="block text-center w-full py-3 rounded-xl bg-gradient-to-br from-[#ff7a1a] to-[#ff9f5a] text-[#111] font-bold text-sm shadow-[0_10px_30px_rgba(255,122,26,0.28)]"
+                className="block text-center w-full py-3 rounded-full bg-[#14352b] hover:bg-[#0e2820] text-white font-semibold text-sm transition-colors"
               >
                 Extend / Renew Stay (3 Clicks)
               </Link>
               <Link
                 href="/book"
-                className="block text-center w-full py-3 rounded-xl bg-[rgba(255,255,255,0.05)] border border-[rgba(255,255,255,0.1)] text-white font-bold text-sm hover:bg-[rgba(255,255,255,0.08)] transition"
+                className="block text-center w-full py-3 rounded-full bg-[#f7f1ea] border border-[#ddd3c6] text-[#14352b] font-semibold text-sm hover:bg-[#14352b]/10 transition-colors"
               >
                 New Booking Request
               </Link>
               <Link
                 href="/availability"
-                className="block text-center w-full py-3 rounded-xl bg-[rgba(255,255,255,0.05)] border border-[rgba(255,255,255,0.1)] text-white font-bold text-sm hover:bg-[rgba(255,255,255,0.08)] transition"
+                className="block text-center w-full py-3 rounded-full bg-[#f7f1ea] border border-[#ddd3c6] text-[#14352b] font-semibold text-sm hover:bg-[#14352b]/10 transition-colors"
               >
                 Check Availability
               </Link>
               <Link
                 href={whatsappLink}
                 target="_blank"
-                className="block text-center w-full py-3 rounded-xl bg-gradient-to-br from-[#25d366] to-[#18b453] text-white font-bold text-sm"
+                className="block text-center w-full py-3 rounded-full bg-[#c9a15a] hover:bg-[#d6b06c] text-[#0e2820] font-bold text-sm transition-colors"
               >
                 WhatsApp Support
               </Link>
               <Link
                 href="/complaint"
-                className="block text-center w-full py-3 rounded-xl bg-red-500/10 border border-red-500/20 text-red-400 font-bold text-sm hover:bg-red-500 hover:text-white transition-all"
+                className="block text-center w-full py-3 rounded-full bg-red-50 border border-red-300 text-red-800 font-semibold text-sm hover:bg-red-100 transition-colors"
               >
                 Report an Issue / Complaint
               </Link>
             </div>
           </div>
 
-          <div className="glass p-6">
-            <h2 className="font-display text-xl mb-3">Need Help?</h2>
-            <p className="text-sm text-[#b1b1ba] mb-3">
+          <div className="bg-white border border-[#ddd3c6] rounded-2xl p-6 shadow-sm">
+            <h2 className="font-display text-xl text-[#14352b] mb-2">Need Help?</h2>
+            <p className="text-sm text-[#4a5750] mb-3">
               Contact us directly for any questions about your stay or account.
             </p>
             <div className="space-y-2 text-sm">
-              <p className="text-gray-400">
-                📞 <span className="text-white">+234 814 541 6775</span>
-              </p>
-              <p className="text-gray-400">
-                📧 <span className="text-white text-xs">{contactEmail}</span>
-              </p>
+              <p className="text-[#1b2420] font-medium">📞 +234 814 541 6775</p>
+              <p className="text-[#1b2420] font-medium text-xs break-all">📧 {contactEmail}</p>
             </div>
           </div>
         </div>

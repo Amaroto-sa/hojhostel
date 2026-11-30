@@ -446,7 +446,19 @@ export default function AdminListingsPage() {
                     </td>
                     <td className="py-4 px-5 text-[#b1b1ba]">{l.house?.name}</td>
                     <td className="py-4 px-5 text-[#ff7a1a] font-semibold">₦{l.price?.toLocaleString()}/wk</td>
-                    <td className="py-4 px-5 text-[#b1b1ba]">{l.occupied}/{l.capacity}</td>
+                    <td className="py-4 px-5 text-[#b1b1ba]">
+                      <div>{l.occupied}/{l.capacity}</div>
+                      {Array.isArray(l.rooms) && l.rooms.length > 0 && (
+                        <div className="flex items-center gap-1.5 mt-1 text-[11px]">
+                          <span className="px-1.5 py-0.5 rounded bg-green-500/15 text-green-400 border border-green-500/30 font-bold">
+                            {l.rooms.filter((r: any) => r.status === "OCCUPIED").length} Occupied
+                          </span>
+                          <span className="px-1.5 py-0.5 rounded bg-red-500/15 text-red-400 border border-red-500/30 font-bold">
+                            {l.rooms.filter((r: any) => r.status === "VACANT").length} Vacant
+                          </span>
+                        </div>
+                      )}
+                    </td>
                     <td className="py-4 px-5">
                       <span className={`px-2 py-1 rounded-full text-xs font-bold ${statusColors[l.status]}`}>{l.status}</span>
                     </td>

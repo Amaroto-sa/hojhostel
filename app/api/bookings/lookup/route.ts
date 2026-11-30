@@ -3,14 +3,30 @@ import { getServerSession } from "next-auth/next";
 import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { getResidentLoyaltyStats, normalizeDigits } from "@/lib/loyalty";
+import { isIpRateLimited } from "@/lib/rate-limit";
 
 export const dynamic = "force-dynamic";
 
+function maskPhone(phone: string): string {
+  const cleaned = String(phone || "").trim();
+  if (cleaned.length < 7) return "On file";
+  return `${cleaned.slice(0, 4)}••••${cleaned.slice(-3)}`;
+}
+
 export async function GET(request: Request) {
   try {
+    const ip = request.headers.get("x-forwarded-for") || "unknown";
+    if (isIpRateLimited(ip, 15, 60000)) {
+      return NextResponse.json(
+        { error: "Too many lookup attempts. Please wait a minute." },
+        { status: 429 }
+      );
+    }
+
     const session = await getServerSession(authOptions);
     const { searchParams } = new URL(request.url);
     const rawQuery = (searchParams.get("query") || "").trim();
+    const isSelfSession = rawQuery === "me" && Boolean(session?.user?.email);
 
     const searchEmail =
       rawQuery === "me" ? session?.user?.email || "" : rawQuery.includes("@") ? rawQuery : "";
@@ -101,6 +117,8 @@ export async function GET(request: Request) {
     const emergencyContact =
       resident?.emergencyContact || priorBooking?.emergencyContact || "";
     const emergencyRel = resident?.emergencyRel || priorBooking?.emergencyRel || "";
+    const rawAddress = resident?.address || priorBooking?.residentAddress || "";
+    const hasEmergencyOnFile = Boolean(emergencyContact && emergencyRel);
 
     return NextResponse.json({
       found: true,
@@ -108,11 +126,15 @@ export async function GET(request: Request) {
       name: resident?.name || priorBooking?.residentName || "",
       phone: phoneToCheck || "",
       email: emailToCheck || "",
-      address: resident?.address || priorBooking?.residentAddress || "",
-      emergencyContact,
-      emergencyRel,
+      address: isSelfSession ? rawAddress : "",
+      emergencyContact: isSelfSession ? emergencyContact : "",
+      emergencyRel: isSelfSession ? emergencyRel : "",
+      emergencyContactMasked: hasEmergencyOnFile
+        ? `${maskPhone(emergencyContact)} (${emergencyRel})`
+        : "",
       hasIdOnFile,
-      hasEmergencyOnFile: Boolean(emergencyContact && emergencyRel),
+      hasEmergencyOnFile,
+      hasAddressOnFile: Boolean(rawAddress),
       currentStay: resident
         ? {
             residentId: resident.id,

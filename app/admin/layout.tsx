@@ -23,7 +23,7 @@ export default async function AdminLayout({
   const isBotEnabled = botSetting?.value === "true";
 
   return (
-    <div className="min-h-screen bg-[#080809] lg:flex">
+    <div className="admin-shell min-h-screen bg-[#080809] text-[#f5f5f7] lg:flex">
       <AdminSidebar session={session} logoUrl={logoUrl} />
 
       {/* Main content */}

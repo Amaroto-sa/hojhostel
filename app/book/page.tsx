@@ -35,8 +35,10 @@ interface LookupResult {
   address?: string;
   emergencyContact?: string;
   emergencyRel?: string;
+  emergencyContactMasked?: string;
   hasIdOnFile?: boolean;
   hasEmergencyOnFile?: boolean;
+  hasAddressOnFile?: boolean;
   currentStay?: {
     residentId: string | null;
     listingId: string;
@@ -319,44 +321,46 @@ export default function BookPage() {
 
   if (success) {
     return (
-      <div className="container mx-auto px-4 w-[92%] max-w-[1180px] py-14">
-        <div className="glass p-10 max-w-lg mx-auto text-center">
-          <div className="w-20 h-20 mx-auto rounded-full bg-green-500/20 border border-green-500/30 flex items-center justify-center text-green-400 mb-6">
-            <CheckCircle2 size={40} />
+      <div className="mx-auto w-[min(1200px,100%-2rem)] py-14">
+        <div className="bg-white border border-[#ddd3c6] rounded-2xl p-10 max-w-lg mx-auto text-center shadow-sm">
+          <div className="w-16 h-16 mx-auto rounded-full bg-green-100 border border-green-300 flex items-center justify-center text-green-700 mb-5">
+            <CheckCircle2 size={36} />
           </div>
-          <h1 className="font-display text-3xl mb-3">
+          <h1 className="font-display text-3xl text-[#14352b] mb-3">
             {success.bookingType === "RENEWAL" ? "Renewal Submitted!" : "Booking Submitted!"}
           </h1>
-          <div className="inline-block bg-[rgba(255,255,255,0.06)] border border-[rgba(255,255,255,0.1)] rounded-lg px-4 py-2 mb-4">
-            <span className="text-[#b1b1ba] text-sm">Reference: </span>
-            <strong className="text-white font-mono tracking-wider">
+          <div className="inline-block bg-[#f7f1ea] border border-[#ddd3c6] rounded-xl px-4 py-2 mb-4">
+            <span className="text-[#4a5750] text-sm">Reference: </span>
+            <strong className="text-[#14352b] font-mono tracking-wider font-bold">
               {success.id.substring(success.id.length - 8).toUpperCase()}
             </strong>
           </div>
           {success.discountApplied > 0 && (
-            <div className="mb-4 px-4 py-2 rounded-xl bg-green-500/10 border border-green-500/20 text-green-400 text-sm font-semibold">
-              🎉 3% Loyalty Discount Applied (-₦{success.discountApplied.toLocaleString()}) · Total: ₦
-              {success.totalPrice.toLocaleString()}
+            <div className="mb-4 px-4 py-2.5 rounded-xl bg-green-100 border border-green-300 text-green-900 text-sm font-semibold">
+              🎉 3% Loyalty Discount Applied (-₦{success.discountApplied.toLocaleString()}) · Total:
+              ₦{success.totalPrice.toLocaleString()}
             </div>
           )}
-          <p className="text-[#b1b1ba] mb-6">
+          <p className="text-[#1b2420] mb-4 leading-relaxed">
             Your request has been received. Our team will confirm shortly via WhatsApp and email.
           </p>
-          <p className="text-sm text-[#b1b1ba] mb-8">
-            House rules and payment details are included once your request is approved.
+          <p className="text-sm text-[#4a5750] mb-8">
+            House rules and payment details are delivered automatically once your request is
+            approved.
           </p>
           <div className="flex flex-wrap gap-3 justify-center">
             {session ? (
               <Link
                 href="/dashboard"
-                className="px-6 py-3 rounded-full bg-gradient-to-br from-[#ff7a1a] to-[#ff9f5a] text-[#111] font-bold"
+                className="px-6 py-3 rounded-full bg-[#14352b] hover:bg-[#0e2820] text-white font-semibold text-sm transition-colors"
               >
                 View Dashboard
               </Link>
             ) : (
               <button
+                type="button"
                 onClick={() => setSuccess(null)}
-                className="px-6 py-3 rounded-full bg-gradient-to-br from-[#ff7a1a] to-[#ff9f5a] text-[#111] font-bold"
+                className="px-6 py-3 rounded-full bg-[#14352b] hover:bg-[#0e2820] text-white font-semibold text-sm transition-colors"
               >
                 Book / Renew Another
               </button>
@@ -364,9 +368,9 @@ export default function BookPage() {
             <Link
               href={`https://wa.me/${whatsapp.replace(/\D/g, "")}`}
               target="_blank"
-              className="px-6 py-3 rounded-full bg-[rgba(255,255,255,0.05)] border border-[rgba(255,255,255,0.1)] text-white font-bold"
+              className="px-6 py-3 rounded-full bg-[#c9a15a] hover:bg-[#d6b06c] text-[#0e2820] font-bold text-sm transition-colors"
             >
-              WhatsApp
+              Chat on WhatsApp
             </Link>
           </div>
         </div>
@@ -375,18 +379,18 @@ export default function BookPage() {
   }
 
   return (
-    <div className="container mx-auto px-4 w-[92%] max-w-[1180px] py-12">
+    <div className="mx-auto w-[min(1200px,100%-2rem)] py-12">
       {/* QR / Fast-Action Mode Switcher */}
       <div className="mb-8">
         {isQrEntry && (
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#ff7a1a]/15 border border-[#ff7a1a]/30 text-[#ff9f5a] text-xs font-bold mb-3">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#14352b] text-[#c9a15a] text-xs font-bold mb-3">
             <QrCode size={14} /> Express QR Check-In &amp; Renewal (3 Clicks)
           </div>
         )}
-        <h1 className="font-display text-4xl tracking-tight mb-2">
+        <h1 className="font-display text-4xl text-[#14352b] tracking-tight mb-2">
           {mode === "RENEWAL" ? "Extend / Renew Your Stay" : "Book Your Space"}
         </h1>
-        <p className="text-[#b1b1ba] mb-6">
+        <p className="text-[#4a5750] mb-6">
           {mode === "RENEWAL"
             ? "Returning resident? Look up your phone or email to renew in seconds — no ID re-upload needed."
             : "Submit a new booking request or switch to Extend Stay if you are already a resident."}
@@ -401,17 +405,27 @@ export default function BookPage() {
             }}
             className={`text-left p-4 rounded-2xl border transition-all flex items-center justify-between ${
               mode === "NEW"
-                ? "bg-[#ff7a1a]/15 border-[#ff7a1a] shadow-[0_0_25px_rgba(255,122,26,0.15)]"
-                : "bg-white/[0.03] border-white/10 hover:bg-white/[0.06]"
+                ? "bg-[#14352b] text-white border-[#14352b] shadow-md"
+                : "bg-white text-[#1b2420] border-[#ddd3c6] hover:border-[#14352b]"
             }`}
           >
             <div>
-              <span className="block font-bold text-white text-base">1. New Booking</span>
-              <span className="text-xs text-[#b1b1ba]">Reserve a bed space or room</span>
+              <span
+                className={`block font-bold text-base ${
+                  mode === "NEW" ? "text-white" : "text-[#14352b]"
+                }`}
+              >
+                1. New Booking
+              </span>
+              <span
+                className={`text-xs ${mode === "NEW" ? "text-[#e9e2d6]" : "text-[#4a5750]"}`}
+              >
+                Reserve a bed space or room
+              </span>
             </div>
             <ArrowRight
               size={18}
-              className={mode === "NEW" ? "text-[#ff7a1a]" : "text-gray-500"}
+              className={mode === "NEW" ? "text-[#c9a15a]" : "text-[#4a5750]"}
             />
           </button>
 
@@ -423,22 +437,30 @@ export default function BookPage() {
             }}
             className={`text-left p-4 rounded-2xl border transition-all flex items-center justify-between ${
               mode === "RENEWAL"
-                ? "bg-[#ff7a1a]/15 border-[#ff7a1a] shadow-[0_0_25px_rgba(255,122,26,0.15)]"
-                : "bg-white/[0.03] border-white/10 hover:bg-white/[0.06]"
+                ? "bg-[#14352b] text-white border-[#14352b] shadow-md"
+                : "bg-white text-[#1b2420] border-[#ddd3c6] hover:border-[#14352b]"
             }`}
           >
             <div>
-              <span className="block font-bold text-white text-base flex items-center gap-2">
+              <span
+                className={`font-bold text-base flex items-center gap-2 ${
+                  mode === "RENEWAL" ? "text-white" : "text-[#14352b]"
+                }`}
+              >
                 2. Extend / Renew Stay
-                <span className="text-[10px] px-2 py-0.5 rounded-full bg-green-500/20 text-green-400">
+                <span className="text-[10px] px-2 py-0.5 rounded-full bg-[#c9a15a] text-[#0e2820] font-bold">
                   Fast
                 </span>
               </span>
-              <span className="text-xs text-[#b1b1ba]">Auto-fill details &amp; skip ID upload</span>
+              <span
+                className={`text-xs ${mode === "RENEWAL" ? "text-[#e9e2d6]" : "text-[#4a5750]"}`}
+              >
+                Auto-fill details &amp; skip ID upload
+              </span>
             </div>
             <RefreshCw
               size={18}
-              className={mode === "RENEWAL" ? "text-[#ff7a1a]" : "text-gray-500"}
+              className={mode === "RENEWAL" ? "text-[#c9a15a]" : "text-[#4a5750]"}
             />
           </button>
         </div>
@@ -447,9 +469,9 @@ export default function BookPage() {
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
         <div className="lg:col-span-2 space-y-6">
           {/* Returning Resident Lookup Bar */}
-          <div className="glass p-5 border-[#ff7a1a]/20">
-            <div className="flex items-center gap-2 text-sm font-bold text-white mb-2">
-              <UserCheck size={17} className="text-[#ff7a1a]" />
+          <div className="bg-white border border-[#ddd3c6] rounded-2xl p-6 shadow-sm">
+            <div className="flex items-center gap-2 text-sm font-bold text-[#14352b] mb-3">
+              <UserCheck size={18} className="text-[#a8803c]" />
               {mode === "RENEWAL"
                 ? "Step 1: Find Your Existing Stay"
                 : "Booked with us before? Auto-fill your details"}
@@ -466,31 +488,34 @@ export default function BookPage() {
                   }
                 }}
                 placeholder="Enter Phone Number (e.g. 08012345678), Email, or Booking Ref"
-                className="flex-1 bg-[rgba(255,255,255,0.06)] border border-[rgba(255,255,255,0.12)] rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-[#ff7a1a]"
+                className="flex-1 bg-[#f7f1ea] border border-[#ddd3c6] rounded-xl px-4 py-3 text-sm text-[#1b2420] font-medium placeholder:text-[#5d6a63]/75 focus:outline-none focus:border-[#14352b]"
               />
               <button
                 type="button"
                 onClick={() => performLookup()}
                 disabled={lookingUp || !lookupQuery.trim()}
-                className="px-5 py-3 rounded-xl bg-[#ff7a1a] hover:bg-[#ff9f5a] text-[#111] font-bold text-sm flex items-center justify-center gap-2 disabled:opacity-50 transition"
+                className="px-6 py-3 rounded-xl bg-[#14352b] hover:bg-[#0e2820] text-white font-semibold text-sm flex items-center justify-center gap-2 disabled:opacity-50 transition-colors"
               >
                 <Search size={16} /> {lookingUp ? "Searching..." : "Auto-Fill"}
               </button>
             </div>
 
             {lookupError && (
-              <p className="text-xs text-red-400 mt-2.5">{lookupError}</p>
+              <p className="text-xs text-red-700 font-medium mt-2.5">{lookupError}</p>
             )}
 
             {lookupData?.found && (
-              <div className="mt-4 p-4 rounded-xl bg-green-500/10 border border-green-500/20 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div className="mt-4 p-4 rounded-xl bg-emerald-50 border border-emerald-300 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div>
-                  <p className="text-sm font-bold text-green-400 flex items-center gap-1.5">
-                    <ShieldCheck size={16} /> Welcome back, {lookupData.name}!
+                  <p className="text-sm font-bold text-emerald-900 flex items-center gap-1.5">
+                    <ShieldCheck size={16} className="text-emerald-700" /> Welcome back,{" "}
+                    {lookupData.name}!
                   </p>
-                  <p className="text-xs text-gray-300 mt-1">
+                  <p className="text-xs text-emerald-800 mt-1 font-medium">
                     {lookupData.currentStay
-                      ? `${lookupData.currentStay.houseName} — ${lookupData.currentStay.listingTitle}${
+                      ? `${lookupData.currentStay.houseName} — ${
+                          lookupData.currentStay.listingTitle
+                        }${
                           lookupData.currentStay.roomNumber
                             ? ` (${lookupData.currentStay.roomNumber})`
                             : ""
@@ -505,15 +530,15 @@ export default function BookPage() {
 
                 <div className="flex flex-wrap items-center gap-2">
                   {hasIdOnFile && (
-                    <span className="text-[11px] px-2.5 py-1 rounded-full bg-white/10 text-white font-semibold">
+                    <span className="text-[11px] px-2.5 py-1 rounded-full bg-white border border-emerald-300 text-emerald-900 font-bold">
                       ID on File ✓
                     </span>
                   )}
                   <span
                     className={`text-[11px] px-2.5 py-1 rounded-full font-bold flex items-center gap-1 ${
                       loyaltyEligible
-                        ? "bg-[#ff7a1a] text-[#111]"
-                        : "bg-white/10 text-[#ffd2b0]"
+                        ? "bg-[#c9a15a] text-[#0e2820]"
+                        : "bg-[#14352b] text-white"
                     }`}
                   >
                     <Award size={12} />
@@ -527,13 +552,13 @@ export default function BookPage() {
           </div>
 
           {!session && !isGuestAllowed && mode !== "RENEWAL" && (
-            <div className="bg-[rgba(255,122,26,0.1)] border border-[rgba(255,122,26,0.2)] p-4 rounded-xl flex items-center justify-between">
-              <span className="text-[#ffd2b0] text-sm font-medium">
+            <div className="bg-amber-50 border border-amber-300 p-4 rounded-xl flex items-center justify-between">
+              <span className="text-amber-900 text-sm font-medium">
                 Please sign in or create an account to submit a booking.
               </span>
               <Link
                 href="/login"
-                className="px-4 py-2 rounded-full bg-gradient-to-br from-[#ff7a1a] to-[#ff9f5a] text-[#111] font-bold text-sm"
+                className="px-5 py-2 rounded-full bg-[#14352b] text-white font-semibold text-sm"
               >
                 Sign In
               </Link>
@@ -541,28 +566,33 @@ export default function BookPage() {
           )}
 
           {error && (
-            <div className="bg-red-500/10 border border-red-500/50 text-red-400 p-3.5 rounded-xl text-sm">
+            <div className="bg-red-50 border border-red-300 text-red-800 font-medium p-4 rounded-xl text-sm">
               {error}
             </div>
           )}
 
-          <form onSubmit={handleSubmit} className="glass p-6 md:p-8 space-y-6">
-            <h2 className="font-display text-xl mb-1">Resident Information</h2>
+          <form
+            onSubmit={handleSubmit}
+            className="bg-white border border-[#ddd3c6] rounded-2xl p-6 md:p-8 space-y-6 shadow-sm"
+          >
+            <h2 className="font-display text-2xl text-[#14352b] mb-1">Resident Information</h2>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
               <div>
-                <label className="block text-sm font-medium mb-2 text-gray-300">Full Name *</label>
+                <label className="block text-xs font-bold uppercase tracking-wider text-[#14352b] mb-2">
+                  Full Name *
+                </label>
                 <input
                   type="text"
                   name="residentName"
                   value={form.residentName}
                   onChange={handleChange}
                   required
-                  className="w-full bg-[rgba(255,255,255,0.06)] border border-[rgba(255,255,255,0.1)] rounded-xl px-4 py-3 text-white focus:outline-none focus:border-[#ff7a1a] transition-colors"
+                  className="w-full bg-[#f7f1ea] border border-[#ddd3c6] rounded-xl px-4 py-3 text-[#1b2420] font-medium focus:outline-none focus:border-[#14352b]"
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium mb-2 text-gray-300">
+                <label className="block text-xs font-bold uppercase tracking-wider text-[#14352b] mb-2">
                   Phone Number (WhatsApp) *
                 </label>
                 <input
@@ -571,14 +601,14 @@ export default function BookPage() {
                   value={form.residentPhone}
                   onChange={handleChange}
                   required
-                  className="w-full bg-[rgba(255,255,255,0.06)] border border-[rgba(255,255,255,0.1)] rounded-xl px-4 py-3 text-white focus:outline-none focus:border-[#ff7a1a] transition-colors"
+                  className="w-full bg-[#f7f1ea] border border-[#ddd3c6] rounded-xl px-4 py-3 text-[#1b2420] font-medium focus:outline-none focus:border-[#14352b]"
                 />
               </div>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
               <div>
-                <label className="block text-sm font-medium mb-2 text-gray-300">
+                <label className="block text-xs font-bold uppercase tracking-wider text-[#14352b] mb-2">
                   Email Address *
                 </label>
                 <input
@@ -588,34 +618,44 @@ export default function BookPage() {
                   onChange={handleChange}
                   required
                   placeholder="your@email.com"
-                  className="w-full bg-[rgba(255,255,255,0.06)] border border-[rgba(255,255,255,0.1)] rounded-xl px-4 py-3 text-white focus:outline-none focus:border-[#ff7a1a] transition-colors"
+                  className="w-full bg-[#f7f1ea] border border-[#ddd3c6] rounded-xl px-4 py-3 text-[#1b2420] font-medium focus:outline-none focus:border-[#14352b]"
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium mb-2 text-gray-300">Address</label>
+                <label className="block text-xs font-bold uppercase tracking-wider text-[#14352b] mb-2">
+                  Address {lookupData?.hasAddressOnFile ? "(Saved on File)" : ""}
+                </label>
                 <input
                   type="text"
                   name="residentAddress"
                   value={form.residentAddress}
                   onChange={handleChange}
-                  className="w-full bg-[rgba(255,255,255,0.06)] border border-[rgba(255,255,255,0.1)] rounded-xl px-4 py-3 text-white focus:outline-none focus:border-[#ff7a1a] transition-colors"
+                  placeholder={
+                    lookupData?.hasAddressOnFile
+                      ? "Saved on file (leave blank or enter new address)"
+                      : "Residential address"
+                  }
+                  className="w-full bg-[#f7f1ea] border border-[#ddd3c6] rounded-xl px-4 py-3 text-[#1b2420] font-medium focus:outline-none focus:border-[#14352b]"
                 />
               </div>
             </div>
 
             {/* Emergency Contact — Skipped/Optional when returning resident already has it captured */}
             {hasEmergencyOnFile ? (
-              <div className="p-4 rounded-xl bg-white/[0.03] border border-white/10 flex items-center justify-between text-xs text-gray-300">
+              <div className="p-4 rounded-xl bg-emerald-50 border border-emerald-300 flex flex-wrap items-center justify-between gap-2 text-xs text-emerald-900 font-medium">
                 <span>
-                  <strong className="text-green-400">Emergency Contact on File:</strong>{" "}
-                  {form.emergencyContact} ({form.emergencyRel})
+                  <strong className="text-emerald-800">Emergency Contact on File ✓</strong>{" "}
+                  {lookupData?.emergencyContactMasked ||
+                    (form.emergencyContact ? `${form.emergencyContact} (${form.emergencyRel})` : "")}
                 </span>
-                <span className="text-gray-500">Optional for returning stays</span>
+                <span className="text-emerald-700 font-semibold">
+                  Automatically linked for returning residents
+                </span>
               </div>
             ) : (
               <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                 <div>
-                  <label className="block text-sm font-medium mb-2 text-gray-300">
+                  <label className="block text-xs font-bold uppercase tracking-wider text-[#14352b] mb-2">
                     Emergency Contact *
                   </label>
                   <input
@@ -624,11 +664,11 @@ export default function BookPage() {
                     value={form.emergencyContact}
                     onChange={handleChange}
                     required={!hasEmergencyOnFile}
-                    className="w-full bg-[rgba(255,255,255,0.06)] border border-[rgba(255,255,255,0.1)] rounded-xl px-4 py-3 text-white focus:outline-none focus:border-[#ff7a1a] transition-colors"
+                    className="w-full bg-[#f7f1ea] border border-[#ddd3c6] rounded-xl px-4 py-3 text-[#1b2420] font-medium focus:outline-none focus:border-[#14352b]"
                   />
                 </div>
                 <div>
-                  <label className="block text-sm font-medium mb-2 text-gray-300">
+                  <label className="block text-xs font-bold uppercase tracking-wider text-[#14352b] mb-2">
                     Relationship *
                   </label>
                   <input
@@ -638,19 +678,19 @@ export default function BookPage() {
                     onChange={handleChange}
                     required={!hasEmergencyOnFile}
                     placeholder="e.g. Parent, Sibling, Guardian"
-                    className="w-full bg-[rgba(255,255,255,0.06)] border border-[rgba(255,255,255,0.1)] rounded-xl px-4 py-3 text-white focus:outline-none focus:border-[#ff7a1a] transition-colors"
+                    className="w-full bg-[#f7f1ea] border border-[#ddd3c6] rounded-xl px-4 py-3 text-[#1b2420] font-medium focus:outline-none focus:border-[#14352b]"
                   />
                 </div>
               </div>
             )}
 
-            <hr className="border-[rgba(255,255,255,0.08)]" />
-            <h2 className="font-display text-xl mb-1">
+            <hr className="border-[#ddd3c6]" />
+            <h2 className="font-display text-2xl text-[#14352b] mb-1">
               {mode === "RENEWAL" ? "Renewal Details" : "Booking Details"}
             </h2>
 
             <div>
-              <label className="block text-sm font-medium mb-2 text-gray-300">
+              <label className="block text-xs font-bold uppercase tracking-wider text-[#14352b] mb-2">
                 Accommodation Type *
               </label>
               <select
@@ -658,13 +698,11 @@ export default function BookPage() {
                 value={form.listingId}
                 onChange={handleChange}
                 required
-                className="w-full bg-[rgba(255,255,255,0.06)] border border-[rgba(255,255,255,0.1)] rounded-xl px-4 py-3 text-white focus:outline-none focus:border-[#ff7a1a] transition-colors"
+                className="w-full bg-[#f7f1ea] border border-[#ddd3c6] rounded-xl px-4 py-3 text-[#1b2420] font-medium focus:outline-none focus:border-[#14352b]"
               >
-                <option value="" className="bg-[#0a0a0c]">
-                  Select accommodation
-                </option>
+                <option value="">Select accommodation</option>
                 {accommodations.map((a) => (
-                  <option key={a.id} value={a.id} className="bg-[#0a0a0c]">
+                  <option key={a.id} value={a.id}>
                     {a.label}
                   </option>
                 ))}
@@ -673,28 +711,22 @@ export default function BookPage() {
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
               <div>
-                <label className="block text-sm font-medium mb-2 text-gray-300">
+                <label className="block text-xs font-bold uppercase tracking-wider text-[#14352b] mb-2">
                   Stay Duration *
                 </label>
                 <select
                   name="duration"
                   value={form.duration}
                   onChange={handleChange}
-                  className="w-full bg-[rgba(255,255,255,0.06)] border border-[rgba(255,255,255,0.1)] rounded-xl px-4 py-3 text-white focus:outline-none focus:border-[#ff7a1a] transition-colors"
+                  className="w-full bg-[#f7f1ea] border border-[#ddd3c6] rounded-xl px-4 py-3 text-[#1b2420] font-medium focus:outline-none focus:border-[#14352b]"
                 >
-                  <option value="DAILY" className="bg-[#0a0a0c]">
-                    Daily
-                  </option>
-                  <option value="WEEKLY" className="bg-[#0a0a0c]">
-                    Weekly
-                  </option>
-                  <option value="MONTHLY" className="bg-[#0a0a0c]">
-                    Monthly
-                  </option>
+                  <option value="DAILY">Daily</option>
+                  <option value="WEEKLY">Weekly</option>
+                  <option value="MONTHLY">Monthly</option>
                 </select>
               </div>
               <div>
-                <label className="block text-sm font-medium mb-2 text-gray-300">
+                <label className="block text-xs font-bold uppercase tracking-wider text-[#14352b] mb-2">
                   Number of{" "}
                   {form.duration === "DAILY"
                     ? "Days"
@@ -710,11 +742,11 @@ export default function BookPage() {
                   onChange={handleChange}
                   min="1"
                   required
-                  className="w-full bg-[rgba(255,255,255,0.06)] border border-[rgba(255,255,255,0.1)] rounded-xl px-4 py-3 text-white focus:outline-none focus:border-[#ff7a1a] transition-colors"
+                  className="w-full bg-[#f7f1ea] border border-[#ddd3c6] rounded-xl px-4 py-3 text-[#1b2420] font-medium focus:outline-none focus:border-[#14352b]"
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium mb-2 text-gray-300">
+                <label className="block text-xs font-bold uppercase tracking-wider text-[#14352b] mb-2">
                   {mode === "RENEWAL" ? "Extension Start Date *" : "Preferred Check-in Date *"}
                 </label>
                 <input
@@ -724,27 +756,25 @@ export default function BookPage() {
                   value={form.checkInDate}
                   onChange={handleChange}
                   required
-                  className="w-full bg-[rgba(255,255,255,0.06)] border border-[rgba(255,255,255,0.1)] rounded-xl px-4 py-3 text-white focus:outline-none focus:border-[#ff7a1a] transition-colors"
+                  className="w-full bg-[#f7f1ea] border border-[#ddd3c6] rounded-xl px-4 py-3 text-[#1b2420] font-medium focus:outline-none focus:border-[#14352b]"
                 />
               </div>
             </div>
 
             {mode === "NEW" && (
               <div>
-                <label className="block text-sm font-medium mb-2 text-gray-300">
+                <label className="block text-xs font-bold uppercase tracking-wider text-[#14352b] mb-2">
                   How did you hear about us? *
                 </label>
                 <select
                   value={referralChoice}
                   onChange={(e) => setReferralChoice(e.target.value)}
                   required
-                  className="w-full bg-[rgba(255,255,255,0.06)] border border-[rgba(255,255,255,0.1)] rounded-xl px-4 py-3 text-white focus:outline-none focus:border-[#ff7a1a] transition-colors"
+                  className="w-full bg-[#f7f1ea] border border-[#ddd3c6] rounded-xl px-4 py-3 text-[#1b2420] font-medium focus:outline-none focus:border-[#14352b]"
                 >
-                  <option value="" className="bg-[#0a0a0c]">
-                    Select an option
-                  </option>
+                  <option value="">Select an option</option>
                   {REFERRAL_OPTIONS.map((opt) => (
-                    <option key={opt} value={opt} className="bg-[#0a0a0c]">
+                    <option key={opt} value={opt}>
                       {opt}
                     </option>
                   ))}
@@ -759,14 +789,14 @@ export default function BookPage() {
                         ? "Who referred you? (Optional)"
                         : "Please specify (Optional)"
                     }
-                    className="mt-3 w-full bg-[rgba(255,255,255,0.06)] border border-[rgba(255,255,255,0.1)] rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-[#ff7a1a]"
+                    className="mt-3 w-full bg-[#f7f1ea] border border-[#ddd3c6] rounded-xl px-4 py-3 text-sm text-[#1b2420] font-medium focus:outline-none focus:border-[#14352b]"
                   />
                 )}
               </div>
             )}
 
             <div>
-              <label className="block text-sm font-medium mb-2 text-gray-300">
+              <label className="block text-xs font-bold uppercase tracking-wider text-[#14352b] mb-2">
                 Additional Notes
               </label>
               <textarea
@@ -775,35 +805,36 @@ export default function BookPage() {
                 onChange={handleChange}
                 rows={2}
                 placeholder="Any special requests or questions..."
-                className="w-full bg-[rgba(255,255,255,0.06)] border border-[rgba(255,255,255,0.1)] rounded-xl px-4 py-3 text-white focus:outline-none focus:border-[#ff7a1a] transition-colors resize-none"
+                className="w-full bg-[#f7f1ea] border border-[#ddd3c6] rounded-xl px-4 py-3 text-[#1b2420] font-medium focus:outline-none focus:border-[#14352b] resize-none"
               />
             </div>
 
             {/* Identification — Optional when returning resident already has verified ID on file */}
-            <hr className="border-[rgba(255,255,255,0.08)]" />
-            <h2 className="font-display text-xl mb-1">Identification</h2>
+            <hr className="border-[#ddd3c6]" />
+            <h2 className="font-display text-2xl text-[#14352b] mb-1">Identification</h2>
             {hasIdOnFile ? (
-              <div className="bg-green-500/10 border border-green-500/25 rounded-xl p-5 space-y-3">
-                <div className="flex items-center gap-2 text-green-400 font-bold text-sm">
-                  <ShieldCheck size={18} /> Valid ID Already Verified on File
+              <div className="bg-emerald-50 border border-emerald-300 rounded-xl p-5 space-y-2.5">
+                <div className="flex items-center gap-2 text-emerald-900 font-bold text-sm">
+                  <ShieldCheck size={18} className="text-emerald-700" /> Valid ID Already Verified
+                  on File
                 </div>
-                <p className="text-xs text-gray-300">
-                  Since you have booked with HOJ Hostel before, you don&apos;t need to re-upload your
-                  ID card. (Optional: select a new file below only if you want to update it.)
+                <p className="text-xs text-emerald-800 leading-relaxed">
+                  Since you have booked with HOJ Hostel before, you don&apos;t need to re-upload
+                  your ID card. (Optional: select a new file below only if you want to update it.)
                 </p>
                 <input
                   type="file"
                   accept="image/*"
                   onChange={(e) => setIdFile(e.target.files?.[0] || null)}
-                  className="block w-full text-xs text-gray-400 file:mr-4 file:py-1.5 file:px-3 file:rounded-full file:border-0 file:text-xs file:font-semibold file:bg-white/10 file:text-white hover:file:bg-white/20"
+                  className="block w-full text-xs text-[#1b2420] file:mr-4 file:py-1.5 file:px-3.5 file:rounded-full file:border file:border-[#14352b] file:text-xs file:font-semibold file:bg-white file:text-[#14352b] hover:file:bg-[#14352b] hover:file:text-white"
                 />
               </div>
             ) : (
-              <div className="bg-[rgba(255,122,26,0.05)] border border-[rgba(255,122,26,0.15)] rounded-xl p-5">
-                <label className="block text-sm font-medium mb-2 text-gray-300">
+              <div className="bg-[#f7f1ea] border border-[#ddd3c6] rounded-xl p-5">
+                <label className="block text-sm font-bold mb-1.5 text-[#14352b]">
                   Government Issued ID (Front Only) *
                 </label>
-                <p className="text-xs text-[#b1b1ba] mb-4">
+                <p className="text-xs text-[#4a5750] mb-4">
                   Please upload a clear picture of your National ID, Driver&apos;s License, or
                   International Passport.
                 </p>
@@ -812,31 +843,33 @@ export default function BookPage() {
                   accept="image/*"
                   onChange={(e) => setIdFile(e.target.files?.[0] || null)}
                   required={!hasIdOnFile}
-                  className="block w-full text-sm text-gray-400 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-[#ff7a1a] file:text-[#111] hover:file:bg-[#ff9f5a] transition-colors"
+                  className="block w-full text-sm text-[#1b2420] file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-[#14352b] file:text-white hover:file:bg-[#0e2820] transition-colors"
                 />
               </div>
             )}
 
             {/* Live Price Display with Loyalty Discount */}
             {(selectedL || baseWeekPrice > 0) && (
-              <div className="bg-[#ff7a1a]/10 border border-[#ff7a1a]/25 rounded-xl p-5 space-y-2">
-                <div className="flex justify-between items-center">
+              <div className="bg-[#14352b] text-white rounded-2xl p-5">
+                <div className="flex justify-between items-center gap-4">
                   <div>
-                    <p className="text-sm text-[#ff7a1a] font-bold">
-                      {loyaltyEligible ? "Total (Includes 3% Loyalty Discount)" : "Estimated Total Amount"}
+                    <p className="text-sm text-[#c9a15a] font-bold">
+                      {loyaltyEligible
+                        ? "Total (Includes 3% Loyalty Discount)"
+                        : "Estimated Total Amount"}
                     </p>
-                    <p className="text-xs text-gray-400 mt-0.5">
+                    <p className="text-xs text-[#e9e2d6] mt-0.5">
                       {form.durationCount} {form.duration.toLowerCase()} stay
                       {discountAmount > 0 && ` · Base ₦${roundedRaw.toLocaleString()}`}
                     </p>
                   </div>
                   <div className="text-right">
                     {discountAmount > 0 && (
-                      <span className="block text-xs text-green-400 font-semibold">
+                      <span className="block text-xs text-[#c9a15a] font-bold">
                         -₦{discountAmount.toLocaleString()} (3% VIP)
                       </span>
                     )}
-                    <div className="text-2xl font-display text-white">
+                    <div className="text-2xl font-display font-semibold text-white">
                       ₦{finalPrice.toLocaleString()}
                     </div>
                   </div>
@@ -847,20 +880,20 @@ export default function BookPage() {
             <button
               type="submit"
               disabled={loading || (!session && !isGuestAllowed && mode !== "RENEWAL")}
-              className="w-full bg-gradient-to-br from-[#ff7a1a] to-[#ff9f5a] text-[#111] font-bold py-4 rounded-xl shadow-[0_10px_30px_rgba(255,122,26,0.28)] hover:scale-[1.01] transition-transform disabled:opacity-50 text-lg flex items-center justify-center gap-2"
+              className="w-full bg-[#14352b] hover:bg-[#0e2820] text-white font-semibold py-4 rounded-full shadow-md transition-colors disabled:opacity-50 text-base flex items-center justify-center gap-2"
             >
               {loading ? (
                 "Submitting..."
               ) : mode === "RENEWAL" ? (
                 <>
-                  <Sparkles size={18} /> Submit Stay Renewal
+                  <Sparkles size={18} className="text-[#c9a15a]" /> Submit Stay Renewal
                 </>
               ) : (
                 "Submit Booking Request"
               )}
             </button>
 
-            <p className="text-xs text-[#b1b1ba] text-center mt-2">
+            <p className="text-xs text-[#4a5750] text-center mt-2">
               House rules &amp; payment details will be sent once your request is approved.
             </p>
           </form>
@@ -868,50 +901,53 @@ export default function BookPage() {
 
         {/* Sidebar */}
         <div className="space-y-6">
-          <div className="glass p-6 border-[#ff7a1a]/20">
-            <h3 className="font-display text-lg mb-2 flex items-center gap-2">
-              <Award size={18} className="text-[#ff7a1a]" /> Loyalty Rewards
+          <div className="bg-[#14352b] text-white rounded-2xl p-6 shadow-sm">
+            <h3 className="font-display text-lg mb-2 flex items-center gap-2 text-[#c9a15a]">
+              <Award size={18} /> Loyalty Rewards
             </h3>
-            <p className="text-sm text-[#b1b1ba] leading-relaxed">
-              Residents who extend their stay <strong className="text-white">5 times</strong> unlock an automatic{" "}
-              <strong className="text-[#ff7a1a]">3% discount</strong> on subsequent renewals!
+            <p className="text-sm text-[#e9e2d6] leading-relaxed">
+              Residents who extend their stay <strong className="text-white">5 times</strong> unlock
+              an automatic <strong className="text-[#c9a15a]">3% discount</strong> on subsequent
+              renewals!
             </p>
           </div>
 
-          <div className="glass p-6">
-            <h3 className="font-display text-lg mb-4">Quick Contact</h3>
-            <p className="text-sm text-[#b1b1ba] mb-4">
-              Prefer to chat? Reach us on WhatsApp for instant response.
+          <div className="bg-white border border-[#ddd3c6] rounded-2xl p-6 shadow-sm">
+            <h3 className="font-display text-lg text-[#14352b] mb-2">Quick Contact</h3>
+            <p className="text-sm text-[#4a5750] mb-4">
+              Prefer to chat? Reach our front desk on WhatsApp for immediate assistance.
             </p>
             <Link
               href={`https://wa.me/${whatsapp.replace(/\D/g, "")}`}
               target="_blank"
-              className="block text-center w-full py-3 rounded-full bg-gradient-to-br from-[#25d366] to-[#18b453] text-white font-bold text-sm"
+              className="block text-center w-full py-3 rounded-full bg-[#14352b] hover:bg-[#0e2820] text-white font-semibold text-sm transition-colors"
             >
               Chat on WhatsApp
             </Link>
           </div>
 
-          <div className="glass p-6">
-            <h3 className="font-display text-lg mb-4">What Happens Next?</h3>
-            <ol className="space-y-4 text-sm text-[#b1b1ba]">
+          <div className="bg-white border border-[#ddd3c6] rounded-2xl p-6 shadow-sm">
+            <h3 className="font-display text-lg text-[#14352b] mb-4">What Happens Next?</h3>
+            <ol className="space-y-4 text-sm text-[#1b2420]">
               <li className="flex gap-3">
-                <span className="w-6 h-6 rounded-full bg-[rgba(255,122,26,0.15)] border border-[rgba(255,122,26,0.2)] flex-shrink-0 flex items-center justify-center text-[#ff7a1a] text-xs font-bold">
+                <span className="w-6 h-6 rounded-full bg-[#14352b] text-white flex-shrink-0 flex items-center justify-center text-xs font-bold">
                   1
                 </span>
                 <span>Submit your new booking or 3-click renewal request</span>
               </li>
               <li className="flex gap-3">
-                <span className="w-6 h-6 rounded-full bg-[rgba(255,122,26,0.15)] border border-[rgba(255,122,26,0.2)] flex-shrink-0 flex items-center justify-center text-[#ff7a1a] text-xs font-bold">
+                <span className="w-6 h-6 rounded-full bg-[#14352b] text-white flex-shrink-0 flex items-center justify-center text-xs font-bold">
                   2
                 </span>
                 <span>Our team confirms your space and updates your due date</span>
               </li>
               <li className="flex gap-3">
-                <span className="w-6 h-6 rounded-full bg-[rgba(255,122,26,0.15)] border border-[rgba(255,122,26,0.2)] flex-shrink-0 flex items-center justify-center text-[#ff7a1a] text-xs font-bold">
+                <span className="w-6 h-6 rounded-full bg-[#14352b] text-white flex-shrink-0 flex items-center justify-center text-xs font-bold">
                   3
                 </span>
-                <span>Receive instant WhatsApp &amp; email confirmation with house rules</span>
+                <span>
+                  Receive instant WhatsApp &amp; email confirmation with house rules
+                </span>
               </li>
             </ol>
           </div>

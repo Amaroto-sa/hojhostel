@@ -1,12 +1,9 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
 import "./globals.css";
 import Providers from "@/components/Providers";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import TawkToWidget from "@/components/TawkToWidget";
-
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 
 export const metadata: Metadata = {
   title: "HOJ Hostel | Safe, Clean & Comfortable Accommodation in Ajah, Lagos",
@@ -30,8 +27,6 @@ export const metadata: Metadata = {
   },
 };
 
-
-
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -40,16 +35,14 @@ export default function RootLayout({
   return (
     <html lang="en" className="scroll-smooth">
       <head>
-        {/* Clash Display from Fontshare CDN (free) */}
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
-          href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600,700&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Hanken+Grotesk:wght@400;500;600;700&display=swap"
           rel="stylesheet"
         />
       </head>
-      <body
-        className={`${inter.variable} font-sans antialiased`}
-        style={{ fontFamily: "'Inter', sans-serif" }}
-      >
+      <body className="font-sans antialiased bg-[#f7f1ea] text-[#1b2420]">
         <Providers>
           <Navbar />
           <main className="relative z-10 min-h-screen">{children}</main>

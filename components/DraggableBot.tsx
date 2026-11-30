@@ -124,7 +124,7 @@ export default function DraggableBot() {
                         {step === "ASK" ? (
                             <p>Hi <b className="text-white bg-white/10 px-1 py-0.5 rounded">{botName}</b>, {settings.bot_greeting_text || "are photos ready for rooms?"}</p>
                         ) : (
-                            <p>Alright, I'll be around anytime you need me 😘<br /><span className="text-xs text-gray-500 mt-2 block font-normal">(You can still configure this manually in your Admin site settings.)</span></p>
+                            <p>Preference saved.<br /><span className="text-xs text-gray-500 mt-2 block font-normal">You can update display settings anytime in Admin Site Settings.</span></p>
                         )}
                     </div>
 

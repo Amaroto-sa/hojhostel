@@ -207,7 +207,11 @@ export async function POST(request: Request) {
         residentName: data.residentName,
         residentPhone: data.residentPhone,
         residentEmail: data.residentEmail,
-        residentAddress: data.residentAddress || existingResident?.address || null,
+        residentAddress:
+          data.residentAddress ||
+          existingResident?.address ||
+          priorBookingWithId?.residentAddress ||
+          null,
         emergencyContact: effectiveEmergencyContact || null,
         emergencyRel: effectiveEmergencyRel || null,
         notes: data.notes || null,

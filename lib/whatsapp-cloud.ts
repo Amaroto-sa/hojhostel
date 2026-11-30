@@ -179,11 +179,15 @@ export async function sendRentReminderTemplateMessage(
   const config = await getWhatsAppConfig();
   const templateName = templateNameOverride?.trim() || config.rentTemplate;
   const firstName = (residentName || "Resident").trim().split(/\s+/)[0] || "Resident";
-  return sendWhatsAppTemplate(toPhone, templateName, [
-    firstName,
-    accommodationLabel || "your HOJ Hostel stay",
-    dueDateLabel,
-  ]);
+  const acc = accommodationLabel || "your HOJ Hostel stay";
+
+  try {
+    return await sendWhatsAppTemplate(toPhone, templateName, [firstName, acc, dueDateLabel]);
+  } catch {
+    // Fallback to the approved 2-parameter broadcast template (e.g. appointment_reminder)
+    const fallbackBody = `This is a friendly reminder from HOJ Hostel that your stay for ${acc} is due for renewal or check-out on ${dueDateLabel}. Kindly renew online or at the reception desk.`;
+    return await sendBroadcastTemplateMessage(toPhone, firstName, fallbackBody);
+  }
 }
 
 /**

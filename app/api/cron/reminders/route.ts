@@ -73,7 +73,16 @@ export async function GET(request: Request) {
       // WhatsApp reminder via approved `hoj_rent_reminder` template
       if (resident.phone) {
         const formattedPhone = formatNigerianNumber(resident.phone);
-        if (formattedPhone) {
+        if (!formattedPhone) {
+          whatsappFailed++;
+          whatsappLogs.push({
+            residentId: resident.id,
+            phone: resident.phone,
+            status: "FAILED",
+            error: `Invalid phone number format (${resident.phone}). Update resident phone to a valid 11-digit Nigerian number.`,
+            messageId: null,
+          });
+        } else {
           try {
             const res = await sendRentReminderTemplateMessage(
               formattedPhone,

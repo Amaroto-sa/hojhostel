@@ -16,37 +16,66 @@ export function sleep(ms: number): Promise<void> {
 }
 
 /**
- * Meta Cloud API rejects template text parameters containing newlines, tabs,
- * or 4+ consecutive spaces (#132018). Sanitize before dispatching.
+ * Strips HTML tags (if an admin template contains HTML) and converts breaks to separators.
  */
-export function sanitizeTemplateParam(text: string, maxLen = 950): string {
+export function stripHtmlToPlainText(html: string): string {
+  return String(html || "")
+    .replace(/<br\s*\/?>/gi, " · ")
+    .replace(/<\/(p|div|li|h[1-6])>/gi, " · ")
+    .replace(/<[^>]+>/g, " ")
+    .replace(/&nbsp;/gi, " ")
+    .replace(/&amp;/gi, "&")
+    .replace(/&lt;/gi, "<")
+    .replace(/&gt;/gi, ">")
+    .replace(/(\s*·\s*){2,}/g, " · ")
+    .replace(/\s+/g, " ")
+    .replace(/^[\s·]+|[\s·]+$/g, "")
+    .trim();
+}
+
+/**
+ * Meta Cloud API rejects template text parameters containing newlines, tabs,
+ * or 4+ consecutive spaces (#132018) and caps total template body length at 1024 chars.
+ */
+export function sanitizeTemplateParam(text: string, maxLen = 900): string {
   return String(text || "")
-    .replace(/[\r\n\t]+/g, " ")
+    .replace(/[\r\n\t\u00A0]+/g, " ")
     .replace(/\s{4,}/g, "   ")
     .trim()
     .slice(0, maxLen);
 }
 
 /**
- * Normalizes a Nigerian phone number for the WhatsApp Cloud API.
- * E.g., '08012345678' -> '2348012345678'
- * '+234 0801 234 5678' -> '2348012345678'
- * '8012345678' -> '2348012345678'
+ * Normalizes a Nigerian or international phone number to strict E.164 digits (no '+')
+ * for the WhatsApp Cloud API. Returns "" if the number is malformed so invalid
+ * local numbers (e.g. 10-digit '080...') are caught cleanly before calling Meta.
  */
 export function formatNigerianNumber(phone: string): string {
   let cleaned = String(phone || "").replace(/\D/g, "");
 
   if (!cleaned) return "";
 
-  if (cleaned.startsWith("2340") && cleaned.length === 14) {
+  if (cleaned.startsWith("00") && cleaned.length > 11) {
+    cleaned = cleaned.slice(2);
+  }
+
+  if (/^2340[789]\d{9}$/.test(cleaned)) {
     cleaned = "234" + cleaned.slice(4);
-  } else if (cleaned.startsWith("0") && cleaned.length === 11) {
+  } else if (/^0[789]\d{9}$/.test(cleaned)) {
     cleaned = "234" + cleaned.slice(1);
-  } else if (cleaned.length === 10 && /^[789]/.test(cleaned)) {
+  } else if (/^[789]\d{9}$/.test(cleaned)) {
     cleaned = "234" + cleaned;
   }
 
-  return cleaned.length >= 10 && cleaned.length <= 15 ? cleaned : "";
+  if (cleaned.startsWith("234")) {
+    return /^234[789]\d{9}$/.test(cleaned) ? cleaned : "";
+  }
+
+  if (cleaned.startsWith("0")) {
+    return "";
+  }
+
+  return /^[1-9]\d{9,14}$/.test(cleaned) ? cleaned : "";
 }
 
 async function getWhatsAppConfig() {
@@ -142,8 +171,10 @@ export async function sendWhatsAppTemplate(
 
   if (!response.ok) {
     const errMsg = data.error?.error_user_msg || data.error?.message || "Unknown Meta API error";
+    const errDetails = data.error?.error_data?.details;
     const errCode = data.error?.code ? ` (#${data.error.code})` : "";
-    throw new Error(`WhatsApp API Error${errCode}: ${errMsg}`);
+    const detailSuffix = errDetails && !errMsg.includes(errDetails) ? ` — ${errDetails}` : "";
+    throw new Error(`WhatsApp API Error${errCode}: ${errMsg}${detailSuffix}`);
   }
 
   return data;
@@ -229,8 +260,10 @@ export async function sendWhatsAppText(toPhone: string, message: string) {
 
   if (!response.ok) {
     const errMsg = data.error?.error_user_msg || data.error?.message || "Unknown Meta API error";
+    const errDetails = data.error?.error_data?.details;
     const errCode = data.error?.code ? ` (#${data.error.code})` : "";
-    throw new Error(`WhatsApp API Error${errCode}: ${errMsg}`);
+    const detailSuffix = errDetails && !errMsg.includes(errDetails) ? ` — ${errDetails}` : "";
+    throw new Error(`WhatsApp API Error${errCode}: ${errMsg}${detailSuffix}`);
   }
 
   return data;

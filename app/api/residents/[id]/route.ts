@@ -5,7 +5,7 @@ import { prisma } from "@/lib/prisma";
 import { calculateDueDate } from "@/lib/due-date";
 import { sendEmail, sendTelegramNotification } from "@/lib/email";
 import { applyLoyaltyDiscount, calculateStayPrice, getResidentLoyaltyStats } from "@/lib/loyalty";
-import { sendBroadcastTemplateMessage } from "@/lib/whatsapp-cloud";
+import { sendBroadcastTemplateMessage, stripHtmlToPlainText } from "@/lib/whatsapp-cloud";
 
 async function syncRoomOccupancy(roomId: string | null) {
   if (!roomId) return;
@@ -203,11 +203,28 @@ export async function PATCH(
 
       if (resident.phone) {
         try {
-          const waMsg = `Your stay at HOJ Hostel (${resident.listing?.title || "Room"}) has been extended by ${extensionCount} ${durationLabel}${
-            extensionCount > 1 ? "s" : ""
-          }. New due date: ${newDueDate.toDateString()}.${
-            pricing.loyaltyEligible ? " 3% Loyalty Discount applied!" : ""
-          }`;
+          const approvalSetting = await prisma.setting.findUnique({
+            where: { key: "email_booking_approved" },
+          });
+          const paymentInstructionsText = approvalSetting?.value?.trim()
+            ? stripHtmlToPlainText(approvalSetting.value.trim())
+            : "Please pay directly to HOJ Hostel management and send your payment receipt here on WhatsApp.";
+
+          const roomLabel = resident.room?.roomNumber ? ` (${resident.room.roomNumber})` : "";
+          const houseLabel = resident.listing?.house?.name
+            ? ` at ${resident.listing.house.name}`
+            : "";
+
+          const waMsg = [
+            `Your stay renewal at HOJ Hostel for ${resident.listing?.title || "Room"}${roomLabel}${houseLabel} is APPROVED.`,
+            `Extension: ${extensionCount} ${durationLabel}${extensionCount > 1 ? "s" : ""} | Amount Due: ₦${pricing.finalAmount.toLocaleString()}${
+              pricing.loyaltyEligible
+                ? ` (3% VIP -₦${pricing.discountApplied.toLocaleString()})`
+                : ""
+            } | New Due Date: ${newDueDate.toDateString()}.`,
+            `Payment Instructions: ${paymentInstructionsText}`,
+          ].join(" ");
+
           await sendBroadcastTemplateMessage(resident.phone, resident.name, waMsg);
         } catch (waErr: any) {
           console.warn("[Resident Renewal WhatsApp] Skipped:", waErr.message);

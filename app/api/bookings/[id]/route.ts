@@ -9,7 +9,7 @@ import {
   sendTelegramNotification,
 } from "@/lib/email";
 import { calculateDueDate } from "@/lib/due-date";
-import { sendBroadcastTemplateMessage } from "@/lib/whatsapp-cloud";
+import { sendBroadcastTemplateMessage, stripHtmlToPlainText } from "@/lib/whatsapp-cloud";
 
 export async function PATCH(
   request: Request,
@@ -253,12 +253,42 @@ export async function PATCH(
         });
       }
 
-      // Non-blocking WhatsApp notification via Meta template
+      // Non-blocking WhatsApp notification via approved Meta template (with structured payment instructions)
       if (booking.residentPhone) {
         try {
-          const waMsg = renewedExisting
-            ? `Your HOJ Hostel stay renewal for ${booking.listing.title} is approved! Your new due date is ${finalDueDate.toDateString()}.`
-            : `Your HOJ Hostel booking for ${booking.listing.title} is approved! Due date: ${finalDueDate.toDateString()}. Check your email for house rules and payment details.`;
+          const bookingRef = booking.id.substring(booking.id.length - 8).toUpperCase();
+          const assignedRoom = effectiveRoomId
+            ? await prisma.room.findUnique({
+                where: { id: effectiveRoomId },
+                select: { roomNumber: true },
+              })
+            : null;
+          const spaceLabel = `${booking.listing.title}${
+            assignedRoom?.roomNumber ? ` (${assignedRoom.roomNumber})` : ""
+          } at ${booking.listing.house?.name || "HOJ Hostel"}`;
+
+          const paymentInstructionsText = customApprovalText
+            ? stripHtmlToPlainText(customApprovalText)
+            : "Please pay directly to HOJ Hostel management and send your payment receipt here on WhatsApp.";
+
+          const amountPart =
+            booking.totalPrice !== null && booking.totalPrice !== undefined
+              ? ` | Amount Due: ₦${booking.totalPrice.toLocaleString()}${
+                  booking.discountApplied > 0
+                    ? ` (3% VIP -₦${booking.discountApplied.toLocaleString()})`
+                    : ""
+                }`
+              : "";
+
+          const waMsg = [
+            renewedExisting
+              ? `Your stay renewal for ${spaceLabel} is APPROVED.`
+              : `Your booking for ${spaceLabel} is APPROVED.`,
+            `Ref: #${bookingRef}${amountPart} | Due Date: ${finalDueDate.toDateString()}.`,
+            `Payment Instructions: ${paymentInstructionsText}`,
+            `Full house rules & welcome guide have also been sent to your email.`,
+          ].join(" ");
+
           await sendBroadcastTemplateMessage(booking.residentPhone, booking.residentName, waMsg);
         } catch (waErr: any) {
           console.warn("[Booking Approval WhatsApp] Skipped/Failed:", waErr.message);

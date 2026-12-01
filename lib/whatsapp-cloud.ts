@@ -10,27 +10,72 @@ import { prisma } from "@/lib/prisma";
 
 const DEFAULT_BROADCAST_TEMPLATE = "appointment_reminder";
 const DEFAULT_RENT_TEMPLATE = "hoj_rent_reminder";
+const DEFAULT_APPROVAL_TEMPLATE = "hoj_booking_approved";
 
 export function sleep(ms: number): Promise<void> {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
-/**
- * Strips HTML tags (if an admin template contains HTML) and converts breaks to separators.
- */
-export function stripHtmlToPlainText(html: string): string {
-  return String(html || "")
-    .replace(/<br\s*\/?>/gi, " · ")
-    .replace(/<\/(p|div|li|h[1-6])>/gi, " · ")
+function htmlToMultilineText(input: string): string {
+  return String(input || "")
+    .replace(/<br\s*\/?>/gi, "\n")
+    .replace(/<\/(p|div|li|h[1-6]|tr)>/gi, "\n")
     .replace(/<[^>]+>/g, " ")
     .replace(/&nbsp;/gi, " ")
     .replace(/&amp;/gi, "&")
     .replace(/&lt;/gi, "<")
     .replace(/&gt;/gi, ">")
+    .replace(/\r\n/g, "\n");
+}
+
+/**
+ * Strips HTML tags and converts line breaks into clean single-line separators
+ * (safe for single-parameter Meta WhatsApp templates that disallow newlines).
+ */
+export function stripHtmlToPlainText(html: string): string {
+  return htmlToMultilineText(html)
+    .replace(/\n+/g, " · ")
     .replace(/(\s*·\s*){2,}/g, " · ")
     .replace(/\s+/g, " ")
     .replace(/^[\s·]+|[\s·]+$/g, "")
     .trim();
+}
+
+export interface ParsedPaymentDetails {
+  accountName: string;
+  accountNumber: string;
+  bankName: string;
+  hasStructuredBankDetails: boolean;
+}
+
+/**
+ * Extracts structured bank details (Account Name, Account Number, Bank) from
+ * the admin `email_booking_approved` setting while ignoring email prose/fluff.
+ */
+export function parsePaymentDetailsFromApprovalText(rawText: string): ParsedPaymentDetails {
+  const normalized = htmlToMultilineText(rawText)
+    .replace(/\s+(?=(?:Account\s*(?:Name|Number|No\.?)|Bank(?:\s*Name)?)\s*:)/gi, "\n");
+
+  const accountNameMatch = normalized.match(/Account\s*Name\s*:\s*([^\n]+)/i);
+  const accountNumberMatch = normalized.match(/Account\s*(?:Number|No\.?)\s*:\s*([^\n]+)/i);
+  const bankMatch = normalized.match(/Bank(?:\s*Name)?\s*:\s*([^\n]+)/i);
+
+  const cleanField = (val?: string) =>
+    (val || "")
+      .replace(/[*_`]+/g, "")
+      .replace(/\s+/g, " ")
+      .trim();
+
+  const accountName = cleanField(accountNameMatch?.[1]);
+  const accountNumber = cleanField(accountNumberMatch?.[1]);
+  const bankName = cleanField(bankMatch?.[1]);
+
+  return {
+    accountName,
+    accountNumber,
+    bankName,
+    hasStructuredBankDetails: Boolean(accountName && accountNumber && bankName),
+  };
 }
 
 /**
@@ -85,11 +130,18 @@ async function getWhatsAppConfig() {
 
   let broadcastTemplate = process.env.WHATSAPP_BROADCAST_TEMPLATE || DEFAULT_BROADCAST_TEMPLATE;
   let rentTemplate = process.env.WHATSAPP_RENT_TEMPLATE || DEFAULT_RENT_TEMPLATE;
+  let approvalTemplate = process.env.WHATSAPP_APPROVAL_TEMPLATE || DEFAULT_APPROVAL_TEMPLATE;
 
   try {
     const settings = await prisma.setting.findMany({
       where: {
-        key: { in: ["whatsapp_broadcast_template", "whatsapp_rent_template"] },
+        key: {
+          in: [
+            "whatsapp_broadcast_template",
+            "whatsapp_rent_template",
+            "whatsapp_approval_template",
+          ],
+        },
       },
     });
     for (const s of settings) {
@@ -98,6 +150,9 @@ async function getWhatsAppConfig() {
       }
       if (s.key === "whatsapp_rent_template" && s.value.trim()) {
         rentTemplate = s.value.trim();
+      }
+      if (s.key === "whatsapp_approval_template" && s.value.trim()) {
+        approvalTemplate = s.value.trim();
       }
     }
   } catch {
@@ -111,6 +166,7 @@ async function getWhatsAppConfig() {
     baseUrl: `https://graph.facebook.com/${apiVersion}/${phoneNumberId}/messages`,
     broadcastTemplate,
     rentTemplate,
+    approvalTemplate,
   };
 }
 
@@ -219,6 +275,59 @@ export async function sendRentReminderTemplateMessage(
     const fallbackBody = `This is a friendly reminder from HOJ Hostel that your stay for ${acc} is due for renewal or check-out on ${dueDateLabel}. Kindly renew online or at the reception desk.`;
     return await sendBroadcastTemplateMessage(toPhone, firstName, fallbackBody);
   }
+}
+
+export interface BookingApprovalWhatsAppInput {
+  toPhone: string;
+  recipientName: string;
+  headline: string;
+  referenceLabel: string;
+  amountLabel: string;
+  dueDateLabel: string;
+  approvalSettingText?: string;
+}
+
+/**
+ * Sends a structured multi-line booking/renewal approval notification with payment
+ * instructions via `hoj_booking_approved`, falling back cleanly to `appointment_reminder`
+ * if the template is pending review or if custom payment instructions lack bank fields.
+ */
+export async function sendBookingApprovalTemplateMessage(input: BookingApprovalWhatsAppInput) {
+  const config = await getWhatsAppConfig();
+  const firstName = (input.recipientName || "Resident").trim().split(/\s+/)[0] || "Resident";
+  const parsed = parsePaymentDetailsFromApprovalText(input.approvalSettingText || "");
+
+  if (parsed.hasStructuredBankDetails) {
+    try {
+      return await sendWhatsAppTemplate(input.toPhone, config.approvalTemplate, [
+        firstName,
+        input.headline,
+        input.referenceLabel,
+        input.amountLabel,
+        input.dueDateLabel,
+        parsed.accountName,
+        parsed.accountNumber,
+        parsed.bankName,
+      ]);
+    } catch {
+      // Fall through cleanly to appointment_reminder if template is still pending Meta review
+    }
+  }
+
+  const paymentSummary = parsed.hasStructuredBankDetails
+    ? `Account Name: ${parsed.accountName} · Account Number: ${parsed.accountNumber} · Bank: ${parsed.bankName}`
+    : input.approvalSettingText?.trim()
+    ? stripHtmlToPlainText(input.approvalSettingText)
+    : "Pay directly to HOJ Hostel management and send your receipt on WhatsApp.";
+
+  const fallbackBody = [
+    input.headline,
+    `Ref: ${input.referenceLabel} · Amount: ${input.amountLabel} · Due: ${input.dueDateLabel}`,
+    `Pay To: ${paymentSummary}`,
+    `Send your receipt on WhatsApp for confirmation. House rules sent to email.`,
+  ].join(" | ");
+
+  return sendBroadcastTemplateMessage(input.toPhone, firstName, fallbackBody);
 }
 
 /**

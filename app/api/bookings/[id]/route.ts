@@ -9,7 +9,7 @@ import {
   sendTelegramNotification,
 } from "@/lib/email";
 import { calculateDueDate } from "@/lib/due-date";
-import { sendBroadcastTemplateMessage, stripHtmlToPlainText } from "@/lib/whatsapp-cloud";
+import { sendBookingApprovalTemplateMessage } from "@/lib/whatsapp-cloud";
 
 export async function PATCH(
   request: Request,
@@ -267,29 +267,28 @@ export async function PATCH(
             assignedRoom?.roomNumber ? ` (${assignedRoom.roomNumber})` : ""
           } at ${booking.listing.house?.name || "HOJ Hostel"}`;
 
-          const paymentInstructionsText = customApprovalText
-            ? stripHtmlToPlainText(customApprovalText)
-            : "Please pay directly to HOJ Hostel management and send your payment receipt here on WhatsApp.";
-
-          const amountPart =
+          const amountLabel =
             booking.totalPrice !== null && booking.totalPrice !== undefined
-              ? ` | Amount Due: ₦${booking.totalPrice.toLocaleString()}${
+              ? `₦${booking.totalPrice.toLocaleString()}${
                   booking.discountApplied > 0
                     ? ` (3% VIP -₦${booking.discountApplied.toLocaleString()})`
                     : ""
                 }`
-              : "";
+              : "Confirmed on invoice";
 
-          const waMsg = [
-            renewedExisting
-              ? `Your stay renewal for ${spaceLabel} is APPROVED.`
-              : `Your booking for ${spaceLabel} is APPROVED.`,
-            `Ref: #${bookingRef}${amountPart} | Due Date: ${finalDueDate.toDateString()}.`,
-            `Payment Instructions: ${paymentInstructionsText}`,
-            `Full house rules & welcome guide have also been sent to your email.`,
-          ].join(" ");
+          const headline = renewedExisting
+            ? `Your stay renewal for ${spaceLabel} is APPROVED.`
+            : `Your booking for ${spaceLabel} is APPROVED.`;
 
-          await sendBroadcastTemplateMessage(booking.residentPhone, booking.residentName, waMsg);
+          await sendBookingApprovalTemplateMessage({
+            toPhone: booking.residentPhone,
+            recipientName: booking.residentName,
+            headline,
+            referenceLabel: `#${bookingRef}`,
+            amountLabel,
+            dueDateLabel: finalDueDate.toDateString(),
+            approvalSettingText: customApprovalText,
+          });
         } catch (waErr: any) {
           console.warn("[Booking Approval WhatsApp] Skipped/Failed:", waErr.message);
         }

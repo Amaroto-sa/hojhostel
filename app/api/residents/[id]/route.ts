@@ -5,7 +5,7 @@ import { prisma } from "@/lib/prisma";
 import { calculateDueDate } from "@/lib/due-date";
 import { sendEmail, sendTelegramNotification } from "@/lib/email";
 import { applyLoyaltyDiscount, calculateStayPrice, getResidentLoyaltyStats } from "@/lib/loyalty";
-import { sendBroadcastTemplateMessage, stripHtmlToPlainText } from "@/lib/whatsapp-cloud";
+import { sendBookingApprovalTemplateMessage } from "@/lib/whatsapp-cloud";
 
 async function syncRoomOccupancy(roomId: string | null) {
   if (!roomId) return;
@@ -206,26 +206,26 @@ export async function PATCH(
           const approvalSetting = await prisma.setting.findUnique({
             where: { key: "email_booking_approved" },
           });
-          const paymentInstructionsText = approvalSetting?.value?.trim()
-            ? stripHtmlToPlainText(approvalSetting.value.trim())
-            : "Please pay directly to HOJ Hostel management and send your payment receipt here on WhatsApp.";
-
           const roomLabel = resident.room?.roomNumber ? ` (${resident.room.roomNumber})` : "";
           const houseLabel = resident.listing?.house?.name
             ? ` at ${resident.listing.house.name}`
             : "";
 
-          const waMsg = [
-            `Your stay renewal at HOJ Hostel for ${resident.listing?.title || "Room"}${roomLabel}${houseLabel} is APPROVED.`,
-            `Extension: ${extensionCount} ${durationLabel}${extensionCount > 1 ? "s" : ""} | Amount Due: ₦${pricing.finalAmount.toLocaleString()}${
-              pricing.loyaltyEligible
-                ? ` (3% VIP -₦${pricing.discountApplied.toLocaleString()})`
-                : ""
-            } | New Due Date: ${newDueDate.toDateString()}.`,
-            `Payment Instructions: ${paymentInstructionsText}`,
-          ].join(" ");
+          const amountLabel = `₦${pricing.finalAmount.toLocaleString()}${
+            pricing.loyaltyEligible
+              ? ` (3% VIP -₦${pricing.discountApplied.toLocaleString()})`
+              : ""
+          }`;
 
-          await sendBroadcastTemplateMessage(resident.phone, resident.name, waMsg);
+          await sendBookingApprovalTemplateMessage({
+            toPhone: resident.phone,
+            recipientName: resident.name,
+            headline: `Your stay renewal at HOJ Hostel for ${resident.listing?.title || "Room"}${roomLabel}${houseLabel} is APPROVED.`,
+            referenceLabel: `${extensionCount} ${durationLabel}${extensionCount > 1 ? "s" : ""} Extension`,
+            amountLabel,
+            dueDateLabel: newDueDate.toDateString(),
+            approvalSettingText: approvalSetting?.value?.trim() || "",
+          });
         } catch (waErr: any) {
           console.warn("[Resident Renewal WhatsApp] Skipped:", waErr.message);
         }

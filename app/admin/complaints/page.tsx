@@ -69,7 +69,7 @@ export default function ComplaintsAdminPage() {
                     <span
                       className={`px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider border ${
                         c.status === "RESOLVED"
-                          ? "bg-emerald-50 text-emerald-800 border-emerald-300"
+                          ? "bg-[#FFF6E5] text-[#854400] border-[#FFD166]"
                           : c.status === "IN_PROGRESS"
                           ? "bg-blue-50 text-blue-800 border-blue-300"
                           : "bg-amber-50 text-amber-800 border-amber-300"

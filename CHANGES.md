@@ -49,3 +49,9 @@
 A listing marked MAINTENANCE by admin was silently reset to AVAILABLE/LIMITED/OCCUPIED by
 `GET /api/listings`, resident check-out/renew (`api/residents/[id]`, 2 places) and booking
 approve/cancel (`api/bookings/[id]`, 2 places). All five now keep MAINTENANCE and only update the `occupied` count.
+
+## Green removed
+All Tailwind `green-*` / `emerald-*` classes (65 lines, incl. /book, success boxes, status badges, login/verify pages),
+the green WhatsApp float button, and green headings in client emails are now brand orange/gold.
+Kept green ONLY for the Occupied legend (availability page, admin dashboard pill, admin room map) because the client asked
+"Occupied = green, Vacant = red". The admin security-login email (lib/auth.ts) is unchanged.

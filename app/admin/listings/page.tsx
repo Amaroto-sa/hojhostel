@@ -257,7 +257,7 @@ export default function AdminListingsPage() {
   }
 
   const statusColors: Record<string, string> = {
-    AVAILABLE: "text-emerald-800 bg-emerald-50 border border-emerald-300",
+    AVAILABLE: "text-[#854400] bg-[#FFF6E5] border border-[#FFD166]",
     LIMITED: "text-amber-800 bg-amber-50 border border-amber-300",
     OCCUPIED: "text-stone-800 bg-stone-100 border border-stone-300",
     MAINTENANCE: "text-gray-700 bg-gray-100 border border-gray-300",
@@ -676,7 +676,7 @@ export default function AdminListingsPage() {
                           title={l.isPublished ? "Unpublish" : "Publish"}
                         >
                           {l.isPublished ? (
-                            <Eye size={16} className="text-emerald-700" />
+                            <Eye size={16} className="text-[#A85A00]" />
                           ) : (
                             <EyeOff size={16} className="text-[#57534e]" />
                           )}

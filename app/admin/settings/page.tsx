@@ -124,7 +124,7 @@ export default function AdminSettingsPage() {
       </div>
 
       {saved && (
-        <div className="bg-emerald-50 border border-emerald-300 text-emerald-900 p-3.5 rounded-xl mb-6 text-sm text-center font-bold">
+        <div className="bg-[#FFF6E5] border border-[#FFD166] text-[#653300] p-3.5 rounded-xl mb-6 text-sm text-center font-bold">
           Settings saved successfully!
         </div>
       )}

@@ -84,7 +84,7 @@ export default function ClearanceClient({
           </div>
         ))}
         {pending.length === 0 && (
-          <div className="p-8 text-center text-emerald-800 text-sm font-bold">
+          <div className="p-8 text-center text-[#854400] text-sm font-bold">
             All move-outs have been successfully cleared!
           </div>
         )}
@@ -154,7 +154,7 @@ export default function ClearanceClient({
                     onChange={(e) =>
                       setForm({ ...form, cautionRefunded: Number(e.target.value) })
                     }
-                    className="w-full bg-[#f7f1ea] border border-[#ddd3c6] text-emerald-800 text-lg font-bold rounded-xl px-4 py-2.5"
+                    className="w-full bg-[#f7f1ea] border border-[#ddd3c6] text-[#854400] text-lg font-bold rounded-xl px-4 py-2.5"
                   />
                 </div>
               </div>
@@ -209,11 +209,11 @@ export default function ClearanceClient({
                   <td className="p-4 text-red-700 font-bold">
                     ₦{c.finesDeducted.toLocaleString()}
                   </td>
-                  <td className="p-4 text-emerald-800 font-bold">
+                  <td className="p-4 text-[#854400] font-bold">
                     ₦{c.cautionRefunded.toLocaleString()}
                   </td>
                   <td className="p-4">
-                    <div className="flex items-center gap-1.5 text-xs font-bold text-emerald-800 bg-emerald-50 border border-emerald-300 w-fit px-2.5 py-1 rounded-full">
+                    <div className="flex items-center gap-1.5 text-xs font-bold text-[#854400] bg-[#FFF6E5] border border-[#FFD166] w-fit px-2.5 py-1 rounded-full">
                       <ShieldCheck size={14} /> CLEARED
                     </div>
                   </td>

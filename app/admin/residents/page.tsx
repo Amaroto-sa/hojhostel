@@ -152,7 +152,7 @@ export default function AdminResidentsPage() {
   };
 
   const statusColors: Record<string, string> = {
-    ACTIVE: "text-emerald-800 bg-emerald-50 border border-emerald-300",
+    ACTIVE: "text-[#854400] bg-[#FFF6E5] border border-[#FFD166]",
     OVERDUE: "text-red-800 bg-red-50 border border-red-300",
     INACTIVE: "text-stone-700 bg-stone-100 border border-stone-300",
     MOVED_OUT: "text-blue-800 bg-blue-50 border border-blue-300",
@@ -408,7 +408,7 @@ export default function AdminResidentsPage() {
                           </select>
                         </div>
                       ) : r.room?.roomNumber ? (
-                        <span className="inline-block mt-1 text-[11px] px-2 py-0.5 rounded-full bg-green-100 border border-green-400 text-green-900 font-bold">
+                        <span className="inline-block mt-1 text-[11px] px-2 py-0.5 rounded-full bg-[#FFEBC2] border border-[#FFC233] text-[#653300] font-bold">
                           {r.room.roomNumber}
                         </span>
                       ) : null}
@@ -478,7 +478,7 @@ export default function AdminResidentsPage() {
                                       target="_blank"
                                       rel="noopener noreferrer"
                                       title="WhatsApp Reminder"
-                                      className="p-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 border border-emerald-300 transition text-emerald-800"
+                                      className="p-1.5 rounded-lg bg-[#FFF6E5] hover:bg-[#FFEBC2] border border-[#FFD166] transition text-[#854400]"
                                     >
                                       <MessageCircle size={15} />
                                     </a>
@@ -569,7 +569,7 @@ export default function AdminResidentsPage() {
                 <span
                   className={
                     pricePreview.eligible
-                      ? "text-emerald-800 font-bold"
+                      ? "text-[#854400] font-bold"
                       : "text-[#1c1917] font-semibold"
                   }
                 >

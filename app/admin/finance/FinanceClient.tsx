@@ -72,9 +72,9 @@ export default function FinanceClient({
 
       {/* Dashboard Cards */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
-        <div className="glass p-6 border-l-4 border-l-emerald-600">
+        <div className="glass p-6 border-l-4 border-l-[#E09A00]">
           <div className="flex items-center gap-3 mb-2">
-            <TrendingUp className="text-emerald-700" size={20} />
+            <TrendingUp className="text-[#A85A00]" size={20} />
             <h3 className="text-[#57534e] font-bold text-xs uppercase tracking-wider">
               Gross Income
             </h3>
@@ -103,7 +103,7 @@ export default function FinanceClient({
           </div>
           <p
             className={`text-3xl font-display font-bold ${
-              netProfit >= 0 ? "text-emerald-800" : "text-red-700"
+              netProfit >= 0 ? "text-[#854400]" : "text-red-700"
             }`}
           >
             ₦{netProfit.toLocaleString()}

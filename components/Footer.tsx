@@ -182,7 +182,7 @@ export default function Footer() {
         href={`https://wa.me/${whatsappDigits}`}
         target="_blank"
         aria-label="WhatsApp booking"
-        className="fixed right-5 bottom-5 z-50 w-[60px] h-[60px] rounded-full flex items-center justify-center bg-gradient-to-br from-[#25d366] to-[#18b453] text-white shadow-[0_15px_40px_rgba(37,211,102,0.35)] hover:-translate-y-1 transition-transform"
+        className="fixed right-5 bottom-5 z-50 w-[60px] h-[60px] rounded-full flex items-center justify-center bg-gradient-to-br from-[#FF5A00] to-[#FFB400] text-white shadow-[0_15px_40px_rgba(255,90,0,0.35)] hover:-translate-y-1 transition-transform"
       >
         <MessageCircle size={28} />
       </Link>

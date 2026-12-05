@@ -112,8 +112,8 @@ export default function AdminEmailsPage() {
           </div>
         </div>
       ) : (
-        <div className="bg-emerald-50 border border-emerald-300 text-emerald-900 font-medium p-4 rounded-xl mb-6 flex items-center gap-3 text-sm">
-          <CheckCircle2 size={18} className="text-emerald-700 shrink-0" />
+        <div className="bg-[#FFF6E5] border border-[#FFD166] text-[#653300] font-medium p-4 rounded-xl mb-6 flex items-center gap-3 text-sm">
+          <CheckCircle2 size={18} className="text-[#A85A00] shrink-0" />
           <span>
             SMTP server is configured and ready to deliver welcome &amp; house rules emails.
           </span>
@@ -121,7 +121,7 @@ export default function AdminEmailsPage() {
       )}
 
       {saved && (
-        <div className="bg-emerald-50 border border-emerald-300 text-emerald-900 p-4 rounded-xl mb-6 text-sm text-center font-bold">
+        <div className="bg-[#FFF6E5] border border-[#FFD166] text-[#653300] p-4 rounded-xl mb-6 text-sm text-center font-bold">
           Email templates and targets saved successfully!
         </div>
       )}

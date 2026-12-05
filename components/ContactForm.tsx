@@ -74,7 +74,7 @@ export default function ContactForm() {
   if (success) {
     return (
       <div className="bg-white border border-[#ddd3c6] rounded-2xl p-10 text-center shadow-sm">
-        <div className="w-16 h-16 mx-auto rounded-full bg-green-100 border border-green-300 flex items-center justify-center text-green-700 mb-5">
+        <div className="w-16 h-16 mx-auto rounded-full bg-[#FFEBC2] border border-[#FFD166] flex items-center justify-center text-[#A85A00] mb-5">
           <CheckCircle2 size={34} />
         </div>
         <h3 className="font-display text-2xl mb-2 text-[#111111]">Inquiry Received!</h3>

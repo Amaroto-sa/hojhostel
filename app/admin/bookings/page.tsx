@@ -123,7 +123,7 @@ export default function AdminBookingsPage() {
 
   const statusColors: Record<string, string> = {
     PENDING: "text-amber-800 bg-amber-50 border border-amber-300",
-    APPROVED: "text-emerald-800 bg-emerald-50 border border-emerald-300",
+    APPROVED: "text-[#854400] bg-[#FFF6E5] border border-[#FFD166]",
     REJECTED: "text-red-800 bg-red-50 border border-red-300",
     CANCELLED: "text-stone-700 bg-stone-100 border border-stone-300",
     COMPLETED: "text-blue-800 bg-blue-50 border border-blue-300",
@@ -226,7 +226,7 @@ export default function AdminBookingsPage() {
                       </span>
                     )}
                     {booking.discountApplied > 0 && (
-                      <span className="inline-flex items-center gap-1 text-[10px] px-2.5 py-0.5 rounded-full bg-emerald-50 border border-emerald-300 text-emerald-800 font-bold">
+                      <span className="inline-flex items-center gap-1 text-[10px] px-2.5 py-0.5 rounded-full bg-[#FFF6E5] border border-[#FFD166] text-[#854400] font-bold">
                         <Award size={10} /> 3% VIP (-₦{booking.discountApplied.toLocaleString()})
                       </span>
                     )}
@@ -328,7 +328,7 @@ export default function AdminBookingsPage() {
                         <span
                           className={`text-[10px] font-bold px-2 py-0.5 rounded-full border ${
                             booking.idStatus === "APPROVED"
-                              ? "bg-emerald-50 text-emerald-800 border-emerald-300"
+                              ? "bg-[#FFF6E5] text-[#854400] border-[#FFD166]"
                               : booking.idStatus === "REJECTED"
                               ? "bg-red-50 text-red-800 border-red-300"
                               : "bg-amber-50 text-amber-800 border-amber-300"
@@ -341,7 +341,7 @@ export default function AdminBookingsPage() {
                             <button
                               type="button"
                               onClick={() => updateIdStatus(booking.id, "APPROVED")}
-                              className="text-[10px] text-white bg-emerald-700 hover:bg-emerald-800 px-2 py-0.5 rounded font-semibold transition"
+                              className="text-[10px] text-white bg-[#E04600] hover:bg-[#C93D00] px-2 py-0.5 rounded font-semibold transition"
                             >
                               Accept
                             </button>

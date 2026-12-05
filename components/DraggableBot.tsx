@@ -118,8 +118,8 @@ export default function DraggableBot() {
               <h4 className="text-[#111111] font-display font-bold text-sm leading-tight">
                 Admin Assistant
               </h4>
-              <p className="text-[10px] uppercase tracking-wider text-emerald-700 font-bold flex items-center gap-1.5 mt-0.5">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-600" /> Active
+              <p className="text-[10px] uppercase tracking-wider text-[#A85A00] font-bold flex items-center gap-1.5 mt-0.5">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#FF5A00]" /> Active
               </p>
             </div>
           </div>

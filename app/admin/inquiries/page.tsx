@@ -138,7 +138,7 @@ export default function AdminInquiries() {
                       </span>
                     )}
                     {inquiry.status === "REPLIED" && (
-                      <span className="text-[10px] px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300 font-bold">
+                      <span className="text-[10px] px-2.5 py-0.5 rounded-full bg-[#FFEBC2] text-[#854400] border border-[#FFD166] font-bold">
                         REPLIED
                       </span>
                     )}
@@ -182,7 +182,7 @@ export default function AdminInquiries() {
                     }
                     className={`p-2 rounded-xl border transition-all ${
                       inquiry.status === "READ"
-                        ? "bg-emerald-50 border-emerald-300 text-emerald-800"
+                        ? "bg-[#FFF6E5] border-[#FFD166] text-[#854400]"
                         : "bg-[#f7f1ea] border-[#ddd3c6] text-[#111111] hover:bg-[#ddd3c6]/50"
                     }`}
                     title={inquiry.status === "READ" ? "Mark as Unread" : "Mark as Read"}

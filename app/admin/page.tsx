@@ -386,7 +386,7 @@ export default async function AdminDashboardOverview() {
                         key={booking.id}
                         className={`p-4 rounded-xl border flex flex-col ${
                           isToday
-                            ? "border-emerald-400 bg-emerald-50"
+                            ? "border-[#FFC233] bg-[#FFF6E5]"
                             : "border-[#ddd3c6] bg-[#f7f1ea]"
                         }`}
                       >
@@ -395,7 +395,7 @@ export default async function AdminDashboardOverview() {
                             {booking.residentName}
                           </strong>
                           {isToday && (
-                            <span className="text-[10px] bg-emerald-700 text-white font-bold px-2 py-0.5 rounded-full">
+                            <span className="text-[10px] bg-[#E04600] text-white font-bold px-2 py-0.5 rounded-full">
                               ARRIVING TODAY
                             </span>
                           )}

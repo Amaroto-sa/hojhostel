@@ -111,7 +111,7 @@ export default function AdminSecurityPage() {
         <div
           className={`p-4 rounded-xl mb-6 text-sm flex items-center gap-2 font-semibold border ${
             message.type === "success"
-              ? "bg-emerald-50 border-emerald-300 text-emerald-900"
+              ? "bg-[#FFF6E5] border-[#FFD166] text-[#653300]"
               : "bg-red-50 border-red-300 text-red-800"
           }`}
         >

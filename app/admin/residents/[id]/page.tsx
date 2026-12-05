@@ -41,7 +41,7 @@ export default async function ResidentDetailPage({ params }: { params: { id: str
   }
 
   const statusColors: Record<string, string> = {
-    ACTIVE: "text-emerald-800 bg-emerald-50 border border-emerald-300",
+    ACTIVE: "text-[#854400] bg-[#FFF6E5] border border-[#FFD166]",
     INACTIVE: "text-stone-700 bg-stone-100 border border-stone-300",
     OVERDUE: "text-red-800 bg-red-50 border border-red-300",
     MOVED_OUT: "text-blue-800 bg-blue-50 border border-blue-300",

@@ -157,14 +157,14 @@ export default function BroadcastClient({
                   <div
                     className={`p-4 rounded-xl border flex items-start gap-3 ${
                       feedback.type === "success"
-                        ? "bg-emerald-50 border-emerald-300 text-emerald-900"
+                        ? "bg-[#FFF6E5] border-[#FFD166] text-[#653300]"
                         : feedback.type === "warning"
                         ? "bg-amber-50 border-amber-300 text-amber-900"
                         : "bg-red-50 border-red-300 text-red-900"
                     }`}
                   >
                     {feedback.type === "success" ? (
-                      <CheckCircle2 className="shrink-0 mt-0.5 text-emerald-700" size={18} />
+                      <CheckCircle2 className="shrink-0 mt-0.5 text-[#A85A00]" size={18} />
                     ) : (
                       <AlertCircle className="shrink-0 mt-0.5" size={18} />
                     )}
@@ -226,7 +226,7 @@ export default function BroadcastClient({
                         Announcement Message
                       </label>
                       {messageType === "TEMPLATE_MESSAGE" && (
-                        <span className="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-900 border border-emerald-300">
+                        <span className="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#FFEBC2] text-[#653300] border border-[#FFD166]">
                           <Sparkles size={11} /> Reaches All Residents
                         </span>
                       )}
@@ -472,7 +472,7 @@ export default function BroadcastClient({
                         <span
                           className={`px-2.5 py-1 text-xs rounded-full font-bold border ${
                             item.status === "COMPLETED"
-                              ? "bg-emerald-50 text-emerald-800 border-emerald-300"
+                              ? "bg-[#FFF6E5] text-[#854400] border-[#FFD166]"
                               : item.status === "FAILED"
                               ? "bg-red-50 text-red-800 border-red-300"
                               : "bg-amber-50 text-amber-800 border-amber-300"
@@ -489,7 +489,7 @@ export default function BroadcastClient({
                           <span className="text-[#57534e]" title="Delivered">
                             {item.stats.delivered} D
                           </span>
-                          <span className="text-emerald-700" title="Read">
+                          <span className="text-[#A85A00]" title="Read">
                             {item.stats.read} R
                           </span>
                           <span className="text-red-700" title="Failed">

@@ -158,7 +158,7 @@ export default function AdminUsersPage() {
                           {user.name || "Unnamed User"}
                           {user.emailVerified ? (
                             <span title="Email Verified">
-                              <Shield size={12} className="text-emerald-700" />
+                              <Shield size={12} className="text-[#A85A00]" />
                             </span>
                           ) : (
                             <span title="Pending Verification">
@@ -198,7 +198,7 @@ export default function AdminUsersPage() {
                           user.role === "SUPER_ADMIN"
                             ? "opacity-20 cursor-not-allowed"
                             : "hover:bg-[#f7f1ea]"
-                        } ${user.isSuspended ? "text-emerald-700" : "text-amber-700"}`}
+                        } ${user.isSuspended ? "text-[#A85A00]" : "text-amber-700"}`}
                         title={user.isSuspended ? "Unsuspend Account" : "Suspend Account"}
                       >
                         {user.isSuspended ? <CheckCircle size={16} /> : <Ban size={16} />}
@@ -263,7 +263,7 @@ export default function AdminUsersPage() {
                 <span className="text-[#57534e] text-sm">Status</span>
                 <span
                   className={`text-sm font-bold ${
-                    viewUser.isSuspended ? "text-amber-700" : "text-emerald-700"
+                    viewUser.isSuspended ? "text-amber-700" : "text-[#A85A00]"
                   }`}
                 >
                   {viewUser.isSuspended ? "Suspended" : "Active"}
@@ -279,7 +279,7 @@ export default function AdminUsersPage() {
                 <span className="text-[#57534e] text-sm">Email Verification</span>
                 <span
                   className={`flex items-center gap-1.5 text-sm font-bold ${
-                    viewUser.emailVerified ? "text-emerald-700" : "text-amber-700"
+                    viewUser.emailVerified ? "text-[#A85A00]" : "text-amber-700"
                   }`}
                 >
                   {viewUser.emailVerified ? (

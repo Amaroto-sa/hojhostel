@@ -48,7 +48,7 @@ export async function PATCH(request: Request) {
                     subject: "Your Ticket is Resolved — HOJ Hostel",
                     html: `
                         <div style="font-family:Arial,sans-serif;max-width:600px;margin:0 auto;padding:24px;border:1px solid #e1e1e8;border-radius:16px;">
-                            <h1 style="color:#22c55e;font-size:20px;margin-bottom:16px;">Issue Resolved ✅</h1>
+                            <h1 style="color:#FFB400;font-size:20px;margin-bottom:16px;">Issue Resolved ✅</h1>
                             <p style="font-size:16px;color:#333;">Hi ${complaint.guestName || "Resident"},</p>
                             <p style="font-size:16px;color:#333;line-height:1.6;">Good news! The maintenance/admin team at House of Jesse Hostel has fully resolved your reported issue: <strong>"${complaint.subject}"</strong>.</p>
                             <div style="background:#f9f9fb;padding:16px;border-radius:12px;margin:20px 0;">

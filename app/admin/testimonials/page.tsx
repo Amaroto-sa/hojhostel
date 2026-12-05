@@ -216,7 +216,7 @@ export default function AdminTestimonialsPage() {
                   className="p-2 rounded-lg hover:bg-[#f7f1ea]"
                 >
                   {t.isActive ? (
-                    <Eye size={16} className="text-emerald-700" />
+                    <Eye size={16} className="text-[#A85A00]" />
                   ) : (
                     <EyeOff size={16} className="text-[#57534e]" />
                   )}

@@ -67,8 +67,8 @@ export default function AdminEmailsPage() {
   if (loading) {
     return (
       <div>
-        <h1 className="font-display text-3xl text-[#14352b] mb-8">Mailing &amp; Emails</h1>
-        <div className="glass p-10 text-center text-[#4a5750]">Loading templates...</div>
+        <h1 className="font-display text-3xl text-[#111111] mb-8">Mailing &amp; Emails</h1>
+        <div className="glass p-10 text-center text-[#57534e]">Loading templates...</div>
       </div>
     );
   }
@@ -79,11 +79,11 @@ export default function AdminEmailsPage() {
     <div>
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 gap-4">
         <div>
-          <span className="inline-block text-xs font-bold uppercase tracking-widest text-[#a8803c] mb-1">
+          <span className="inline-block text-xs font-bold uppercase tracking-widest text-[#e0660f] mb-1">
             Automated Templates
           </span>
-          <h1 className="font-display text-3xl text-[#14352b]">Mailing &amp; Emails</h1>
-          <p className="text-[#4a5750] text-sm mt-1">
+          <h1 className="font-display text-3xl text-[#111111]">Mailing &amp; Emails</h1>
+          <p className="text-[#57534e] text-sm mt-1">
             Manage email targets, automated message templates, and house rules.
           </p>
         </div>
@@ -91,7 +91,7 @@ export default function AdminEmailsPage() {
           type="button"
           onClick={handleSave}
           disabled={saving}
-          className="flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#14352b] hover:bg-[#0e2820] text-white font-semibold text-sm disabled:opacity-50 shrink-0 transition-colors"
+          className="flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#111111] hover:bg-[#000000] text-white font-semibold text-sm disabled:opacity-50 shrink-0 transition-colors"
         >
           <Save size={16} /> {saving ? "Saving..." : "Save Templates"}
         </button>
@@ -133,14 +133,14 @@ export default function AdminEmailsPage() {
             className="pb-6 border-b border-[#ddd3c6] last:border-0 last:pb-0"
           >
             <div className="flex items-center justify-between gap-3 mb-2">
-              <label className="block text-sm font-bold text-[#14352b]">{s.label}</label>
+              <label className="block text-sm font-bold text-[#111111]">{s.label}</label>
               {s.key === "house_rules" && !settings[s.key] && (
                 <button
                   type="button"
                   onClick={() => setSettings({ ...settings, house_rules: DEFAULT_HOUSE_RULES })}
-                  className="text-xs px-3.5 py-1.5 rounded-full bg-[#14352b] text-white hover:bg-[#0e2820] transition flex items-center gap-1 font-semibold"
+                  className="text-xs px-3.5 py-1.5 rounded-full bg-[#111111] text-white hover:bg-[#000000] transition flex items-center gap-1 font-semibold"
                 >
-                  <Sparkles size={12} className="text-[#c9a15a]" /> Insert Default House Rules
+                  <Sparkles size={12} className="text-[#ff7a1a]" /> Insert Default House Rules
                 </button>
               )}
             </div>
@@ -150,7 +150,7 @@ export default function AdminEmailsPage() {
                 onChange={(e) => setSettings({ ...settings, [s.key]: e.target.value })}
                 rows={6}
                 placeholder="Enter custom HTML or plain text message..."
-                className="w-full bg-[#f7f1ea] border border-[#ddd3c6] rounded-xl px-4 py-3 text-[#1b2420] font-medium focus:outline-none focus:border-[#14352b] transition-colors resize-y leading-relaxed"
+                className="w-full bg-[#f7f1ea] border border-[#ddd3c6] rounded-xl px-4 py-3 text-[#1c1917] font-medium focus:outline-none focus:border-[#111111] transition-colors resize-y leading-relaxed"
               />
             ) : (
               <input
@@ -158,10 +158,10 @@ export default function AdminEmailsPage() {
                 value={settings[s.key] || ""}
                 onChange={(e) => setSettings({ ...settings, [s.key]: e.target.value })}
                 placeholder="your@email.com"
-                className="w-full bg-[#f7f1ea] border border-[#ddd3c6] rounded-xl px-4 py-3 text-[#1b2420] font-medium focus:outline-none focus:border-[#14352b] transition-colors"
+                className="w-full bg-[#f7f1ea] border border-[#ddd3c6] rounded-xl px-4 py-3 text-[#1c1917] font-medium focus:outline-none focus:border-[#111111] transition-colors"
               />
             )}
-            <p className="text-xs text-[#4a5750] mt-2">
+            <p className="text-xs text-[#57534e] mt-2">
               {s.type === "textarea"
                 ? "You can use basic line breaks. The system will auto-format it securely within the HOJ template wrapper."
                 : "This address will receive automated updates."}

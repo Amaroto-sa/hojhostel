@@ -39,7 +39,7 @@ export default function Footer() {
 
   return (
     <>
-      <footer className="bg-[#14352b] text-[#e9e2d6] pt-14 pb-10 border-t border-[#0e2820] relative z-10">
+      <footer className="bg-[#111111] text-[#e9e2d6] pt-14 pb-10 border-t border-[#000000] relative z-10">
         <div className="mx-auto w-[min(1200px,100%-2rem)]">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-10 pb-10 border-b border-[#2b5245]">
             {/* Brand */}
@@ -54,15 +54,15 @@ export default function Footer() {
                     />
                   </div>
                 ) : (
-                  <div className="w-11 h-11 rounded-xl bg-[#0e2820] border border-[#c9a15a]/40 flex items-center justify-center">
-                    <span className="font-display font-bold text-[#c9a15a] text-base">HOJ</span>
+                  <div className="w-11 h-11 rounded-xl bg-[#000000] border border-[#ff7a1a]/40 flex items-center justify-center">
+                    <span className="font-display font-bold text-[#ff7a1a] text-base">HOJ</span>
                   </div>
                 )}
                 <div>
                   <strong className="font-display text-white text-lg block leading-tight">
                     HOJ HOSTEL
                   </strong>
-                  <small className="text-xs text-[#c9a15a] font-medium">
+                  <small className="text-xs text-[#ff7a1a] font-medium">
                     House of Jesse · Ajah, Lagos
                   </small>
                 </div>
@@ -77,7 +77,7 @@ export default function Footer() {
                     href={settings.social_instagram}
                     target="_blank"
                     aria-label="Instagram"
-                    className="w-10 h-10 rounded-full bg-[#0e2820] text-[#c9a15a] flex items-center justify-center hover:bg-[#c9a15a] hover:text-[#0e2820] transition-colors border border-[#c9a15a]/30"
+                    className="w-10 h-10 rounded-full bg-[#000000] text-[#ff7a1a] flex items-center justify-center hover:bg-[#ff7a1a] hover:text-[#000000] transition-colors border border-[#ff7a1a]/30"
                   >
                     <Instagram size={18} />
                   </Link>
@@ -87,7 +87,7 @@ export default function Footer() {
                     href={settings.social_facebook}
                     target="_blank"
                     aria-label="Facebook"
-                    className="w-10 h-10 rounded-full bg-[#0e2820] text-[#c9a15a] flex items-center justify-center hover:bg-[#c9a15a] hover:text-[#0e2820] transition-colors border border-[#c9a15a]/30"
+                    className="w-10 h-10 rounded-full bg-[#000000] text-[#ff7a1a] flex items-center justify-center hover:bg-[#ff7a1a] hover:text-[#000000] transition-colors border border-[#ff7a1a]/30"
                   >
                     <Facebook size={18} />
                   </Link>
@@ -97,7 +97,7 @@ export default function Footer() {
                     href={settings.social_tiktok}
                     target="_blank"
                     aria-label="TikTok"
-                    className="w-10 h-10 rounded-full bg-[#0e2820] text-[#c9a15a] flex items-center justify-center hover:bg-[#c9a15a] hover:text-[#0e2820] transition-colors border border-[#c9a15a]/30"
+                    className="w-10 h-10 rounded-full bg-[#000000] text-[#ff7a1a] flex items-center justify-center hover:bg-[#ff7a1a] hover:text-[#000000] transition-colors border border-[#ff7a1a]/30"
                   >
                     <TikTokIcon size={18} />
                   </Link>
@@ -109,22 +109,22 @@ export default function Footer() {
             <div>
               <h4 className="font-display text-white font-semibold mb-4 text-base">Quick Links</h4>
               <div className="grid grid-cols-2 gap-y-2.5 gap-x-4 text-sm text-[#d9d2c5]">
-                <Link href="/" className="hover:text-[#c9a15a] transition-colors">
+                <Link href="/" className="hover:text-[#ff7a1a] transition-colors">
                   Home
                 </Link>
-                <Link href="/availability" className="hover:text-[#c9a15a] transition-colors">
+                <Link href="/availability" className="hover:text-[#ff7a1a] transition-colors">
                   Availability
                 </Link>
-                <Link href="/locations" className="hover:text-[#c9a15a] transition-colors">
+                <Link href="/locations" className="hover:text-[#ff7a1a] transition-colors">
                   Locations
                 </Link>
-                <Link href="/pricing" className="hover:text-[#c9a15a] transition-colors">
+                <Link href="/pricing" className="hover:text-[#ff7a1a] transition-colors">
                   Pricing
                 </Link>
-                <Link href="/book" className="hover:text-[#c9a15a] transition-colors">
+                <Link href="/book" className="hover:text-[#ff7a1a] transition-colors">
                   Book Now
                 </Link>
-                <Link href="/login" className="hover:text-[#c9a15a] transition-colors">
+                <Link href="/login" className="hover:text-[#ff7a1a] transition-colors">
                   Login
                 </Link>
               </div>
@@ -135,33 +135,33 @@ export default function Footer() {
               <h4 className="font-display text-white font-semibold mb-4 text-base">Contact</h4>
               <div className="space-y-2.5 text-sm text-[#d9d2c5]">
                 <p className="flex items-center gap-2">
-                  <Phone size={15} className="text-[#c9a15a] shrink-0" />
-                  <a href={`tel:+${whatsappDigits}`} className="text-white hover:text-[#c9a15a]">
+                  <Phone size={15} className="text-[#ff7a1a] shrink-0" />
+                  <a href={`tel:+${whatsappDigits}`} className="text-white hover:text-[#ff7a1a]">
                     {settings.whatsapp_number || "+234 814 541 6775"}
                   </a>
                 </p>
                 <p className="flex items-center gap-2">
-                  <Mail size={15} className="text-[#c9a15a] shrink-0" />
+                  <Mail size={15} className="text-[#ff7a1a] shrink-0" />
                   <a
                     href={`mailto:${contactEmail}`}
-                    className="text-white hover:text-[#c9a15a] break-all"
+                    className="text-white hover:text-[#ff7a1a] break-all"
                   >
                     {contactEmail}
                   </a>
                 </p>
                 <p className="flex items-start gap-2">
-                  <MapPin size={15} className="text-[#c9a15a] shrink-0 mt-0.5" />
+                  <MapPin size={15} className="text-[#ff7a1a] shrink-0 mt-0.5" />
                   <span>Golden Rays Estate, Olokonla, Ajah</span>
                 </p>
                 <p className="flex items-start gap-2">
-                  <MapPin size={15} className="text-[#c9a15a] shrink-0 mt-0.5" />
+                  <MapPin size={15} className="text-[#ff7a1a] shrink-0 mt-0.5" />
                   <span>Greenland Estate, Olokonla Ajah</span>
                 </p>
               </div>
               <Link
                 href={`https://wa.me/${whatsappDigits}`}
                 target="_blank"
-                className="inline-flex items-center gap-2 mt-5 px-5 py-2.5 rounded-full bg-[#c9a15a] hover:bg-[#d6b06c] text-[#0e2820] font-semibold text-xs transition-colors"
+                className="inline-flex items-center gap-2 mt-5 px-5 py-2.5 rounded-full bg-[#ff7a1a] hover:bg-[#d6b06c] text-[#000000] font-semibold text-xs transition-colors"
               >
                 Chat on WhatsApp
               </Link>

@@ -1,5 +1,6 @@
 import { prisma } from "@/lib/prisma";
 import Link from "next/link";
+import { getActiveCounts } from "@/lib/occupancy";
 
 export const dynamic = "force-dynamic";
 
@@ -32,10 +33,17 @@ export default async function AdminDashboardOverview() {
       where: { status: "ACTIVE" },
     });
 
-    [occupiedRooms, vacantRooms] = await Promise.all([
-      prisma.room.count({ where: { status: "OCCUPIED" } }),
-      prisma.room.count({ where: { status: "VACANT" } }),
+    // Occupied / Vacant are derived live from active residents vs. listing capacity.
+    const [capacityRows, liveCounts] = await Promise.all([
+      prisma.listing.findMany({ select: { id: true, capacity: true } }),
+      getActiveCounts(),
     ]);
+    const totalCapacity = capacityRows.reduce((sum, l) => sum + l.capacity, 0);
+    occupiedRooms = capacityRows.reduce(
+      (sum, l) => sum + Math.min(liveCounts.byListing.get(l.id) || 0, l.capacity),
+      0
+    );
+    vacantRooms = Math.max(0, totalCapacity - occupiedRooms);
 
     const refBookings = await prisma.booking.findMany({
       where: { referralSource: { not: null } },
@@ -119,11 +127,11 @@ export default async function AdminDashboardOverview() {
 
   return (
     <div>
-      <span className="inline-block text-xs font-bold uppercase tracking-widest text-[#a8803c] mb-1">
+      <span className="inline-block text-xs font-bold uppercase tracking-widest text-[#e0660f] mb-1">
         Management Overview
       </span>
-      <h1 className="font-display text-3xl md:text-4xl mb-2 text-[#14352b]">Admin Dashboard</h1>
-      <p className="text-[#4a5750] mb-8">
+      <h1 className="font-display text-3xl md:text-4xl mb-2 text-[#111111]">Admin Dashboard</h1>
+      <p className="text-[#57534e] mb-8">
         Overview of houses, listings, room occupancy, and resident activity.
       </p>
 
@@ -167,8 +175,8 @@ export default async function AdminDashboardOverview() {
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 mb-8">
         <div className="glass p-5 flex items-center justify-between">
           <div>
-            <p className="text-xs text-[#14352b] uppercase tracking-wider font-bold mb-2">
-              Room Status Map
+            <p className="text-xs text-[#111111] uppercase tracking-wider font-bold mb-2">
+              Bed Space Status
             </p>
             <div className="flex items-center gap-2.5 flex-wrap">
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-green-100 border border-green-400 text-green-900 text-xs font-bold">
@@ -181,7 +189,7 @@ export default async function AdminDashboardOverview() {
           </div>
           <Link
             href="/admin/listings"
-            className="text-xs font-bold text-[#14352b] hover:text-[#a8803c] underline"
+            className="text-xs font-bold text-[#111111] hover:text-[#e0660f] underline"
           >
             Room Map →
           </Link>
@@ -189,12 +197,12 @@ export default async function AdminDashboardOverview() {
 
         <div className="glass p-5">
           <div className="flex items-center justify-between mb-2">
-            <p className="text-xs text-[#14352b] uppercase tracking-wider font-bold">
+            <p className="text-xs text-[#111111] uppercase tracking-wider font-bold">
               How Guests Found Us
             </p>
             <Link
               href="/admin/bookings"
-              className="text-xs font-bold text-[#14352b] hover:text-[#a8803c] underline"
+              className="text-xs font-bold text-[#111111] hover:text-[#e0660f] underline"
             >
               Bookings
             </Link>
@@ -204,14 +212,14 @@ export default async function AdminDashboardOverview() {
               {referralBreakdown.map((item) => (
                 <span
                   key={item.source}
-                  className="text-xs px-2.5 py-1 rounded-full bg-[#f7f1ea] border border-[#ddd3c6] text-[#1b2420] font-medium"
+                  className="text-xs px-2.5 py-1 rounded-full bg-[#f7f1ea] border border-[#ddd3c6] text-[#1c1917] font-medium"
                 >
-                  {item.source}: <strong className="text-[#14352b]">{item.count}</strong>
+                  {item.source}: <strong className="text-[#111111]">{item.count}</strong>
                 </span>
               ))}
             </div>
           ) : (
-            <p className="text-xs text-[#4a5750]">
+            <p className="text-xs text-[#57534e]">
               Referral stats appear as new bookings arrive.
             </p>
           )}
@@ -219,23 +227,23 @@ export default async function AdminDashboardOverview() {
 
         <div className="glass p-5 flex items-center justify-between gap-3">
           <div>
-            <p className="text-xs text-[#14352b] uppercase tracking-wider font-bold mb-1">
+            <p className="text-xs text-[#111111] uppercase tracking-wider font-bold mb-1">
               Reception Express Tools
             </p>
-            <p className="text-xs text-[#4a5750]">
+            <p className="text-xs text-[#57534e]">
               Print QR Check-In Poster or Send Broadcast
             </p>
           </div>
           <div className="flex gap-2 shrink-0">
             <Link
               href="/admin/qr"
-              className="px-3.5 py-2 rounded-full bg-[#14352b] hover:bg-[#0e2820] text-white text-xs font-semibold transition-colors"
+              className="px-3.5 py-2 rounded-full bg-[#111111] hover:bg-[#000000] text-white text-xs font-semibold transition-colors"
             >
               QR Poster
             </Link>
             <Link
               href="/admin/broadcast"
-              className="px-3.5 py-2 rounded-full bg-[#c9a15a] hover:bg-[#d6b06c] text-[#0e2820] text-xs font-bold transition-colors"
+              className="px-3.5 py-2 rounded-full bg-[#ff7a1a] hover:bg-[#d6b06c] text-[#000000] text-xs font-bold transition-colors"
             >
               Broadcast
             </Link>
@@ -247,10 +255,10 @@ export default async function AdminDashboardOverview() {
         <div className="lg:col-span-2 space-y-6">
           <div className="glass p-6">
             <div className="flex justify-between items-center mb-4">
-              <h2 className="font-display text-xl text-[#14352b]">Recent Pending Bookings</h2>
+              <h2 className="font-display text-xl text-[#111111]">Recent Pending Bookings</h2>
               <Link
                 href="/admin/bookings"
-                className="text-sm font-semibold text-[#14352b] hover:text-[#a8803c] underline"
+                className="text-sm font-semibold text-[#111111] hover:text-[#e0660f] underline"
               >
                 View all
               </Link>
@@ -258,7 +266,7 @@ export default async function AdminDashboardOverview() {
 
             <div className="border border-[#ddd3c6] rounded-xl overflow-hidden bg-white">
               <table className="w-full text-sm text-left">
-                <thead className="bg-[#f7f1ea] text-[#14352b] border-b border-[#ddd3c6]">
+                <thead className="bg-[#f7f1ea] text-[#111111] border-b border-[#ddd3c6]">
                   <tr>
                     <th className="py-3 px-4 font-bold">Customer</th>
                     <th className="py-3 px-4 font-bold">Requested Space</th>
@@ -273,23 +281,23 @@ export default async function AdminDashboardOverview() {
                         key={booking.id}
                         className="border-b border-[#ddd3c6]/60 hover:bg-[#f7f1ea]/50"
                       >
-                        <td className="py-3 px-4 text-[#1b2420]">
+                        <td className="py-3 px-4 text-[#1c1917]">
                           <div className="font-semibold">{booking.residentName}</div>
-                          <div className="text-xs text-[#4a5750]">{booking.residentPhone}</div>
+                          <div className="text-xs text-[#57534e]">{booking.residentPhone}</div>
                         </td>
-                        <td className="py-3 px-4 text-[#1b2420] font-medium">
+                        <td className="py-3 px-4 text-[#1c1917] font-medium">
                           {booking.listing?.title}
-                          <div className="text-xs text-[#4a5750]">
+                          <div className="text-xs text-[#57534e]">
                             {booking.durationCount} {booking.duration}
                           </div>
                         </td>
-                        <td className="py-3 px-4 text-[#1b2420]">
+                        <td className="py-3 px-4 text-[#1c1917]">
                           {new Date(booking.checkInDate).toLocaleDateString()}
                         </td>
                         <td className="py-3 px-4 text-right">
                           <Link
                             href="/admin/bookings"
-                            className="text-xs px-3.5 py-1.5 rounded-full bg-[#14352b] text-white hover:bg-[#0e2820] font-semibold transition"
+                            className="text-xs px-3.5 py-1.5 rounded-full bg-[#111111] text-white hover:bg-[#000000] font-semibold transition"
                           >
                             Review
                           </Link>
@@ -298,7 +306,7 @@ export default async function AdminDashboardOverview() {
                     ))
                   ) : (
                     <tr>
-                      <td colSpan={4} className="py-8 text-center text-[#4a5750]">
+                      <td colSpan={4} className="py-8 text-center text-[#57534e]">
                         No pending bookings at the moment.
                       </td>
                     </tr>
@@ -311,10 +319,10 @@ export default async function AdminDashboardOverview() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div className="glass p-6">
               <div className="flex justify-between items-center mb-4">
-                <h2 className="font-display text-xl text-[#14352b]">Recent Inquiries</h2>
+                <h2 className="font-display text-xl text-[#111111]">Recent Inquiries</h2>
                 <Link
                   href="/admin/inquiries"
-                  className="text-sm font-semibold text-[#14352b] hover:text-[#a8803c] underline"
+                  className="text-sm font-semibold text-[#111111] hover:text-[#e0660f] underline"
                 >
                   View all
                 </Link>
@@ -327,28 +335,28 @@ export default async function AdminDashboardOverview() {
                       key={inq.id}
                       className={`p-4 rounded-xl border ${
                         inq.status === "UNREAD"
-                          ? "border-[#c9a15a] bg-[#f7f1ea]"
+                          ? "border-[#ff7a1a] bg-[#f7f1ea]"
                           : "border-[#ddd3c6] bg-white"
                       }`}
                     >
                       <div className="flex justify-between mb-1">
-                        <strong className="text-[#14352b] text-sm truncate">{inq.name}</strong>
+                        <strong className="text-[#111111] text-sm truncate">{inq.name}</strong>
                         {inq.status === "UNREAD" && (
-                          <span className="text-[10px] bg-[#14352b] text-white font-bold px-2 py-0.5 rounded-full">
+                          <span className="text-[10px] bg-[#111111] text-white font-bold px-2 py-0.5 rounded-full">
                             NEW
                           </span>
                         )}
                       </div>
-                      <div className="text-[#1b2420] font-medium text-xs mb-1.5">
+                      <div className="text-[#1c1917] font-medium text-xs mb-1.5">
                         {inq.subject}
                       </div>
-                      <p className="text-[#4a5750] text-xs line-clamp-2 italic">
+                      <p className="text-[#57534e] text-xs line-clamp-2 italic">
                         &ldquo;{inq.message}&rdquo;
                       </p>
                     </div>
                   ))
                 ) : (
-                  <div className="py-8 text-center text-[#4a5750] text-sm italic">
+                  <div className="py-8 text-center text-[#57534e] text-sm italic">
                     No inquiries received yet.
                   </div>
                 )}
@@ -357,10 +365,10 @@ export default async function AdminDashboardOverview() {
 
             <div className="glass p-6">
               <div className="flex justify-between items-center mb-4">
-                <h2 className="font-display text-xl text-[#14352b]">Expected Check-Ins</h2>
+                <h2 className="font-display text-xl text-[#111111]">Expected Check-Ins</h2>
                 <Link
                   href="/admin/bookings"
-                  className="text-sm font-semibold text-[#14352b] hover:text-[#a8803c] underline"
+                  className="text-sm font-semibold text-[#111111] hover:text-[#e0660f] underline"
                 >
                   View all
                 </Link>
@@ -383,7 +391,7 @@ export default async function AdminDashboardOverview() {
                         }`}
                       >
                         <div className="flex justify-between mb-1">
-                          <strong className="text-[#14352b] text-sm truncate">
+                          <strong className="text-[#111111] text-sm truncate">
                             {booking.residentName}
                           </strong>
                           {isToday && (
@@ -393,21 +401,21 @@ export default async function AdminDashboardOverview() {
                           )}
                         </div>
 
-                        <div className="text-xs text-[#4a5750] mb-2">
+                        <div className="text-xs text-[#57534e] mb-2">
                           {booking.listing?.title} • {booking.durationCount} {booking.duration}
                         </div>
 
                         <div className="mt-auto pt-2 justify-between flex items-center border-t border-[#ddd3c6] w-full text-xs">
-                          <span className="text-[#1b2420] font-semibold">
+                          <span className="text-[#1c1917] font-semibold">
                             Date: {new Date(booking.checkInDate).toLocaleDateString()}
                           </span>
-                          <span className="text-[#4a5750]">{booking.residentPhone}</span>
+                          <span className="text-[#57534e]">{booking.residentPhone}</span>
                         </div>
                       </div>
                     );
                   })
                 ) : (
-                  <div className="py-8 text-center text-[#4a5750] text-sm italic border border-dashed border-[#ddd3c6] rounded-xl">
+                  <div className="py-8 text-center text-[#57534e] text-sm italic border border-dashed border-[#ddd3c6] rounded-xl">
                     No upcoming check-ins scheduled.
                   </div>
                 )}
@@ -418,10 +426,10 @@ export default async function AdminDashboardOverview() {
 
         <div className="glass p-6">
           <div className="flex justify-between items-center mb-4">
-            <h2 className="font-display text-xl text-[#14352b]">Upcoming Due Dates</h2>
+            <h2 className="font-display text-xl text-[#111111]">Upcoming Due Dates</h2>
             <Link
               href="/admin/residents"
-              className="text-sm font-semibold text-[#14352b] hover:text-[#a8803c] underline"
+              className="text-sm font-semibold text-[#111111] hover:text-[#e0660f] underline"
             >
               View all
             </Link>
@@ -442,7 +450,7 @@ export default async function AdminDashboardOverview() {
                     } flex flex-col`}
                   >
                     <div className="flex justify-between items-start mb-1.5">
-                      <strong className="text-[#14352b] text-sm">{resident.name}</strong>
+                      <strong className="text-[#111111] text-sm">{resident.name}</strong>
                       <span
                         className={`text-xs px-2 py-0.5 rounded-full font-bold ${
                           isOverdue
@@ -454,17 +462,17 @@ export default async function AdminDashboardOverview() {
                       </span>
                     </div>
 
-                    <div className="text-xs text-[#4a5750] mb-2">
+                    <div className="text-xs text-[#57534e] mb-2">
                       {resident.listing?.title} • {resident.durationCount} {resident.duration}
                     </div>
 
                     <div className="mt-auto pt-2 border-t border-[#ddd3c6] flex justify-between items-center">
-                      <span className="text-xs font-semibold text-[#1b2420]">
+                      <span className="text-xs font-semibold text-[#1c1917]">
                         {new Date(resident.dueDate).toLocaleDateString()}
                       </span>
                       <Link
                         href="/admin/residents"
-                        className="text-xs font-bold text-[#14352b] hover:text-[#a8803c]"
+                        className="text-xs font-bold text-[#111111] hover:text-[#e0660f]"
                       >
                         Manage &rarr;
                       </Link>
@@ -473,7 +481,7 @@ export default async function AdminDashboardOverview() {
                 );
               })
             ) : (
-              <div className="text-sm text-[#4a5750] text-center py-6 border border-dashed border-[#ddd3c6] rounded-xl">
+              <div className="text-sm text-[#57534e] text-center py-6 border border-dashed border-[#ddd3c6] rounded-xl">
                 No renewals due in the next 14 days.
               </div>
             )}
@@ -504,30 +512,30 @@ function StatCard({
     <div
       className={`p-6 rounded-2xl border ${
         showAlert
-          ? "border-[#c9a15a] bg-[#14352b] text-white"
-          : "border-[#ddd3c6] bg-white text-[#1b2420]"
+          ? "border-[#ff7a1a] bg-[#111111] text-white"
+          : "border-[#ddd3c6] bg-white text-[#1c1917]"
       } relative overflow-hidden flex flex-col justify-center shadow-sm`}
     >
       <h3
         className={`text-xs font-bold uppercase tracking-wider mb-1 ${
-          showAlert ? "text-[#c9a15a]" : "text-[#4a5750]"
+          showAlert ? "text-[#ff7a1a]" : "text-[#57534e]"
         }`}
       >
         {title}
       </h3>
       <div
         className={`text-3xl lg:text-4xl font-display font-bold ${
-          showAlert ? "text-white" : "text-[#14352b]"
+          showAlert ? "text-white" : "text-[#111111]"
         } mb-1.5 truncate`}
         title={String(value)}
       >
         {value}
       </div>
-      <p className={`text-xs ${showAlert ? "text-[#e9e2d6]" : "text-[#4a5750]"}`}>
+      <p className={`text-xs ${showAlert ? "text-[#e9e2d6]" : "text-[#57534e]"}`}>
         {description}
       </p>
       {showAlert && (
-        <div className="absolute top-4 right-4 w-3 h-3 rounded-full bg-[#c9a15a] animate-pulse" />
+        <div className="absolute top-4 right-4 w-3 h-3 rounded-full bg-[#ff7a1a] animate-pulse" />
       )}
     </div>
   );

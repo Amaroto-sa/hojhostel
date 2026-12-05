@@ -48,22 +48,22 @@ export default function Navbar() {
   return (
     <>
       {/* Top Hospitality Bar */}
-      <div className="bg-[#14352b] text-[#e9e2d6] text-[0.82rem] border-b border-[#0e2820]">
+      <div className="bg-[#111111] text-[#e9e2d6] text-[0.82rem] border-b border-[#000000]">
         <div className="mx-auto w-[min(1200px,100%-2rem)] py-2 flex flex-wrap items-center justify-between gap-3">
           <ul className="flex flex-wrap items-center gap-x-6 gap-y-1">
             <li className="hidden sm:flex items-center gap-1.5 text-[#e9e2d6]">
-              <MapPin size={14} className="text-[#c9a15a] shrink-0" />
+              <MapPin size={14} className="text-[#ff7a1a] shrink-0" />
               <span>Olokonla, Ajah, Lagos State</span>
             </li>
             <li className="flex items-center gap-1.5">
-              <Phone size={14} className="text-[#c9a15a] shrink-0" />
-              <a href={`tel:+${whatsapp}`} className="hover:text-[#c9a15a] transition-colors">
+              <Phone size={14} className="text-[#ff7a1a] shrink-0" />
+              <a href={`tel:+${whatsapp}`} className="hover:text-[#ff7a1a] transition-colors">
                 {formattedPhone}
               </a>
             </li>
             <li className="hidden md:flex items-center gap-1.5">
-              <Mail size={14} className="text-[#c9a15a] shrink-0" />
-              <a href={`mailto:${contactEmail}`} className="hover:text-[#c9a15a] transition-colors">
+              <Mail size={14} className="text-[#ff7a1a] shrink-0" />
+              <a href={`mailto:${contactEmail}`} className="hover:text-[#ff7a1a] transition-colors">
                 {contactEmail}
               </a>
             </li>
@@ -71,17 +71,17 @@ export default function Navbar() {
 
           <ul className="flex flex-wrap items-center gap-3 sm:gap-4">
             <li>
-              <Link href={sectionLink("about")} className="hover:text-[#c9a15a] transition-colors">
+              <Link href={sectionLink("about")} className="hover:text-[#ff7a1a] transition-colors">
                 About Us
               </Link>
             </li>
             <li className="border-l border-[#4b6a5f] pl-3 sm:pl-4">
-              <Link href={sectionLink("faq")} className="hover:text-[#c9a15a] transition-colors">
+              <Link href={sectionLink("faq")} className="hover:text-[#ff7a1a] transition-colors">
                 FAQ
               </Link>
             </li>
             <li className="border-l border-[#4b6a5f] pl-3 sm:pl-4">
-              <Link href={sectionLink("contact")} className="hover:text-[#c9a15a] transition-colors">
+              <Link href={sectionLink("contact")} className="hover:text-[#ff7a1a] transition-colors">
                 Contact Us
               </Link>
             </li>
@@ -93,7 +93,7 @@ export default function Navbar() {
                       ? "/admin"
                       : "/dashboard"
                   }
-                  className="border border-[#6f8b80] hover:border-[#c9a15a] hover:text-[#c9a15a] rounded-full px-3.5 py-1 inline-flex items-center gap-1.5 font-medium transition-colors"
+                  className="border border-[#6f8b80] hover:border-[#ff7a1a] hover:text-[#ff7a1a] rounded-full px-3.5 py-1 inline-flex items-center gap-1.5 font-medium transition-colors"
                 >
                   <User size={13} />
                   {session.user?.role === "ADMIN" || session.user?.role === "SUPER_ADMIN"
@@ -105,7 +105,7 @@ export default function Navbar() {
               <li>
                 <Link
                   href="/login"
-                  className="border border-[#6f8b80] hover:border-[#c9a15a] hover:text-[#c9a15a] rounded-full px-3.5 py-1 inline-flex items-center gap-1.5 font-medium transition-colors"
+                  className="border border-[#6f8b80] hover:border-[#ff7a1a] hover:text-[#ff7a1a] rounded-full px-3.5 py-1 inline-flex items-center gap-1.5 font-medium transition-colors"
                 >
                   <User size={13} />
                   Resident Login
@@ -129,7 +129,7 @@ export default function Navbar() {
               <svg
                 viewBox="0 0 56 46"
                 fill="none"
-                stroke="#14352b"
+                stroke="#111111"
                 strokeWidth="2.4"
                 strokeLinejoin="round"
                 strokeLinecap="round"
@@ -141,10 +141,10 @@ export default function Navbar() {
               </svg>
             )}
             <div>
-              <b className="font-display text-[1.45rem] sm:text-[1.65rem] font-semibold text-[#14352b] leading-none block tracking-[0.01em]">
+              <b className="font-display text-[1.45rem] sm:text-[1.65rem] font-semibold text-[#111111] leading-none block tracking-[0.01em]">
                 HOJ HOSTEL
               </b>
-              <small className="text-[0.74rem] text-[#4a5750] font-medium block mt-1">
+              <small className="text-[0.74rem] text-[#57534e] font-medium block mt-1">
                 House of Jesse · Ajah, Lagos
               </small>
             </div>
@@ -160,8 +160,8 @@ export default function Navbar() {
                     aria-current={item.active ? "page" : undefined}
                     className={`block px-4 py-2 rounded-full font-medium text-[0.94rem] transition-colors ${
                       item.active
-                        ? "bg-[#14352b] text-white font-semibold"
-                        : "text-[#1b2420] hover:text-[#a8803c] hover:bg-[#14352b]/5"
+                        ? "bg-[#111111] text-white font-semibold"
+                        : "text-[#1c1917] hover:text-[#e0660f] hover:bg-[#111111]/5"
                     }`}
                   >
                     {item.label}
@@ -175,14 +175,14 @@ export default function Navbar() {
           <div className="hidden lg:flex items-center gap-2.5">
             <Link
               href="/book?mode=renew"
-              className="inline-flex items-center justify-center gap-1.5 rounded-full font-semibold text-[0.9rem] px-4 py-2.5 border border-[#14352b]/25 text-[#14352b] hover:bg-[#14352b]/5 transition-colors"
+              className="inline-flex items-center justify-center gap-1.5 rounded-full font-semibold text-[0.9rem] px-4 py-2.5 border border-[#111111]/25 text-[#111111] hover:bg-[#111111]/5 transition-colors"
             >
               <RefreshCw size={15} />
               Extend Stay
             </Link>
             <Link
               href="/book"
-              className="inline-flex items-center justify-center gap-2 rounded-full font-semibold text-[0.95rem] px-5 py-2.5 bg-[#14352b] hover:bg-[#0e2820] text-white transition-colors shadow-sm"
+              className="inline-flex items-center justify-center gap-2 rounded-full font-semibold text-[0.95rem] px-5 py-2.5 bg-[#111111] hover:bg-[#000000] text-white transition-colors shadow-sm"
             >
               <Calendar size={16} />
               Book a Room
@@ -195,7 +195,7 @@ export default function Navbar() {
             onClick={() => setIsOpen(!isOpen)}
             aria-expanded={isOpen}
             aria-label="Toggle navigation menu"
-            className="lg:hidden w-11 h-11 rounded-xl border border-[#ddd3c6] bg-white flex items-center justify-center text-[#14352b]"
+            className="lg:hidden w-11 h-11 rounded-xl border border-[#ddd3c6] bg-white flex items-center justify-center text-[#111111]"
           >
             {isOpen ? <X size={22} /> : <Menu size={22} />}
           </button>
@@ -215,8 +215,8 @@ export default function Navbar() {
                     onClick={() => setIsOpen(false)}
                     className={`block px-4 py-3 rounded-xl font-medium text-base ${
                       item.active
-                        ? "bg-[#14352b] text-white font-semibold"
-                        : "text-[#1b2420] hover:bg-[#14352b]/5"
+                        ? "bg-[#111111] text-white font-semibold"
+                        : "text-[#1c1917] hover:bg-[#111111]/5"
                     }`}
                   >
                     {item.label}
@@ -232,7 +232,7 @@ export default function Navbar() {
                         : "/dashboard"
                     }
                     onClick={() => setIsOpen(false)}
-                    className="block px-4 py-3 rounded-xl font-medium text-base text-[#1b2420] hover:bg-[#14352b]/5"
+                    className="block px-4 py-3 rounded-xl font-medium text-base text-[#1c1917] hover:bg-[#111111]/5"
                   >
                     {session.user?.role === "ADMIN" || session.user?.role === "SUPER_ADMIN"
                       ? "Admin Console"
@@ -244,7 +244,7 @@ export default function Navbar() {
                   <Link
                     href="/login"
                     onClick={() => setIsOpen(false)}
-                    className="block px-4 py-3 rounded-xl font-medium text-base text-[#1b2420] hover:bg-[#14352b]/5"
+                    className="block px-4 py-3 rounded-xl font-medium text-base text-[#1c1917] hover:bg-[#111111]/5"
                   >
                     Resident Login / Register
                   </Link>
@@ -256,7 +256,7 @@ export default function Navbar() {
               <Link
                 href="/book"
                 onClick={() => setIsOpen(false)}
-                className="inline-flex items-center justify-center gap-2 rounded-full font-semibold py-3 px-5 bg-[#14352b] text-white"
+                className="inline-flex items-center justify-center gap-2 rounded-full font-semibold py-3 px-5 bg-[#111111] text-white"
               >
                 <Calendar size={16} />
                 Book a Room
@@ -264,7 +264,7 @@ export default function Navbar() {
               <Link
                 href="/book?mode=renew"
                 onClick={() => setIsOpen(false)}
-                className="inline-flex items-center justify-center gap-2 rounded-full font-semibold py-3 px-5 bg-[#c9a15a] text-[#0e2820]"
+                className="inline-flex items-center justify-center gap-2 rounded-full font-semibold py-3 px-5 bg-[#ff7a1a] text-[#000000]"
               >
                 <RefreshCw size={16} />
                 Extend / Renew Stay

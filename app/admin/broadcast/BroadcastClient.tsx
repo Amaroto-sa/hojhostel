@@ -119,13 +119,13 @@ export default function BroadcastClient({
           onClick={() => setActiveTab("compose")}
           className={`pb-3 px-2 text-sm font-bold transition-colors relative ${
             activeTab === "compose"
-              ? "text-[#14352b]"
-              : "text-[#4a5750] hover:text-[#14352b]"
+              ? "text-[#111111]"
+              : "text-[#57534e] hover:text-[#111111]"
           }`}
         >
           Compose Message
           {activeTab === "compose" && (
-            <div className="absolute bottom-[-1px] left-0 right-0 h-0.5 bg-[#14352b] rounded-t-full" />
+            <div className="absolute bottom-[-1px] left-0 right-0 h-0.5 bg-[#111111] rounded-t-full" />
           )}
         </button>
         <button
@@ -133,16 +133,16 @@ export default function BroadcastClient({
           onClick={() => setActiveTab("history")}
           className={`pb-3 px-2 text-sm font-bold transition-colors relative flex items-center gap-2 ${
             activeTab === "history"
-              ? "text-[#14352b]"
-              : "text-[#4a5750] hover:text-[#14352b]"
+              ? "text-[#111111]"
+              : "text-[#57534e] hover:text-[#111111]"
           }`}
         >
           Broadcast History
-          <span className="px-2 py-0.5 text-[11px] rounded-full bg-[#14352b] text-white">
+          <span className="px-2 py-0.5 text-[11px] rounded-full bg-[#111111] text-white">
             {history.length}
           </span>
           {activeTab === "history" && (
-            <div className="absolute bottom-[-1px] left-0 right-0 h-0.5 bg-[#14352b] rounded-t-full" />
+            <div className="absolute bottom-[-1px] left-0 right-0 h-0.5 bg-[#111111] rounded-t-full" />
           )}
         </button>
       </div>
@@ -173,13 +173,13 @@ export default function BroadcastClient({
                 )}
 
                 <div>
-                  <label className="block text-xs font-bold uppercase tracking-wider text-[#14352b] mb-2">
+                  <label className="block text-xs font-bold uppercase tracking-wider text-[#111111] mb-2">
                     Target Audience
                   </label>
                   <select
                     value={audience}
                     onChange={(e) => setAudience(e.target.value)}
-                    className="w-full bg-[#f7f1ea] border border-[#ddd3c6] rounded-xl px-4 py-3 text-[#1b2420] font-semibold focus:outline-none focus:border-[#14352b] transition-colors"
+                    className="w-full bg-[#f7f1ea] border border-[#ddd3c6] rounded-xl px-4 py-3 text-[#1c1917] font-semibold focus:outline-none focus:border-[#111111] transition-colors"
                   >
                     <option value="ACTIVE_RESIDENTS">
                       Active Residents ({audienceCounts.activeCount})
@@ -204,7 +204,7 @@ export default function BroadcastClient({
 
                 {audience === "CUSTOM_NUMBERS" && (
                   <div>
-                    <label className="block text-xs font-bold uppercase tracking-wider text-[#14352b] mb-2">
+                    <label className="block text-xs font-bold uppercase tracking-wider text-[#111111] mb-2">
                       Enter Phone Numbers
                     </label>
                     <textarea
@@ -213,7 +213,7 @@ export default function BroadcastClient({
                       onChange={(e) => setCustomNumbers(e.target.value)}
                       placeholder="Enter phone numbers separated by commas or newlines (e.g. 08012345678, 09087654321)"
                       rows={3}
-                      className="w-full bg-[#f7f1ea] border border-[#ddd3c6] rounded-xl px-4 py-3 text-[#1b2420] font-medium focus:outline-none focus:border-[#14352b] transition-colors resize-none"
+                      className="w-full bg-[#f7f1ea] border border-[#ddd3c6] rounded-xl px-4 py-3 text-[#1c1917] font-medium focus:outline-none focus:border-[#111111] transition-colors resize-none"
                     />
                   </div>
                 )}
@@ -222,7 +222,7 @@ export default function BroadcastClient({
                 {messageType !== "RAW_TEMPLATE" && (
                   <div>
                     <div className="flex items-center justify-between mb-2">
-                      <label className="block text-xs font-bold uppercase tracking-wider text-[#14352b]">
+                      <label className="block text-xs font-bold uppercase tracking-wider text-[#111111]">
                         Announcement Message
                       </label>
                       {messageType === "TEMPLATE_MESSAGE" && (
@@ -238,11 +238,11 @@ export default function BroadcastClient({
                       placeholder="e.g., Water supply will be temporarily off tomorrow from 8am to 12pm for routine maintenance."
                       rows={5}
                       maxLength={900}
-                      className="w-full bg-[#f7f1ea] border border-[#ddd3c6] rounded-xl px-4 py-3 text-[#1b2420] font-medium focus:outline-none focus:border-[#14352b] transition-colors resize-none"
+                      className="w-full bg-[#f7f1ea] border border-[#ddd3c6] rounded-xl px-4 py-3 text-[#1c1917] font-medium focus:outline-none focus:border-[#111111] transition-colors resize-none"
                     />
-                    <div className="flex items-center justify-between mt-2 text-xs text-[#4a5750]">
+                    <div className="flex items-center justify-between mt-2 text-xs text-[#57534e]">
                       <span className="flex items-center gap-1">
-                        <Info size={13} className="text-[#14352b]" />
+                        <Info size={13} className="text-[#111111]" />
                         {messageType === "TEMPLATE_MESSAGE"
                           ? `Sent via Meta template "${templateName}" so residents receive it even if they haven't messaged first.`
                           : "24-hour session mode: only works if the recipient messaged your WhatsApp within the last 24 hours."}
@@ -254,7 +254,7 @@ export default function BroadcastClient({
 
                 {messageType === "RAW_TEMPLATE" && (
                   <div>
-                    <label className="block text-xs font-bold uppercase tracking-wider text-[#14352b] mb-2">
+                    <label className="block text-xs font-bold uppercase tracking-wider text-[#111111] mb-2">
                       Raw Meta Template Name
                     </label>
                     <input
@@ -263,9 +263,9 @@ export default function BroadcastClient({
                       value={templateName}
                       onChange={(e) => setTemplateName(e.target.value)}
                       placeholder="e.g., hello_world"
-                      className="w-full bg-[#f7f1ea] border border-[#ddd3c6] rounded-xl px-4 py-3 text-[#1b2420] font-medium focus:outline-none focus:border-[#14352b] transition-colors"
+                      className="w-full bg-[#f7f1ea] border border-[#ddd3c6] rounded-xl px-4 py-3 text-[#1c1917] font-medium focus:outline-none focus:border-[#111111] transition-colors"
                     />
-                    <p className="text-xs text-[#4a5750] mt-2">
+                    <p className="text-xs text-[#57534e] mt-2">
                       Sends a parameter-free approved template (e.g., <code>hello_world</code>) for
                       testing.
                     </p>
@@ -277,7 +277,7 @@ export default function BroadcastClient({
                   <button
                     type="button"
                     onClick={() => setShowAdvanced(!showAdvanced)}
-                    className="w-full px-4 py-3 flex items-center justify-between text-xs font-bold text-[#14352b] hover:bg-[#ddd3c6]/40 transition-colors"
+                    className="w-full px-4 py-3 flex items-center justify-between text-xs font-bold text-[#111111] hover:bg-[#ddd3c6]/40 transition-colors"
                   >
                     <span>Advanced Delivery Settings (Template: {templateName})</span>
                     {showAdvanced ? <ChevronUp size={15} /> : <ChevronDown size={15} />}
@@ -295,8 +295,8 @@ export default function BroadcastClient({
                           }}
                           className={`py-2.5 px-3 rounded-lg border text-xs font-bold transition ${
                             messageType === "TEMPLATE_MESSAGE"
-                              ? "bg-[#14352b] border-[#14352b] text-white"
-                              : "bg-white border-[#ddd3c6] text-[#1b2420]"
+                              ? "bg-[#111111] border-[#111111] text-white"
+                              : "bg-white border-[#ddd3c6] text-[#1c1917]"
                           }`}
                         >
                           Template Broadcast
@@ -306,8 +306,8 @@ export default function BroadcastClient({
                           onClick={() => setMessageType("RAW_TEMPLATE")}
                           className={`py-2.5 px-3 rounded-lg border text-xs font-bold transition ${
                             messageType === "RAW_TEMPLATE"
-                              ? "bg-[#14352b] border-[#14352b] text-white"
-                              : "bg-white border-[#ddd3c6] text-[#1b2420]"
+                              ? "bg-[#111111] border-[#111111] text-white"
+                              : "bg-white border-[#ddd3c6] text-[#1c1917]"
                           }`}
                         >
                           Raw Template (Test)
@@ -317,8 +317,8 @@ export default function BroadcastClient({
                           onClick={() => setMessageType("CUSTOM")}
                           className={`py-2.5 px-3 rounded-lg border text-xs font-bold transition ${
                             messageType === "CUSTOM"
-                              ? "bg-[#14352b] border-[#14352b] text-white"
-                              : "bg-white border-[#ddd3c6] text-[#1b2420]"
+                              ? "bg-[#111111] border-[#111111] text-white"
+                              : "bg-white border-[#ddd3c6] text-[#1c1917]"
                           }`}
                         >
                           24h Free-Form Text
@@ -327,7 +327,7 @@ export default function BroadcastClient({
 
                       {messageType === "TEMPLATE_MESSAGE" && (
                         <div>
-                          <label className="block text-xs font-semibold text-[#14352b] mb-1.5">
+                          <label className="block text-xs font-semibold text-[#111111] mb-1.5">
                             Meta Template Name (with &#123;&#123;1&#125;&#125; Name &amp;
                             &#123;&#123;2&#125;&#125; Message)
                           </label>
@@ -335,7 +335,7 @@ export default function BroadcastClient({
                             type="text"
                             value={templateName}
                             onChange={(e) => setTemplateName(e.target.value)}
-                            className="w-full bg-white border border-[#ddd3c6] rounded-lg px-3 py-2 text-xs text-[#1b2420] font-medium focus:outline-none focus:border-[#14352b]"
+                            className="w-full bg-white border border-[#ddd3c6] rounded-lg px-3 py-2 text-xs text-[#1c1917] font-medium focus:outline-none focus:border-[#111111]"
                           />
                         </div>
                       )}
@@ -346,7 +346,7 @@ export default function BroadcastClient({
                 <button
                   disabled={isDisabled}
                   type="submit"
-                  className="w-full bg-[#14352b] hover:bg-[#0e2820] text-white font-semibold py-3.5 rounded-full transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+                  className="w-full bg-[#111111] hover:bg-[#000000] text-white font-semibold py-3.5 rounded-full transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
                 >
                   {isSubmitting ? (
                     <>
@@ -366,8 +366,8 @@ export default function BroadcastClient({
           {/* Preview Panel */}
           <div className="hidden lg:block">
             <div className="bg-white rounded-2xl border border-[#ddd3c6] p-6 shadow-sm sticky top-24">
-              <h3 className="text-[#14352b] font-display font-semibold text-lg mb-4 flex items-center gap-2">
-                <MessageSquare size={18} className="text-[#a8803c]" /> WhatsApp Preview
+              <h3 className="text-[#111111] font-display font-semibold text-lg mb-4 flex items-center gap-2">
+                <MessageSquare size={18} className="text-[#e0660f]" /> WhatsApp Preview
               </h3>
 
               <div className="bg-[#efeae2] rounded-xl p-4 min-h-[260px] relative overflow-hidden shadow-inner flex flex-col justify-end border border-[#ddd3c6]">
@@ -392,7 +392,7 @@ export default function BroadcastClient({
                   <div className="text-[10px] text-gray-400 text-right mt-1.5">12:00 PM ✓✓</div>
                 </div>
               </div>
-              <p className="text-xs text-[#4a5750] mt-3 leading-relaxed">
+              <p className="text-xs text-[#57534e] mt-3 leading-relaxed">
                 Note: Line breaks are automatically normalized into spaces so Meta Cloud API
                 accepts your message cleanly.
               </p>
@@ -406,11 +406,11 @@ export default function BroadcastClient({
         <div className="bg-white rounded-2xl border border-[#ddd3c6] overflow-hidden shadow-sm">
           {history.length === 0 ? (
             <div className="p-12 text-center">
-              <Clock className="w-12 h-12 text-[#14352b]/30 mx-auto mb-4" />
-              <h3 className="text-lg font-display font-semibold text-[#14352b]">
+              <Clock className="w-12 h-12 text-[#111111]/30 mx-auto mb-4" />
+              <h3 className="text-lg font-display font-semibold text-[#111111]">
                 No broadcasts yet
               </h3>
-              <p className="text-[#4a5750] text-sm mt-1">
+              <p className="text-[#57534e] text-sm mt-1">
                 Your broadcast history will appear here.
               </p>
             </div>
@@ -419,22 +419,22 @@ export default function BroadcastClient({
               <table className="w-full text-left border-collapse">
                 <thead>
                   <tr className="border-b border-[#ddd3c6] bg-[#f7f1ea]">
-                    <th className="px-6 py-4 text-xs font-bold text-[#14352b] uppercase tracking-wider">
+                    <th className="px-6 py-4 text-xs font-bold text-[#111111] uppercase tracking-wider">
                       Date &amp; Time
                     </th>
-                    <th className="px-6 py-4 text-xs font-bold text-[#14352b] uppercase tracking-wider">
+                    <th className="px-6 py-4 text-xs font-bold text-[#111111] uppercase tracking-wider">
                       Type
                     </th>
-                    <th className="px-6 py-4 text-xs font-bold text-[#14352b] uppercase tracking-wider">
+                    <th className="px-6 py-4 text-xs font-bold text-[#111111] uppercase tracking-wider">
                       Message
                     </th>
-                    <th className="px-6 py-4 text-xs font-bold text-[#14352b] uppercase tracking-wider">
+                    <th className="px-6 py-4 text-xs font-bold text-[#111111] uppercase tracking-wider">
                       Audience
                     </th>
-                    <th className="px-6 py-4 text-xs font-bold text-[#14352b] uppercase tracking-wider">
+                    <th className="px-6 py-4 text-xs font-bold text-[#111111] uppercase tracking-wider">
                       Status
                     </th>
-                    <th className="px-6 py-4 text-xs font-bold text-[#14352b] uppercase tracking-wider">
+                    <th className="px-6 py-4 text-xs font-bold text-[#111111] uppercase tracking-wider">
                       Delivery Stats
                     </th>
                   </tr>
@@ -442,15 +442,15 @@ export default function BroadcastClient({
                 <tbody className="divide-y divide-[#ddd3c6]/60">
                   {history.map((item, i) => (
                     <tr key={item.id || i} className="hover:bg-[#f7f1ea]/50 transition-colors">
-                      <td className="px-6 py-4 whitespace-nowrap text-sm text-[#1b2420] font-medium">
+                      <td className="px-6 py-4 whitespace-nowrap text-sm text-[#1c1917] font-medium">
                         {new Date(item.createdAt).toLocaleString()}
                       </td>
-                      <td className="px-6 py-4 whitespace-nowrap text-sm text-[#1b2420]">
+                      <td className="px-6 py-4 whitespace-nowrap text-sm text-[#1c1917]">
                         <span className="px-2.5 py-1 rounded-full bg-[#f7f1ea] border border-[#ddd3c6] text-xs font-semibold">
                           {item.type}
                         </span>
                       </td>
-                      <td className="px-6 py-4 text-sm text-[#1b2420] max-w-[260px]">
+                      <td className="px-6 py-4 text-sm text-[#1c1917] max-w-[260px]">
                         <div className="truncate font-medium" title={item.message}>
                           {item.message}
                         </div>
@@ -463,9 +463,9 @@ export default function BroadcastClient({
                           </div>
                         )}
                       </td>
-                      <td className="px-6 py-4 whitespace-nowrap text-sm text-[#1b2420] font-semibold">
+                      <td className="px-6 py-4 whitespace-nowrap text-sm text-[#1c1917] font-semibold">
                         <div className="flex items-center gap-1.5">
-                          <Users size={14} className="text-[#14352b]" /> {item.totalRecipients}
+                          <Users size={14} className="text-[#111111]" /> {item.totalRecipients}
                         </div>
                       </td>
                       <td className="px-6 py-4 whitespace-nowrap">
@@ -486,7 +486,7 @@ export default function BroadcastClient({
                           <span className="text-blue-700" title="Sent">
                             {item.stats.sent} S
                           </span>
-                          <span className="text-[#4a5750]" title="Delivered">
+                          <span className="text-[#57534e]" title="Delivered">
                             {item.stats.delivered} D
                           </span>
                           <span className="text-emerald-700" title="Read">

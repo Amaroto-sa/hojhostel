@@ -93,31 +93,31 @@ export default function AdminInquiries() {
   };
 
   if (loading) {
-    return <div className="p-10 text-center text-[#4a5750]">Loading Inquiries...</div>;
+    return <div className="p-10 text-center text-[#57534e]">Loading Inquiries...</div>;
   }
 
   return (
     <div>
       <div className="flex flex-wrap justify-between items-center gap-4 mb-8">
         <div>
-          <span className="inline-block text-xs font-bold uppercase tracking-widest text-[#a8803c] mb-1">
+          <span className="inline-block text-xs font-bold uppercase tracking-widest text-[#e0660f] mb-1">
             Contact Form Messages
           </span>
-          <h1 className="text-3xl font-display text-[#14352b] mb-1">Website Inquiries</h1>
-          <p className="text-[#4a5750] text-sm">
+          <h1 className="text-3xl font-display text-[#111111] mb-1">Website Inquiries</h1>
+          <p className="text-[#57534e] text-sm">
             Manage and respond to messages from the contact form.
           </p>
         </div>
-        <div className="bg-white border border-[#ddd3c6] px-4 py-2 rounded-full text-xs text-[#14352b] font-bold flex items-center gap-2 shadow-sm">
-          <Mail size={14} className="text-[#a8803c]" />
+        <div className="bg-white border border-[#ddd3c6] px-4 py-2 rounded-full text-xs text-[#111111] font-bold flex items-center gap-2 shadow-sm">
+          <Mail size={14} className="text-[#e0660f]" />
           Total: {inquiries.length}
         </div>
       </div>
 
       <div className="grid grid-cols-1 gap-6">
         {inquiries.length === 0 ? (
-          <div className="glass p-20 text-center text-[#4a5750]">
-            <Mail size={40} className="mx-auto mb-4 text-[#14352b]/20" />
+          <div className="glass p-20 text-center text-[#57534e]">
+            <Mail size={40} className="mx-auto mb-4 text-[#111111]/20" />
             <p>No inquiries found.</p>
           </div>
         ) : (
@@ -125,15 +125,15 @@ export default function AdminInquiries() {
             <div
               key={inquiry.id}
               className={`glass p-6 md:p-8 transition-all ${
-                inquiry.status === "UNREAD" ? "border-l-4 border-l-[#14352b]" : ""
+                inquiry.status === "UNREAD" ? "border-l-4 border-l-[#111111]" : ""
               }`}
             >
               <div className="flex flex-wrap justify-between items-start gap-4 mb-5">
                 <div className="space-y-1.5">
-                  <h3 className="text-xl font-display text-[#14352b] font-bold flex items-center gap-2">
+                  <h3 className="text-xl font-display text-[#111111] font-bold flex items-center gap-2">
                     {inquiry.subject}
                     {inquiry.status === "UNREAD" && (
-                      <span className="text-[10px] px-2.5 py-0.5 rounded-full bg-[#14352b] text-white font-bold">
+                      <span className="text-[10px] px-2.5 py-0.5 rounded-full bg-[#111111] text-white font-bold">
                         NEW
                       </span>
                     )}
@@ -143,22 +143,22 @@ export default function AdminInquiries() {
                       </span>
                     )}
                   </h3>
-                  <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-[#4a5750]">
-                    <span className="flex items-center gap-1.5 text-[#14352b] font-bold">
+                  <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-[#57534e]">
+                    <span className="flex items-center gap-1.5 text-[#111111] font-bold">
                       {inquiry.name}
                     </span>
                     <span className="flex items-center gap-1.5 font-medium">
-                      <Mail size={14} className="text-[#a8803c]" />
+                      <Mail size={14} className="text-[#e0660f]" />
                       {inquiry.email}
                     </span>
                     {inquiry.phone && (
                       <span className="flex items-center gap-1.5 font-medium">
-                        <Phone size={14} className="text-[#a8803c]" />
+                        <Phone size={14} className="text-[#e0660f]" />
                         {inquiry.phone}
                       </span>
                     )}
                     <span className="flex items-center gap-1.5">
-                      <Calendar size={14} className="text-[#a8803c]" />
+                      <Calendar size={14} className="text-[#e0660f]" />
                       {new Date(inquiry.createdAt).toLocaleString()}
                     </span>
                   </div>
@@ -167,7 +167,7 @@ export default function AdminInquiries() {
                   <button
                     type="button"
                     onClick={() => setReplyModal({ open: true, inquiry })}
-                    className="px-4 py-2 rounded-full bg-[#14352b] text-white hover:bg-[#0e2820] transition-all flex items-center gap-2 text-xs font-semibold"
+                    className="px-4 py-2 rounded-full bg-[#111111] text-white hover:bg-[#000000] transition-all flex items-center gap-2 text-xs font-semibold"
                     title="Reply to Inquiry"
                   >
                     <Reply size={14} /> Reply
@@ -183,7 +183,7 @@ export default function AdminInquiries() {
                     className={`p-2 rounded-xl border transition-all ${
                       inquiry.status === "READ"
                         ? "bg-emerald-50 border-emerald-300 text-emerald-800"
-                        : "bg-[#f7f1ea] border-[#ddd3c6] text-[#14352b] hover:bg-[#ddd3c6]/50"
+                        : "bg-[#f7f1ea] border-[#ddd3c6] text-[#111111] hover:bg-[#ddd3c6]/50"
                     }`}
                     title={inquiry.status === "READ" ? "Mark as Unread" : "Mark as Read"}
                   >
@@ -204,7 +204,7 @@ export default function AdminInquiries() {
                 </div>
               </div>
 
-              <div className="p-5 rounded-2xl bg-[#f7f1ea] border border-[#ddd3c6] text-[#1b2420] text-sm leading-relaxed">
+              <div className="p-5 rounded-2xl bg-[#f7f1ea] border border-[#ddd3c6] text-[#1c1917] text-sm leading-relaxed">
                 {inquiry.message}
               </div>
             </div>
@@ -215,36 +215,36 @@ export default function AdminInquiries() {
       {/* Reply Modal */}
       {replyModal.open && replyModal.inquiry && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4">
-          <div className="bg-white border border-[#ddd3c6] rounded-2xl shadow-2xl w-full max-w-2xl p-6 md:p-8 relative text-[#1b2420]">
+          <div className="bg-white border border-[#ddd3c6] rounded-2xl shadow-2xl w-full max-w-2xl p-6 md:p-8 relative text-[#1c1917]">
             <button
               type="button"
               onClick={() => setReplyModal({ open: false, inquiry: null })}
-              className="absolute top-4 right-4 text-[#4a5750] hover:text-[#14352b] transition"
+              className="absolute top-4 right-4 text-[#57534e] hover:text-[#111111] transition"
             >
               <X size={20} />
             </button>
 
-            <h2 className="font-display text-2xl text-[#14352b] mb-4 flex items-center gap-2">
-              <Reply size={22} className="text-[#a8803c]" /> Reply via Email
+            <h2 className="font-display text-2xl text-[#111111] mb-4 flex items-center gap-2">
+              <Reply size={22} className="text-[#e0660f]" /> Reply via Email
             </h2>
 
             <div className="bg-[#f7f1ea] border border-[#ddd3c6] rounded-xl p-4 mb-6 space-y-2 text-sm">
               <div className="flex justify-between">
-                <span className="text-[#4a5750] font-semibold w-20">To:</span>
-                <span className="text-[#14352b] font-bold flex-1">
+                <span className="text-[#57534e] font-semibold w-20">To:</span>
+                <span className="text-[#111111] font-bold flex-1">
                   {replyModal.inquiry.name} &lt;{replyModal.inquiry.email}&gt;
                 </span>
               </div>
               <div className="flex justify-between">
-                <span className="text-[#4a5750] font-semibold w-20">Subject:</span>
-                <span className="text-[#1b2420] font-semibold flex-1">
+                <span className="text-[#57534e] font-semibold w-20">Subject:</span>
+                <span className="text-[#1c1917] font-semibold flex-1">
                   Re: {replyModal.inquiry.subject}
                 </span>
               </div>
             </div>
 
             <div className="mb-6">
-              <label className="block text-xs font-bold uppercase tracking-wider text-[#14352b] mb-2">
+              <label className="block text-xs font-bold uppercase tracking-wider text-[#111111] mb-2">
                 Your Message
               </label>
               <textarea
@@ -252,7 +252,7 @@ export default function AdminInquiries() {
                 value={replyMessage}
                 onChange={(e) => setReplyMessage(e.target.value)}
                 placeholder="Type your response here... (It will be emailed directly to them)"
-                className="w-full bg-[#f7f1ea] border border-[#ddd3c6] rounded-xl px-4 py-3 text-[#1b2420] font-medium focus:outline-none focus:border-[#14352b] transition-colors resize-none"
+                className="w-full bg-[#f7f1ea] border border-[#ddd3c6] rounded-xl px-4 py-3 text-[#1c1917] font-medium focus:outline-none focus:border-[#111111] transition-colors resize-none"
               />
             </div>
 
@@ -260,7 +260,7 @@ export default function AdminInquiries() {
               <button
                 type="button"
                 onClick={() => setReplyModal({ open: false, inquiry: null })}
-                className="px-6 py-3 rounded-full bg-[#f7f1ea] border border-[#ddd3c6] text-[#1b2420] font-semibold text-sm hover:bg-[#ddd3c6]/50 transition"
+                className="px-6 py-3 rounded-full bg-[#f7f1ea] border border-[#ddd3c6] text-[#1c1917] font-semibold text-sm hover:bg-[#ddd3c6]/50 transition"
               >
                 Cancel
               </button>
@@ -268,7 +268,7 @@ export default function AdminInquiries() {
                 type="button"
                 onClick={handleReplySubmit}
                 disabled={sending || !replyMessage.trim()}
-                className="flex-1 py-3 rounded-full bg-[#14352b] hover:bg-[#0e2820] text-white font-semibold text-sm disabled:opacity-50 transition-colors flex items-center justify-center gap-2"
+                className="flex-1 py-3 rounded-full bg-[#111111] hover:bg-[#000000] text-white font-semibold text-sm disabled:opacity-50 transition-colors flex items-center justify-center gap-2"
               >
                 {sending ? (
                   "Sending Email..."

@@ -44,11 +44,11 @@ export default function ClearanceClient({
   return (
     <div>
       <div className="mb-8">
-        <span className="inline-block text-xs font-bold uppercase tracking-widest text-[#a8803c] mb-1">
+        <span className="inline-block text-xs font-bold uppercase tracking-widest text-[#e0660f] mb-1">
           Resident Check-Out
         </span>
-        <h1 className="font-display text-3xl text-[#14352b]">Move-Out Clearances</h1>
-        <p className="text-[#4a5750] text-sm mt-1">
+        <h1 className="font-display text-3xl text-[#111111]">Move-Out Clearances</h1>
+        <p className="text-[#57534e] text-sm mt-1">
           Audit room assets, deduct damages, and safely log discharges.
         </p>
       </div>
@@ -56,10 +56,10 @@ export default function ClearanceClient({
       {/* Requires Clearance Section */}
       <div className="glass rounded-2xl overflow-hidden mb-8">
         <div className="p-6 border-b border-[#ddd3c6] bg-[#f7f1ea]">
-          <h3 className="font-display text-xl text-[#14352b] flex items-center gap-2">
+          <h3 className="font-display text-xl text-[#111111] flex items-center gap-2">
             <ShieldAlert /> Pending Clearances
           </h3>
-          <p className="text-[#4a5750] text-sm mt-1">
+          <p className="text-[#57534e] text-sm mt-1">
             Residents who have Moved Out but lack an operational security checkout.
           </p>
         </div>
@@ -69,15 +69,15 @@ export default function ClearanceClient({
             className="p-6 border-b border-[#ddd3c6]/60 flex flex-col md:flex-row justify-between items-center gap-4"
           >
             <div>
-              <p className="font-bold text-[#14352b] text-lg">{res.name}</p>
-              <p className="text-sm text-[#4a5750]">
+              <p className="font-bold text-[#111111] text-lg">{res.name}</p>
+              <p className="text-sm text-[#57534e]">
                 {res.listing?.title} • Left: {new Date(res.dueDate).toLocaleDateString()}
               </p>
             </div>
             <button
               type="button"
               onClick={() => setActiveResident(res)}
-              className="bg-[#14352b] hover:bg-[#0e2820] px-5 py-2.5 rounded-full text-white text-sm font-semibold flex gap-2 items-center transition-colors"
+              className="bg-[#111111] hover:bg-[#000000] px-5 py-2.5 rounded-full text-white text-sm font-semibold flex gap-2 items-center transition-colors"
             >
               <CheckSquare size={16} /> Begin Checkout
             </button>
@@ -95,12 +95,12 @@ export default function ClearanceClient({
         <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
           <form
             onSubmit={submitClearance}
-            className="bg-white border border-[#ddd3c6] p-6 md:p-8 rounded-2xl w-full max-w-lg shadow-2xl relative text-[#1b2420]"
+            className="bg-white border border-[#ddd3c6] p-6 md:p-8 rounded-2xl w-full max-w-lg shadow-2xl relative text-[#1c1917]"
           >
-            <h2 className="font-display text-xl text-[#14352b] mb-1">
+            <h2 className="font-display text-xl text-[#111111] mb-1">
               Check Out: {activeResident.name}
             </h2>
-            <p className="text-[#4a5750] text-sm mb-6 pb-4 border-b border-[#ddd3c6]">
+            <p className="text-[#57534e] text-sm mb-6 pb-4 border-b border-[#ddd3c6]">
               Room: {activeResident.listing?.title}
             </p>
 
@@ -110,15 +110,15 @@ export default function ClearanceClient({
                   type="checkbox"
                   checked={form.keysReturned}
                   onChange={(e) => setForm({ ...form, keysReturned: e.target.checked })}
-                  className="w-5 h-5 accent-[#14352b]"
+                  className="w-5 h-5 accent-[#111111]"
                 />
-                <span className="text-[#14352b] font-semibold text-sm">
+                <span className="text-[#111111] font-semibold text-sm">
                   Room Key Returned to Admin
                 </span>
               </label>
 
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-[#14352b] mb-1.5">
+                <label className="block text-xs font-bold uppercase tracking-wider text-[#111111] mb-1.5">
                   Room Damages noted (Optional)
                 </label>
                 <textarea
@@ -126,13 +126,13 @@ export default function ClearanceClient({
                   rows={2}
                   value={form.roomDamages}
                   onChange={(e) => setForm({ ...form, roomDamages: e.target.value })}
-                  className="w-full bg-[#f7f1ea] border border-[#ddd3c6] rounded-xl px-4 py-2.5 text-[#1b2420] font-medium resize-none"
+                  className="w-full bg-[#f7f1ea] border border-[#ddd3c6] rounded-xl px-4 py-2.5 text-[#1c1917] font-medium resize-none"
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-bold uppercase tracking-wider text-[#14352b] mb-1.5">
+                  <label className="block text-xs font-bold uppercase tracking-wider text-[#111111] mb-1.5">
                     Damages Deducted (₦)
                   </label>
                   <input
@@ -145,7 +145,7 @@ export default function ClearanceClient({
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-bold uppercase tracking-wider text-[#14352b] mb-1.5">
+                  <label className="block text-xs font-bold uppercase tracking-wider text-[#111111] mb-1.5">
                     Caution Fee Refunded (₦)
                   </label>
                   <input
@@ -164,14 +164,14 @@ export default function ClearanceClient({
               <button
                 type="button"
                 onClick={() => setActiveResident(null)}
-                className="px-5 py-2.5 rounded-full bg-[#f7f1ea] border border-[#ddd3c6] text-[#1b2420] font-semibold text-sm"
+                className="px-5 py-2.5 rounded-full bg-[#f7f1ea] border border-[#ddd3c6] text-[#1c1917] font-semibold text-sm"
               >
                 Cancel
               </button>
               <button
                 type="submit"
                 disabled={loading}
-                className="px-6 py-2.5 bg-[#14352b] hover:bg-[#0e2820] text-white font-semibold rounded-full text-sm transition"
+                className="px-6 py-2.5 bg-[#111111] hover:bg-[#000000] text-white font-semibold rounded-full text-sm transition"
               >
                 {loading ? "Securing..." : "Log Checkout & Clear"}
               </button>
@@ -183,12 +183,12 @@ export default function ClearanceClient({
       {/* Clearance History */}
       <div className="glass rounded-2xl overflow-hidden mt-8">
         <div className="p-6 border-b border-[#ddd3c6]">
-          <h3 className="font-display text-xl text-[#14352b]">Historical Clearances</h3>
+          <h3 className="font-display text-xl text-[#111111]">Historical Clearances</h3>
         </div>
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="bg-[#f7f1ea] text-sm text-[#14352b] border-b border-[#ddd3c6]">
+              <tr className="bg-[#f7f1ea] text-sm text-[#111111] border-b border-[#ddd3c6]">
                 <th className="p-4 font-bold">Date</th>
                 <th className="p-4 font-bold">Resident</th>
                 <th className="p-4 font-bold">Deductions</th>
@@ -202,10 +202,10 @@ export default function ClearanceClient({
                   key={c.id}
                   className="border-b border-[#ddd3c6]/60 hover:bg-[#f7f1ea]/50"
                 >
-                  <td className="p-4 text-[#4a5750]">
+                  <td className="p-4 text-[#57534e]">
                     {new Date(c.createdAt).toLocaleDateString()}
                   </td>
-                  <td className="p-4 text-[#14352b] font-bold">{c.resident?.name}</td>
+                  <td className="p-4 text-[#111111] font-bold">{c.resident?.name}</td>
                   <td className="p-4 text-red-700 font-bold">
                     ₦{c.finesDeducted.toLocaleString()}
                   </td>
@@ -221,7 +221,7 @@ export default function ClearanceClient({
               ))}
               {clearances.length === 0 && (
                 <tr>
-                  <td colSpan={5} className="p-8 text-center text-[#4a5750]">
+                  <td colSpan={5} className="p-8 text-center text-[#57534e]">
                     No clearance history available.
                   </td>
                 </tr>

@@ -438,3 +438,13 @@ model BroadcastRecipient {
   createdAt     DateTime   @default(now())
   updatedAt     DateTime   @updatedAt
 }
+
+model GuestVisit {
+  id        String   @id @default(cuid())
+  guestName String
+  hostName  String
+
+  createdAt DateTime @default(now())
+
+  @@index([createdAt])
+}

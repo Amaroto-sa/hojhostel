@@ -26,13 +26,13 @@ export default async function ResidentDetailPage({ params }: { params: { id: str
 
   if (!resident) {
     return (
-      <div className="text-center p-10 text-[#1b2420]">
-        <h1 className="text-2xl font-display font-bold text-[#14352b] mb-4">
+      <div className="text-center p-10 text-[#1c1917]">
+        <h1 className="text-2xl font-display font-bold text-[#111111] mb-4">
           Resident Not Found
         </h1>
         <Link
           href="/admin/residents"
-          className="text-[#14352b] font-semibold hover:text-[#a8803c] underline"
+          className="text-[#111111] font-semibold hover:text-[#e0660f] underline"
         >
           Return to Residents
         </Link>
@@ -59,13 +59,13 @@ export default async function ResidentDetailPage({ params }: { params: { id: str
       <div className="flex items-center gap-4 mb-8">
         <Link
           href="/admin/residents"
-          className="p-2.5 rounded-xl bg-white border border-[#ddd3c6] hover:bg-[#f7f1ea] text-[#14352b] transition"
+          className="p-2.5 rounded-xl bg-white border border-[#ddd3c6] hover:bg-[#f7f1ea] text-[#111111] transition"
         >
           <ArrowLeft size={20} />
         </Link>
         <div>
-          <h1 className="font-display text-3xl text-[#14352b]">Resident Details</h1>
-          <p className="text-[#4a5750] text-sm mt-1">
+          <h1 className="font-display text-3xl text-[#111111]">Resident Details</h1>
+          <p className="text-[#57534e] text-sm mt-1">
             History, renewals, and receipts for {resident.name}
           </p>
         </div>
@@ -75,10 +75,10 @@ export default async function ResidentDetailPage({ params }: { params: { id: str
         {/* Left Col: Info */}
         <div className="lg:col-span-1 space-y-6">
           <div className="glass p-6">
-            <div className="w-16 h-16 rounded-full bg-[#14352b] border border-[#c9a15a]/40 flex items-center justify-center text-2xl font-display font-bold text-[#c9a15a] mb-4">
+            <div className="w-16 h-16 rounded-full bg-[#111111] border border-[#ff7a1a]/40 flex items-center justify-center text-2xl font-display font-bold text-[#ff7a1a] mb-4">
               {resident.name.charAt(0).toUpperCase()}
             </div>
-            <h2 className="text-xl font-display font-bold text-[#14352b] mb-2">
+            <h2 className="text-xl font-display font-bold text-[#111111] mb-2">
               {resident.name}
             </h2>
             <span
@@ -91,42 +91,42 @@ export default async function ResidentDetailPage({ params }: { params: { id: str
 
             <div className="space-y-3 text-sm border-t border-[#ddd3c6] pt-4 mt-2">
               <div className="flex justify-between items-center">
-                <span className="text-[#4a5750]">Phone</span>
-                <span className="text-[#1b2420] font-semibold">{resident.phone}</span>
+                <span className="text-[#57534e]">Phone</span>
+                <span className="text-[#1c1917] font-semibold">{resident.phone}</span>
               </div>
               <div className="flex justify-between items-center">
-                <span className="text-[#4a5750]">Email</span>
-                <span className="text-[#1b2420] font-semibold">{resident.email || "N/A"}</span>
+                <span className="text-[#57534e]">Email</span>
+                <span className="text-[#1c1917] font-semibold">{resident.email || "N/A"}</span>
               </div>
               <div className="flex justify-between items-center">
-                <span className="text-[#4a5750]">Accommodation</span>
+                <span className="text-[#57534e]">Accommodation</span>
                 <span
-                  className="text-[#1b2420] font-semibold text-right max-w-[160px] truncate"
+                  className="text-[#1c1917] font-semibold text-right max-w-[160px] truncate"
                   title={resident.listing?.title}
                 >
                   {resident.listing?.title || "N/A"}
                 </span>
               </div>
               <div className="flex justify-between items-center mt-2">
-                <span className="text-[#4a5750]">Check-in Date</span>
-                <span className="text-[#1b2420] font-semibold">
+                <span className="text-[#57534e]">Check-in Date</span>
+                <span className="text-[#1c1917] font-semibold">
                   {new Date(resident.checkInDate).toDateString()}
                 </span>
               </div>
               <div className="flex justify-between items-center">
-                <span className="text-[#4a5750]">Current Due Date</span>
-                <span className="text-[#14352b] font-bold">
+                <span className="text-[#57534e]">Current Due Date</span>
+                <span className="text-[#111111] font-bold">
                   {new Date(resident.dueDate).toDateString()}
                 </span>
               </div>
               {resident.booking?.idDocumentUrl && (
                 <div className="flex justify-between items-center mt-2">
-                  <span className="text-[#4a5750]">ID Document</span>
+                  <span className="text-[#57534e]">ID Document</span>
                   <a
                     href={resident.booking.idDocumentUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="text-[#14352b] hover:text-[#a8803c] underline text-sm font-bold"
+                    className="text-[#111111] hover:text-[#e0660f] underline text-sm font-bold"
                   >
                     View Document
                   </a>
@@ -139,34 +139,34 @@ export default async function ResidentDetailPage({ params }: { params: { id: str
         {/* Right Col: Timeline & Receipts */}
         <div className="lg:col-span-2 space-y-8">
           <div className="glass p-6">
-            <h3 className="flex items-center gap-2 font-display text-xl text-[#14352b] mb-6">
-              <Calendar size={20} className="text-[#a8803c]" />
+            <h3 className="flex items-center gap-2 font-display text-xl text-[#111111] mb-6">
+              <Calendar size={20} className="text-[#e0660f]" />
               Renewal History
             </h3>
 
             {resident.renewals.length === 0 ? (
-              <p className="text-sm text-[#4a5750] text-center py-4">
+              <p className="text-sm text-[#57534e] text-center py-4">
                 No renewal history recorded.
               </p>
             ) : (
               <div className="relative border-l-2 border-[#ddd3c6] ml-3 pl-6 space-y-6">
                 {resident.renewals.map((renewal) => (
                   <div key={renewal.id} className="relative">
-                    <span className="absolute -left-[31px] top-1 w-4 h-4 rounded-full bg-white border-2 border-[#14352b]" />
-                    <p className="text-sm text-[#14352b] font-bold mb-1">
+                    <span className="absolute -left-[31px] top-1 w-4 h-4 rounded-full bg-white border-2 border-[#111111]" />
+                    <p className="text-sm text-[#111111] font-bold mb-1">
                       Extended by {renewal.durationCount} {renewal.duration.toLowerCase()}
                       {renewal.durationCount > 1 ? "s" : ""}
                     </p>
-                    <p className="text-xs text-[#4a5750] mb-2">
+                    <p className="text-xs text-[#57534e] mb-2">
                       {new Date(renewal.createdAt).toLocaleString()}
                     </p>
-                    <div className="bg-[#f7f1ea] border border-[#ddd3c6] rounded-xl p-3 text-xs text-[#1b2420]">
+                    <div className="bg-[#f7f1ea] border border-[#ddd3c6] rounded-xl p-3 text-xs text-[#1c1917]">
                       <p>Previous Due: {new Date(renewal.previousDueDate).toDateString()}</p>
-                      <p className="text-[#14352b] mt-1 font-bold">
+                      <p className="text-[#111111] mt-1 font-bold">
                         New Due: {new Date(renewal.newDueDate).toDateString()}
                       </p>
                       {renewal.notes && (
-                        <p className="mt-2 pt-2 border-t border-[#ddd3c6] text-[#4a5750]">
+                        <p className="mt-2 pt-2 border-t border-[#ddd3c6] text-[#57534e]">
                           Note: {renewal.notes}
                         </p>
                       )}
@@ -178,19 +178,19 @@ export default async function ResidentDetailPage({ params }: { params: { id: str
           </div>
 
           <div className="glass p-6">
-            <h3 className="flex items-center gap-2 font-display text-xl text-[#14352b] mb-6">
-              <FileText size={20} className="text-[#a8803c]" />
+            <h3 className="flex items-center gap-2 font-display text-xl text-[#111111] mb-6">
+              <FileText size={20} className="text-[#e0660f]" />
               Receipts
             </h3>
 
             {resident.receipts.length === 0 ? (
-              <p className="text-sm text-[#4a5750] text-center py-4">
+              <p className="text-sm text-[#57534e] text-center py-4">
                 No receipts generated yet.
               </p>
             ) : (
               <div className="overflow-x-auto">
                 <table className="w-full text-sm text-left">
-                  <thead className="bg-[#f7f1ea] text-[#14352b] border-b border-[#ddd3c6]">
+                  <thead className="bg-[#f7f1ea] text-[#111111] border-b border-[#ddd3c6]">
                     <tr>
                       <th className="py-3 px-4 font-bold">Receipt No.</th>
                       <th className="py-3 px-4 font-bold">Date</th>
@@ -202,26 +202,26 @@ export default async function ResidentDetailPage({ params }: { params: { id: str
                   <tbody>
                     {resident.receipts.map((receipt) => (
                       <tr key={receipt.id} className="border-b border-[#ddd3c6]/60">
-                        <td className="py-3 px-4 font-mono text-xs text-[#14352b] font-bold">
+                        <td className="py-3 px-4 font-mono text-xs text-[#111111] font-bold">
                           {receipt.receiptNumber}
                         </td>
-                        <td className="py-3 px-4 text-[#4a5750]">
+                        <td className="py-3 px-4 text-[#57534e]">
                           {new Date(receipt.createdAt).toLocaleDateString()}
                         </td>
-                        <td className="py-3 px-4 text-[#1b2420]">
+                        <td className="py-3 px-4 text-[#1c1917]">
                           <span className="block font-medium">{receipt.description}</span>
-                          <span className="text-[10px] uppercase font-bold text-[#a8803c]">
+                          <span className="text-[10px] uppercase font-bold text-[#e0660f]">
                             {receipt.type}
                           </span>
                         </td>
-                        <td className="py-3 px-4 font-bold text-[#14352b]">
+                        <td className="py-3 px-4 font-bold text-[#111111]">
                           ₦{receipt.amount.toLocaleString()}
                         </td>
                         <td className="py-3 px-4 text-right">
                           <Link
                             href={`/admin/receipts/${receipt.id}`}
                             target="_blank"
-                            className="text-xs px-3.5 py-1.5 rounded-full bg-[#14352b] text-white hover:bg-[#0e2820] transition-colors inline-block font-semibold"
+                            className="text-xs px-3.5 py-1.5 rounded-full bg-[#111111] text-white hover:bg-[#000000] transition-colors inline-block font-semibold"
                           >
                             View
                           </Link>

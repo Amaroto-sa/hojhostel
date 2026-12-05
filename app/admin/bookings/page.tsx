@@ -137,11 +137,11 @@ export default function AdminBookingsPage() {
     <div>
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 gap-4">
         <div>
-          <span className="inline-block text-xs font-bold uppercase tracking-widest text-[#a8803c] mb-1">
+          <span className="inline-block text-xs font-bold uppercase tracking-widest text-[#e0660f] mb-1">
             Reservations &amp; Renewals
           </span>
-          <h1 className="font-display text-3xl text-[#14352b]">Booking Management</h1>
-          <p className="text-[#4a5750] text-sm mt-1">
+          <h1 className="font-display text-3xl text-[#111111]">Booking Management</h1>
+          <p className="text-[#57534e] text-sm mt-1">
             Review, approve, or assign room numbers for new bookings and QR renewals.
           </p>
         </div>
@@ -152,7 +152,7 @@ export default function AdminBookingsPage() {
               type="button"
               onClick={exportCSV}
               title="Export to CSV"
-              className="shrink-0 flex items-center justify-center gap-2 px-3.5 py-2 rounded-xl bg-white border border-[#ddd3c6] text-[#14352b] font-semibold text-sm hover:bg-[#f7f1ea] transition"
+              className="shrink-0 flex items-center justify-center gap-2 px-3.5 py-2 rounded-xl bg-white border border-[#ddd3c6] text-[#111111] font-semibold text-sm hover:bg-[#f7f1ea] transition"
             >
               <Download size={16} />
             </button>
@@ -160,14 +160,14 @@ export default function AdminBookingsPage() {
 
           <div className="relative w-full sm:w-[250px]">
             <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-              <Search size={16} className="text-[#4a5750]" />
+              <Search size={16} className="text-[#57534e]" />
             </div>
             <input
               type="text"
               placeholder="Search bookings..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full bg-white border border-[#ddd3c6] rounded-xl pl-10 pr-4 py-2 text-sm text-[#1b2420] font-medium focus:outline-none focus:border-[#14352b] transition-all placeholder:text-[#5d6a63]/75"
+              className="w-full bg-white border border-[#ddd3c6] rounded-xl pl-10 pr-4 py-2 text-sm text-[#1c1917] font-medium focus:outline-none focus:border-[#111111] transition-all placeholder:text-[#5d6a63]/75"
             />
           </div>
 
@@ -179,8 +179,8 @@ export default function AdminBookingsPage() {
                 onClick={() => setFilter(f)}
                 className={`px-4 py-2 rounded-full text-xs font-bold transition whitespace-nowrap ${
                   filter === f
-                    ? "bg-[#14352b] text-white"
-                    : "bg-white text-[#4a5750] border border-[#ddd3c6] hover:text-[#14352b]"
+                    ? "bg-[#111111] text-white"
+                    : "bg-white text-[#57534e] border border-[#ddd3c6] hover:text-[#111111]"
                 }`}
               >
                 {f === "all" ? "All" : f.charAt(0) + f.slice(1).toLowerCase()}
@@ -192,11 +192,11 @@ export default function AdminBookingsPage() {
 
       <div className="space-y-4">
         {loading ? (
-          <div className="glass p-10 text-center text-[#4a5750]">Loading bookings...</div>
+          <div className="glass p-10 text-center text-[#57534e]">Loading bookings...</div>
         ) : filtered.length === 0 ? (
           <div className="glass p-12 text-center flex flex-col items-center">
-            <Search size={32} className="text-[#14352b]/20 mb-3" />
-            <p className="text-[#4a5750] font-medium">
+            <Search size={32} className="text-[#111111]/20 mb-3" />
+            <p className="text-[#57534e] font-medium">
               No {filter !== "all" ? filter.toLowerCase() : ""} bookings found.
             </p>
           </div>
@@ -204,15 +204,15 @@ export default function AdminBookingsPage() {
           filtered.map((booking: any) => (
             <div
               key={booking.id}
-              className="glass p-6 hover:border-[#14352b]/30 transition"
+              className="glass p-6 hover:border-[#111111]/30 transition"
             >
               <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-4">
                 <div>
                   <div className="flex flex-wrap items-center gap-2">
-                    <h3 className="font-display font-bold text-lg text-[#14352b]">
+                    <h3 className="font-display font-bold text-lg text-[#111111]">
                       {booking.residentName}
                     </h3>
-                    <span className="text-xs font-mono text-[#a8803c] font-bold tracking-wider">
+                    <span className="text-xs font-mono text-[#e0660f] font-bold tracking-wider">
                       #{booking.id.substring(booking.id.length - 8).toUpperCase()}
                     </span>
                     {booking.bookingType === "RENEWAL" && (
@@ -221,7 +221,7 @@ export default function AdminBookingsPage() {
                       </span>
                     )}
                     {booking.referralSource && (
-                      <span className="text-[10px] px-2.5 py-0.5 rounded-full bg-[#f7f1ea] border border-[#ddd3c6] text-[#1b2420] font-semibold">
+                      <span className="text-[10px] px-2.5 py-0.5 rounded-full bg-[#f7f1ea] border border-[#ddd3c6] text-[#1c1917] font-semibold">
                         Source: {booking.referralSource}
                       </span>
                     )}
@@ -231,7 +231,7 @@ export default function AdminBookingsPage() {
                       </span>
                     )}
                   </div>
-                  <p className="text-sm text-[#4a5750] mt-0.5 font-medium">
+                  <p className="text-sm text-[#57534e] mt-0.5 font-medium">
                     {booking.residentEmail || booking.user?.email || "No email"} ·{" "}
                     {booking.residentPhone}
                   </p>
@@ -247,35 +247,35 @@ export default function AdminBookingsPage() {
 
               <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm mb-4 pb-4 border-b border-[#ddd3c6]">
                 <div>
-                  <span className="text-[#4a5750] text-xs font-bold uppercase block mb-1">
+                  <span className="text-[#57534e] text-xs font-bold uppercase block mb-1">
                     Requested Space
                   </span>
-                  <span className="text-[#1b2420] font-semibold">
+                  <span className="text-[#1c1917] font-semibold">
                     1 Space in [{booking.listing?.title}]
                     {booking.room?.roomNumber ? ` · ${booking.room.roomNumber}` : ""}
                   </span>
                 </div>
                 <div>
-                  <span className="text-[#4a5750] text-xs font-bold uppercase block mb-1">
+                  <span className="text-[#57534e] text-xs font-bold uppercase block mb-1">
                     House
                   </span>
-                  <span className="text-[#1b2420] font-semibold">
+                  <span className="text-[#1c1917] font-semibold">
                     {booking.listing?.house?.name}
                   </span>
                 </div>
                 <div>
-                  <span className="text-[#4a5750] text-xs font-bold uppercase block mb-1">
+                  <span className="text-[#57534e] text-xs font-bold uppercase block mb-1">
                     Check-in
                   </span>
-                  <span className="text-[#1b2420] font-semibold">
+                  <span className="text-[#1c1917] font-semibold">
                     {new Date(booking.checkInDate).toLocaleDateString()}
                   </span>
                 </div>
                 <div>
-                  <span className="text-[#4a5750] text-xs font-bold uppercase block mb-1">
+                  <span className="text-[#57534e] text-xs font-bold uppercase block mb-1">
                     Duration
                   </span>
-                  <span className="text-[#1b2420] font-semibold">
+                  <span className="text-[#1c1917] font-semibold">
                     {booking.durationCount} {booking.duration?.toLowerCase()}
                   </span>
                 </div>
@@ -283,35 +283,35 @@ export default function AdminBookingsPage() {
 
               <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm mb-4">
                 <div>
-                  <span className="text-[#4a5750] text-xs font-bold uppercase block mb-1">
+                  <span className="text-[#57534e] text-xs font-bold uppercase block mb-1">
                     Emergency Contact
                   </span>
-                  <span className="text-[#1b2420] font-medium">
+                  <span className="text-[#1c1917] font-medium">
                     {booking.emergencyContact
                       ? `${booking.emergencyContact} (${booking.emergencyRel || "Contact"})`
                       : "On file from prior stay"}
                   </span>
                 </div>
                 <div>
-                  <span className="text-[#4a5750] text-xs font-bold uppercase block mb-1">
+                  <span className="text-[#57534e] text-xs font-bold uppercase block mb-1">
                     Address
                   </span>
-                  <span className="text-[#1b2420] font-medium">
+                  <span className="text-[#1c1917] font-medium">
                     {booking.residentAddress || "Not provided"}
                   </span>
                 </div>
                 {booking.totalPrice !== null && booking.totalPrice !== undefined && (
                   <div>
-                    <span className="text-[#4a5750] text-xs font-bold uppercase block mb-1">
+                    <span className="text-[#57534e] text-xs font-bold uppercase block mb-1">
                       Est. Total
                     </span>
-                    <span className="text-[#14352b] font-bold text-base">
+                    <span className="text-[#111111] font-bold text-base">
                       ₦{booking.totalPrice?.toLocaleString()}
                     </span>
                   </div>
                 )}
                 <div>
-                  <span className="text-[#4a5750] text-xs font-bold uppercase block mb-1">
+                  <span className="text-[#57534e] text-xs font-bold uppercase block mb-1">
                     ID Document
                   </span>
                   {booking.idDocumentUrl ? (
@@ -320,7 +320,7 @@ export default function AdminBookingsPage() {
                         href={booking.idDocumentUrl}
                         target="_blank"
                         rel="noreferrer"
-                        className="text-[#14352b] font-bold hover:text-[#a8803c] underline flex items-center gap-1 text-xs mb-1"
+                        className="text-[#111111] font-bold hover:text-[#e0660f] underline flex items-center gap-1 text-xs mb-1"
                       >
                         <Eye size={12} /> View Document
                       </a>
@@ -357,15 +357,15 @@ export default function AdminBookingsPage() {
                       </div>
                     </div>
                   ) : (
-                    <span className="text-[#4a5750] italic text-xs">Not uploaded</span>
+                    <span className="text-[#57534e] italic text-xs">Not uploaded</span>
                   )}
                 </div>
               </div>
 
               {booking.notes && (
                 <div className="text-sm mb-4 p-3.5 rounded-xl bg-[#f7f1ea] border border-[#ddd3c6]">
-                  <span className="text-[#14352b] font-bold">Notes: </span>
-                  <span className="text-[#1b2420]">{booking.notes}</span>
+                  <span className="text-[#111111] font-bold">Notes: </span>
+                  <span className="text-[#1c1917]">{booking.notes}</span>
                 </div>
               )}
 
@@ -384,7 +384,7 @@ export default function AdminBookingsPage() {
                         roomId: booking.roomId || "",
                       })
                     }
-                    className="flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#14352b] text-white text-sm font-semibold hover:bg-[#0e2820] transition"
+                    className="flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#111111] text-white text-sm font-semibold hover:bg-[#000000] transition"
                   >
                     <CheckCircle size={16} /> Approve
                   </button>
@@ -402,14 +402,14 @@ export default function AdminBookingsPage() {
                   <button
                     type="button"
                     onClick={() => updateStatus(booking.id, "COMPLETED")}
-                    className="flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#14352b] text-white text-sm font-semibold hover:bg-[#0e2820] transition"
+                    className="flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#111111] text-white text-sm font-semibold hover:bg-[#000000] transition"
                   >
                     <CheckCircle size={16} /> Mark Completed
                   </button>
                   <button
                     type="button"
                     onClick={() => updateStatus(booking.id, "CANCELLED")}
-                    className="flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#f7f1ea] text-[#4a5750] text-sm font-bold border border-[#ddd3c6] hover:bg-[#ddd3c6]/50 transition"
+                    className="flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#f7f1ea] text-[#57534e] text-sm font-bold border border-[#ddd3c6] hover:bg-[#ddd3c6]/50 transition"
                   >
                     <XCircle size={16} /> Cancel
                   </button>
@@ -424,16 +424,16 @@ export default function AdminBookingsPage() {
         typeof window !== "undefined" &&
         createPortal(
           <div className="fixed inset-0 z-[9999] flex items-start pt-[12vh] justify-center bg-black/60 backdrop-blur-sm p-4 overflow-y-auto">
-            <div className="bg-white border border-[#ddd3c6] p-6 md:p-8 rounded-2xl w-full max-w-md shadow-2xl mb-10 text-[#1b2420]">
-              <h2 className="text-2xl font-display text-[#14352b] mb-2">Approve Booking</h2>
-              <p className="text-[#4a5750] text-sm mb-6">
+            <div className="bg-white border border-[#ddd3c6] p-6 md:p-8 rounded-2xl w-full max-w-md shadow-2xl mb-10 text-[#1c1917]">
+              <h2 className="text-2xl font-display text-[#111111] mb-2">Approve Booking</h2>
+              <p className="text-[#57534e] text-sm mb-6">
                 Review details for{" "}
-                <strong className="text-[#14352b]">{approvalModal.residentName}</strong>.
+                <strong className="text-[#111111]">{approvalModal.residentName}</strong>.
               </p>
 
               <form onSubmit={handleApproveSubmit} className="space-y-4">
                 <div>
-                  <label className="block text-xs font-bold uppercase tracking-wider text-[#14352b] mb-1.5">
+                  <label className="block text-xs font-bold uppercase tracking-wider text-[#111111] mb-1.5">
                     Confirmed Check-In Date
                   </label>
                   <input
@@ -443,13 +443,13 @@ export default function AdminBookingsPage() {
                       setApprovalModal({ ...approvalModal, checkInDate: e.target.value })
                     }
                     required
-                    className="w-full bg-[#f7f1ea] border border-[#ddd3c6] rounded-xl px-4 py-3 text-[#1b2420] font-medium focus:outline-none focus:border-[#14352b]"
+                    className="w-full bg-[#f7f1ea] border border-[#ddd3c6] rounded-xl px-4 py-3 text-[#1c1917] font-medium focus:outline-none focus:border-[#111111]"
                   />
                 </div>
 
                 {modalRooms.length > 0 && (
                   <div>
-                    <label className="block text-xs font-bold uppercase tracking-wider text-[#14352b] mb-1.5">
+                    <label className="block text-xs font-bold uppercase tracking-wider text-[#111111] mb-1.5">
                       Assign Vacant Room Number (Optional)
                     </label>
                     <select
@@ -457,7 +457,7 @@ export default function AdminBookingsPage() {
                       onChange={(e) =>
                         setApprovalModal({ ...approvalModal, roomId: e.target.value })
                       }
-                      className="w-full bg-[#f7f1ea] border border-[#ddd3c6] rounded-xl px-4 py-3 text-[#1b2420] font-medium focus:outline-none focus:border-[#14352b]"
+                      className="w-full bg-[#f7f1ea] border border-[#ddd3c6] rounded-xl px-4 py-3 text-[#1c1917] font-medium focus:outline-none focus:border-[#111111]"
                     >
                       <option value="">Assign Later</option>
                       {modalRooms.map((r) => (
@@ -470,7 +470,7 @@ export default function AdminBookingsPage() {
                 )}
 
                 <div>
-                  <label className="block text-xs font-bold uppercase tracking-wider text-[#14352b] mb-1.5">
+                  <label className="block text-xs font-bold uppercase tracking-wider text-[#111111] mb-1.5">
                     Admin Notes (Optional)
                   </label>
                   <textarea
@@ -479,7 +479,7 @@ export default function AdminBookingsPage() {
                       setApprovalModal({ ...approvalModal, adminNotes: e.target.value })
                     }
                     placeholder="Will be appended to booking notes..."
-                    className="w-full bg-[#f7f1ea] border border-[#ddd3c6] rounded-xl px-4 py-3 text-[#1b2420] font-medium focus:outline-none focus:border-[#14352b] min-h-[100px] resize-none"
+                    className="w-full bg-[#f7f1ea] border border-[#ddd3c6] rounded-xl px-4 py-3 text-[#1c1917] font-medium focus:outline-none focus:border-[#111111] min-h-[100px] resize-none"
                   />
                 </div>
 
@@ -487,13 +487,13 @@ export default function AdminBookingsPage() {
                   <button
                     type="button"
                     onClick={() => setApprovalModal((prev) => ({ ...prev, isOpen: false }))}
-                    className="flex-1 px-4 py-3 rounded-full bg-[#f7f1ea] border border-[#ddd3c6] text-[#1b2420] font-semibold hover:bg-[#ddd3c6]/50 transition"
+                    className="flex-1 px-4 py-3 rounded-full bg-[#f7f1ea] border border-[#ddd3c6] text-[#1c1917] font-semibold hover:bg-[#ddd3c6]/50 transition"
                   >
                     Cancel
                   </button>
                   <button
                     type="submit"
-                    className="flex-1 px-4 py-3 rounded-full bg-[#14352b] text-white font-semibold hover:bg-[#0e2820] transition shadow-sm"
+                    className="flex-1 px-4 py-3 rounded-full bg-[#111111] text-white font-semibold hover:bg-[#000000] transition shadow-sm"
                   >
                     Confirm Approval
                   </button>

@@ -221,11 +221,11 @@ export default function AdminResidentsPage() {
     <div>
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-8">
         <div>
-          <span className="inline-block text-xs font-bold uppercase tracking-widest text-[#a8803c] mb-1">
+          <span className="inline-block text-xs font-bold uppercase tracking-widest text-[#e0660f] mb-1">
             Occupancy &amp; Renewals
           </span>
-          <h1 className="font-display text-3xl text-[#14352b]">Resident Management</h1>
-          <p className="text-[#4a5750] text-sm mt-1">
+          <h1 className="font-display text-3xl text-[#111111]">Resident Management</h1>
+          <p className="text-[#57534e] text-sm mt-1">
             Track active residents, checked-out residents, room numbers, loyalty renewals, and due
             dates.
           </p>
@@ -236,20 +236,20 @@ export default function AdminResidentsPage() {
             type="button"
             onClick={exportCSV}
             title="Export to CSV"
-            className="flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-white border border-[#ddd3c6] text-[#14352b] font-semibold text-sm hover:bg-[#f7f1ea] transition"
+            className="flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-white border border-[#ddd3c6] text-[#111111] font-semibold text-sm hover:bg-[#f7f1ea] transition"
           >
             <Download size={16} /> Export
           </button>
           <div className="relative">
             <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-              <Search size={16} className="text-[#4a5750]" />
+              <Search size={16} className="text-[#57534e]" />
             </div>
             <input
               type="text"
               placeholder="Search residents or room..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full sm:w-[250px] bg-white border border-[#ddd3c6] rounded-xl pl-10 pr-4 py-2.5 text-sm text-[#1b2420] font-medium focus:outline-none focus:border-[#14352b] transition-all placeholder:text-[#5d6a63]/75"
+              className="w-full sm:w-[250px] bg-white border border-[#ddd3c6] rounded-xl pl-10 pr-4 py-2.5 text-sm text-[#1c1917] font-medium focus:outline-none focus:border-[#111111] transition-all placeholder:text-[#5d6a63]/75"
             />
           </div>
 
@@ -257,7 +257,7 @@ export default function AdminResidentsPage() {
             <select
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value)}
-              className="appearance-none w-full bg-white border border-[#ddd3c6] rounded-xl pl-10 pr-8 py-2.5 text-sm text-[#14352b] font-semibold focus:outline-none focus:border-[#14352b] transition-all cursor-pointer"
+              className="appearance-none w-full bg-white border border-[#ddd3c6] rounded-xl pl-10 pr-8 py-2.5 text-sm text-[#111111] font-semibold focus:outline-none focus:border-[#111111] transition-all cursor-pointer"
             >
               <option value="ALL">All Status</option>
               <option value="ACTIVE">Active Residents</option>
@@ -266,7 +266,7 @@ export default function AdminResidentsPage() {
               <option value="INACTIVE">Inactive</option>
             </select>
             <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-              <Filter size={14} className="text-[#14352b]" />
+              <Filter size={14} className="text-[#111111]" />
             </div>
           </div>
         </div>
@@ -291,7 +291,7 @@ export default function AdminResidentsPage() {
                   key={r.id}
                   className="flex flex-wrap items-center justify-between gap-2 text-sm p-3 rounded-xl bg-white border border-amber-200"
                 >
-                  <span className="text-[#14352b] font-semibold">
+                  <span className="text-[#111111] font-semibold">
                     {r.name} — {r.listing?.title}
                     {r.room?.roomNumber ? ` (${r.room.roomNumber})` : ""}
                   </span>
@@ -309,7 +309,7 @@ export default function AdminResidentsPage() {
                     <button
                       type="button"
                       onClick={() => openRenewModal(r)}
-                      className="px-3 py-1 rounded-full bg-[#14352b] text-white font-semibold text-xs hover:bg-[#0e2820] transition flex items-center gap-1"
+                      className="px-3 py-1 rounded-full bg-[#111111] text-white font-semibold text-xs hover:bg-[#000000] transition flex items-center gap-1"
                     >
                       <RefreshCw size={12} /> Renew
                     </button>
@@ -323,7 +323,7 @@ export default function AdminResidentsPage() {
       {/* Residents Table */}
       <div className="glass overflow-x-auto">
         <table className="w-full text-sm text-left">
-          <thead className="bg-[#f7f1ea] text-[#14352b] border-b border-[#ddd3c6]">
+          <thead className="bg-[#f7f1ea] text-[#111111] border-b border-[#ddd3c6]">
             <tr>
               <th className="py-3.5 px-5 font-bold">Resident</th>
               <th className="py-3.5 px-5 font-bold">Listing &amp; Room</th>
@@ -336,7 +336,7 @@ export default function AdminResidentsPage() {
           <tbody>
             {loading ? (
               <tr>
-                <td colSpan={6} className="py-10 text-center text-[#4a5750]">
+                <td colSpan={6} className="py-10 text-center text-[#57534e]">
                   Loading...
                 </td>
               </tr>
@@ -344,8 +344,8 @@ export default function AdminResidentsPage() {
               <tr>
                 <td colSpan={6} className="py-12">
                   <div className="text-center flex flex-col items-center">
-                    <Search size={32} className="text-[#14352b]/20 mb-3" />
-                    <p className="text-[#4a5750] font-medium">No residents found</p>
+                    <Search size={32} className="text-[#111111]/20 mb-3" />
+                    <p className="text-[#57534e] font-medium">No residents found</p>
                   </div>
                 </td>
               </tr>
@@ -366,18 +366,18 @@ export default function AdminResidentsPage() {
                   >
                     <td className="py-4 px-5">
                       <div className="flex items-center gap-2">
-                        <span className="font-semibold text-[#14352b]">{r.name}</span>
+                        <span className="font-semibold text-[#111111]">{r.name}</span>
                         {isLoyaltyVip ? (
-                          <span className="inline-flex items-center gap-1 text-[10px] px-2 py-0.5 rounded-full bg-[#c9a15a] text-[#0e2820] font-bold">
+                          <span className="inline-flex items-center gap-1 text-[10px] px-2 py-0.5 rounded-full bg-[#ff7a1a] text-[#000000] font-bold">
                             <Award size={10} /> 3% VIP ({renewalsCount}x)
                           </span>
                         ) : renewalsCount > 0 ? (
-                          <span className="text-[10px] px-2 py-0.5 rounded-full bg-[#f7f1ea] border border-[#ddd3c6] text-[#4a5750] font-semibold">
+                          <span className="text-[10px] px-2 py-0.5 rounded-full bg-[#f7f1ea] border border-[#ddd3c6] text-[#57534e] font-semibold">
                             {renewalsCount}/5 renewals
                           </span>
                         ) : null}
                       </div>
-                      <span className="text-xs text-[#4a5750] font-medium">
+                      <span className="text-xs text-[#57534e] font-medium">
                         {r.phone} {r.email ? `· ${r.email}` : ""}
                       </span>
                       <br />
@@ -386,18 +386,18 @@ export default function AdminResidentsPage() {
                       </span>
                     </td>
 
-                    <td className="py-4 px-5 text-[#1b2420] font-medium">
+                    <td className="py-4 px-5 text-[#1c1917] font-medium">
                       <div>
                         {r.listing?.house?.name} — {r.listing?.title}
                       </div>
                       {(r.status === "ACTIVE" || r.status === "OVERDUE") &&
                       listingRooms.length > 0 ? (
                         <div className="mt-1.5 flex items-center gap-1.5">
-                          <DoorOpen size={13} className="text-[#14352b]" />
+                          <DoorOpen size={13} className="text-[#111111]" />
                           <select
                             value={r.roomId || ""}
                             onChange={(e) => updateRoomAssignment(r.id, e.target.value)}
-                            className="bg-[#f7f1ea] border border-[#ddd3c6] rounded-lg px-2 py-1 text-xs text-[#1b2420] font-semibold"
+                            className="bg-[#f7f1ea] border border-[#ddd3c6] rounded-lg px-2 py-1 text-xs text-[#1c1917] font-semibold"
                           >
                             <option value="">Assign Room...</option>
                             {listingRooms.map((rm) => (
@@ -414,7 +414,7 @@ export default function AdminResidentsPage() {
                       ) : null}
                     </td>
 
-                    <td className="py-4 px-5 text-[#1b2420]">
+                    <td className="py-4 px-5 text-[#1c1917]">
                       {new Date(r.checkInDate).toLocaleDateString()}
                     </td>
 
@@ -425,13 +425,13 @@ export default function AdminResidentsPage() {
                             ? "text-red-700"
                             : isDueSoon(r.dueDate)
                             ? "text-amber-700"
-                            : "text-[#14352b]"
+                            : "text-[#111111]"
                         }`}
                       >
                         {new Date(r.dueDate).toLocaleDateString()}
                       </span>
                       <br />
-                      <span className="text-xs text-[#4a5750]">
+                      <span className="text-xs text-[#57534e]">
                         {r.durationCount}{" "}
                         {r.duration === "DAILY"
                           ? "day"
@@ -508,7 +508,7 @@ export default function AdminResidentsPage() {
                               type="button"
                               onClick={() => openRenewModal(r)}
                               title="Renew / Extend Stay"
-                              className="px-3 py-1.5 rounded-full bg-[#14352b] text-white font-semibold text-xs hover:bg-[#0e2820] transition flex items-center gap-1"
+                              className="px-3 py-1.5 rounded-full bg-[#111111] text-white font-semibold text-xs hover:bg-[#000000] transition flex items-center gap-1"
                             >
                               <RefreshCw size={13} /> Renew
                             </button>
@@ -527,7 +527,7 @@ export default function AdminResidentsPage() {
                           title="View History & Receipts"
                           className="p-2 rounded-lg hover:bg-[#f7f1ea] transition"
                         >
-                          <FileText size={16} className="text-[#14352b]" />
+                          <FileText size={16} className="text-[#111111]" />
                         </Link>
                       </div>
                     </td>
@@ -542,35 +542,35 @@ export default function AdminResidentsPage() {
       {/* Renew Modal */}
       {renewModal.open && renewModal.resident && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4">
-          <div className="bg-white border border-[#ddd3c6] rounded-2xl shadow-2xl w-full max-w-md p-6 md:p-8 relative text-[#1b2420]">
+          <div className="bg-white border border-[#ddd3c6] rounded-2xl shadow-2xl w-full max-w-md p-6 md:p-8 relative text-[#1c1917]">
             <button
               type="button"
               onClick={() => setRenewModal({ open: false, resident: null })}
-              className="absolute top-4 right-4 text-[#4a5750] hover:text-[#14352b] transition"
+              className="absolute top-4 right-4 text-[#57534e] hover:text-[#111111] transition"
             >
               <X size={20} />
             </button>
 
-            <h2 className="font-display text-2xl text-[#14352b] mb-1">Extend Stay</h2>
-            <p className="text-[#4a5750] text-sm mb-6">
+            <h2 className="font-display text-2xl text-[#111111] mb-1">Extend Stay</h2>
+            <p className="text-[#57534e] text-sm mb-6">
               Renew stay for{" "}
-              <strong className="text-[#14352b]">{renewModal.resident.name}</strong>
+              <strong className="text-[#111111]">{renewModal.resident.name}</strong>
             </p>
 
             <div className="bg-[#f7f1ea] border border-[#ddd3c6] rounded-xl p-4 mb-6 space-y-2 text-sm">
               <div className="flex justify-between">
-                <span className="text-[#4a5750]">Accommodation</span>
-                <span className="text-[#1b2420] font-semibold">
+                <span className="text-[#57534e]">Accommodation</span>
+                <span className="text-[#1c1917] font-semibold">
                   {renewModal.resident.listing?.title}
                 </span>
               </div>
               <div className="flex justify-between">
-                <span className="text-[#4a5750]">Completed Renewals</span>
+                <span className="text-[#57534e]">Completed Renewals</span>
                 <span
                   className={
                     pricePreview.eligible
                       ? "text-emerald-800 font-bold"
-                      : "text-[#1b2420] font-semibold"
+                      : "text-[#1c1917] font-semibold"
                   }
                 >
                   {renewModal.resident._count?.renewals || 0} / 5{" "}
@@ -578,10 +578,10 @@ export default function AdminResidentsPage() {
                 </span>
               </div>
               <div className="flex justify-between">
-                <span className="text-[#4a5750]">Current Due Date</span>
+                <span className="text-[#57534e]">Current Due Date</span>
                 <span
                   className={`font-bold ${
-                    isOverdue(renewModal.resident.dueDate) ? "text-red-700" : "text-[#14352b]"
+                    isOverdue(renewModal.resident.dueDate) ? "text-red-700" : "text-[#111111]"
                   }`}
                 >
                   {new Date(renewModal.resident.dueDate).toLocaleDateString()}
@@ -591,7 +591,7 @@ export default function AdminResidentsPage() {
 
             <div className="space-y-4 mb-6">
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-[#14352b] mb-2">
+                <label className="block text-xs font-bold uppercase tracking-wider text-[#111111] mb-2">
                   Extension Duration
                 </label>
                 <select
@@ -599,7 +599,7 @@ export default function AdminResidentsPage() {
                   onChange={(e) =>
                     setRenewForm({ ...renewForm, extensionDuration: e.target.value })
                   }
-                  className="w-full bg-[#f7f1ea] border border-[#ddd3c6] rounded-xl px-4 py-3 text-[#1b2420] font-medium focus:outline-none focus:border-[#14352b]"
+                  className="w-full bg-[#f7f1ea] border border-[#ddd3c6] rounded-xl px-4 py-3 text-[#1c1917] font-medium focus:outline-none focus:border-[#111111]"
                 >
                   <option value="DAILY">Daily</option>
                   <option value="WEEKLY">Weekly</option>
@@ -607,7 +607,7 @@ export default function AdminResidentsPage() {
                 </select>
               </div>
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-[#14352b] mb-2">
+                <label className="block text-xs font-bold uppercase tracking-wider text-[#111111] mb-2">
                   Number of{" "}
                   {renewForm.extensionDuration === "DAILY"
                     ? "Days"
@@ -620,21 +620,21 @@ export default function AdminResidentsPage() {
                   min="1"
                   value={renewForm.extensionCount}
                   onChange={(e) => setRenewForm({ ...renewForm, extensionCount: e.target.value })}
-                  className="w-full bg-[#f7f1ea] border border-[#ddd3c6] rounded-xl px-4 py-3 text-[#1b2420] font-medium focus:outline-none focus:border-[#14352b]"
+                  className="w-full bg-[#f7f1ea] border border-[#ddd3c6] rounded-xl px-4 py-3 text-[#1c1917] font-medium focus:outline-none focus:border-[#111111]"
                 />
               </div>
             </div>
 
-            <div className="bg-[#14352b] text-white rounded-xl p-4 mb-6 space-y-1.5">
+            <div className="bg-[#111111] text-white rounded-xl p-4 mb-6 space-y-1.5">
               <div className="flex items-center justify-between">
                 <span className="text-sm text-[#e9e2d6] font-medium">New Due Date</span>
-                <span className="text-[#c9a15a] font-bold">{previewNewDueDate()}</span>
+                <span className="text-[#ff7a1a] font-bold">{previewNewDueDate()}</span>
               </div>
               <div className="flex items-center justify-between text-sm">
                 <span className="text-[#e9e2d6]">Amount Due</span>
                 <div className="text-right">
                   {pricePreview.eligible && (
-                    <span className="text-xs text-[#c9a15a] mr-2 font-semibold">
+                    <span className="text-xs text-[#ff7a1a] mr-2 font-semibold">
                       (-₦{pricePreview.discount.toLocaleString()} 3% VIP)
                     </span>
                   )}
@@ -649,7 +649,7 @@ export default function AdminResidentsPage() {
               <button
                 type="button"
                 onClick={() => setRenewModal({ open: false, resident: null })}
-                className="flex-1 py-3 rounded-full bg-[#f7f1ea] border border-[#ddd3c6] text-[#1b2420] font-semibold text-sm hover:bg-[#ddd3c6]/50 transition"
+                className="flex-1 py-3 rounded-full bg-[#f7f1ea] border border-[#ddd3c6] text-[#1c1917] font-semibold text-sm hover:bg-[#ddd3c6]/50 transition"
               >
                 Cancel
               </button>
@@ -661,7 +661,7 @@ export default function AdminResidentsPage() {
                   renewForm.extensionCount === "" ||
                   Number(renewForm.extensionCount) < 1
                 }
-                className="flex-1 py-3 rounded-full bg-[#14352b] hover:bg-[#0e2820] text-white font-semibold text-sm disabled:opacity-50 transition-colors flex items-center justify-center gap-2"
+                className="flex-1 py-3 rounded-full bg-[#111111] hover:bg-[#000000] text-white font-semibold text-sm disabled:opacity-50 transition-colors flex items-center justify-center gap-2"
               >
                 <CheckCircle size={16} /> {renewing ? "Extending..." : "Confirm Extension"}
               </button>

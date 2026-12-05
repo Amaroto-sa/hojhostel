@@ -41,18 +41,18 @@ export default function NoticesClient({ initialNotices }: { initialNotices: any[
     <div>
       <div className="flex flex-wrap justify-between items-center gap-4 mb-8">
         <div>
-          <span className="inline-block text-xs font-bold uppercase tracking-widest text-[#a8803c] mb-1">
+          <span className="inline-block text-xs font-bold uppercase tracking-widest text-[#e0660f] mb-1">
             Resident Dashboard Alerts
           </span>
-          <h1 className="font-display text-3xl text-[#14352b]">Broadcast Notices</h1>
-          <p className="text-[#4a5750] text-sm mt-1">
+          <h1 className="font-display text-3xl text-[#111111]">Broadcast Notices</h1>
+          <p className="text-[#57534e] text-sm mt-1">
             Publish global announcements to all resident dashboards.
           </p>
         </div>
         <button
           type="button"
           onClick={() => setShowForm(!showForm)}
-          className="flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#14352b] hover:bg-[#0e2820] text-white font-semibold transition-all text-sm"
+          className="flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#111111] hover:bg-[#000000] text-white font-semibold transition-all text-sm"
         >
           <Megaphone size={16} /> New Notice
         </button>
@@ -60,10 +60,10 @@ export default function NoticesClient({ initialNotices }: { initialNotices: any[
 
       {showForm && (
         <form onSubmit={handlePost} className="glass p-6 mb-8">
-          <h2 className="font-display text-xl mb-4 text-[#14352b]">Post New Announcement</h2>
+          <h2 className="font-display text-xl mb-4 text-[#111111]">Post New Announcement</h2>
           <div className="space-y-4">
             <div>
-              <label className="block text-xs font-bold uppercase tracking-wider text-[#14352b] mb-1.5">
+              <label className="block text-xs font-bold uppercase tracking-wider text-[#111111] mb-1.5">
                 Notice Title
               </label>
               <input
@@ -72,17 +72,17 @@ export default function NoticesClient({ initialNotices }: { initialNotices: any[
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
                 placeholder="e.g. Generator Maintenance Scheduled"
-                className="w-full bg-[#f7f1ea] border border-[#ddd3c6] rounded-xl px-4 py-2.5 text-[#1b2420] font-medium"
+                className="w-full bg-[#f7f1ea] border border-[#ddd3c6] rounded-xl px-4 py-2.5 text-[#1c1917] font-medium"
               />
             </div>
             <div>
-              <label className="block text-xs font-bold uppercase tracking-wider text-[#14352b] mb-1.5">
+              <label className="block text-xs font-bold uppercase tracking-wider text-[#111111] mb-1.5">
                 Severity Type
               </label>
               <select
                 value={type}
                 onChange={(e) => setType(e.target.value)}
-                className="w-full bg-[#f7f1ea] border border-[#ddd3c6] rounded-xl px-4 py-2.5 text-[#1b2420] font-medium"
+                className="w-full bg-[#f7f1ea] border border-[#ddd3c6] rounded-xl px-4 py-2.5 text-[#1c1917] font-medium"
               >
                 <option value="INFO">Information (Green)</option>
                 <option value="WARNING">Warning (Amber)</option>
@@ -90,7 +90,7 @@ export default function NoticesClient({ initialNotices }: { initialNotices: any[
               </select>
             </div>
             <div>
-              <label className="block text-xs font-bold uppercase tracking-wider text-[#14352b] mb-1.5">
+              <label className="block text-xs font-bold uppercase tracking-wider text-[#111111] mb-1.5">
                 Content details
               </label>
               <textarea
@@ -99,7 +99,7 @@ export default function NoticesClient({ initialNotices }: { initialNotices: any[
                 onChange={(e) => setContent(e.target.value)}
                 rows={3}
                 placeholder="Type announcement here..."
-                className="w-full bg-[#f7f1ea] border border-[#ddd3c6] rounded-xl px-4 py-2.5 text-[#1b2420] font-medium resize-none"
+                className="w-full bg-[#f7f1ea] border border-[#ddd3c6] rounded-xl px-4 py-2.5 text-[#1c1917] font-medium resize-none"
               />
             </div>
           </div>
@@ -107,14 +107,14 @@ export default function NoticesClient({ initialNotices }: { initialNotices: any[
             <button
               type="button"
               onClick={() => setShowForm(false)}
-              className="px-5 py-2 rounded-full bg-[#f7f1ea] border border-[#ddd3c6] text-[#1b2420] font-semibold text-sm"
+              className="px-5 py-2 rounded-full bg-[#f7f1ea] border border-[#ddd3c6] text-[#1c1917] font-semibold text-sm"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={loading}
-              className="px-6 py-2 bg-[#14352b] hover:bg-[#0e2820] text-white font-semibold rounded-full text-sm transition"
+              className="px-6 py-2 bg-[#111111] hover:bg-[#000000] text-white font-semibold rounded-full text-sm transition"
             >
               {loading ? "Broadcasting..." : "Publish Notice"}
             </button>
@@ -133,33 +133,33 @@ export default function NoticesClient({ initialNotices }: { initialNotices: any[
                   ? "#dc2626"
                   : n.type === "WARNING"
                   ? "#d97706"
-                  : "#14352b",
+                  : "#111111",
             }}
           >
             <div className="flex justify-between items-start mb-3">
-              <h3 className="font-display font-bold text-lg text-[#14352b] pr-4">{n.title}</h3>
+              <h3 className="font-display font-bold text-lg text-[#111111] pr-4">{n.title}</h3>
               <button
                 type="button"
                 onClick={() => handleDelete(n.id)}
-                className="text-[#4a5750] hover:text-red-700"
+                className="text-[#57534e] hover:text-red-700"
               >
                 <Trash2 size={16} />
               </button>
             </div>
-            <p className="text-[#1b2420] text-sm mb-4 leading-relaxed">{n.content}</p>
-            <div className="flex items-center gap-4 text-xs text-[#4a5750] font-semibold">
+            <p className="text-[#1c1917] text-sm mb-4 leading-relaxed">{n.content}</p>
+            <div className="flex items-center gap-4 text-xs text-[#57534e] font-semibold">
               <span className="flex items-center gap-1.5">
-                <Globe size={14} className="text-[#14352b]" /> Global
+                <Globe size={14} className="text-[#111111]" /> Global
               </span>
               <span className="flex items-center gap-1.5">
-                <ShieldAlert size={14} className="text-[#a8803c]" /> {n.type}
+                <ShieldAlert size={14} className="text-[#e0660f]" /> {n.type}
               </span>
               <span>{new Date(n.createdAt).toLocaleDateString()}</span>
             </div>
           </div>
         ))}
         {notices.length === 0 && (
-          <div className="col-span-2 glass text-center p-10 text-[#4a5750]">
+          <div className="col-span-2 glass text-center p-10 text-[#57534e]">
             No active notices.
           </div>
         )}

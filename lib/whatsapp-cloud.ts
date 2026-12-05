@@ -249,7 +249,22 @@ export async function sendBroadcastTemplateMessage(
   const config = await getWhatsAppConfig();
   const templateName = templateNameOverride?.trim() || config.broadcastTemplate;
   const firstName = (recipientName || "Resident").trim().split(/\s+/)[0] || "Resident";
-  return sendWhatsAppTemplate(toPhone, templateName, [firstName, message]);
+
+  // The broadcast line is a separate API number. Residents must always see the hostel's
+  // real contact number, so append it to every broadcast body (read from admin Settings).
+  let contactNumber = "08145416775";
+  try {
+    const s = await prisma.setting.findUnique({ where: { key: "whatsapp_number" } });
+    if (s?.value?.trim()) contactNumber = s.value.trim();
+  } catch {
+    // keep default
+  }
+  const suffix = ` · Questions? Call/WhatsApp ${contactNumber}`;
+  const body = String(message || "").trim();
+  const alreadyHasNumber = body.replace(/\D/g, "").includes(contactNumber.replace(/\D/g, "").slice(-10));
+  const finalMessage = alreadyHasNumber ? body : `${body.slice(0, 800)}${suffix}`;
+
+  return sendWhatsAppTemplate(toPhone, templateName, [firstName, finalMessage]);
 }
 
 /**

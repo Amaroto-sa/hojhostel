@@ -10,14 +10,14 @@ const faqs = [
       <div className="space-y-3">
         <p>Our rooms are charged weekly.</p>
         <div>
-          <strong className="text-[#14352b] block mb-1">Premium Rooms</strong>
+          <strong className="text-[#111111] block mb-1">Premium Rooms</strong>
           <ul className="list-disc pl-5 space-y-1">
             <li>Single Room (Private) – ₦70,000/week</li>
             <li>Single Room (Private) – ₦40,000/week</li>
           </ul>
         </div>
         <div>
-          <strong className="text-[#14352b] block mb-1">
+          <strong className="text-[#111111] block mb-1">
             Shared Rooms – ₦40,000/week per person
           </strong>
           <ul className="list-disc pl-5 space-y-1">
@@ -27,7 +27,7 @@ const faqs = [
           </ul>
         </div>
         <div>
-          <strong className="text-[#14352b] block mb-1">
+          <strong className="text-[#111111] block mb-1">
             Shared Rooms – ₦30,000/week per person
           </strong>
           <ul className="list-disc pl-5 space-y-1">
@@ -36,7 +36,7 @@ const faqs = [
             <li>4 persons in a room</li>
           </ul>
         </div>
-        <p className="mt-2 italic text-[#4a5750]">
+        <p className="mt-2 italic text-[#57534e]">
           If you intend to stay for one month, simply multiply the weekly rate by 4 weeks.
         </p>
       </div>
@@ -76,13 +76,13 @@ export default function FAQSection() {
   return (
     <section className="scroll-mt-24" id="faq">
       <div className="mb-8">
-        <span className="inline-block text-xs font-bold uppercase tracking-widest text-[#a8803c] mb-2">
+        <span className="inline-block text-xs font-bold uppercase tracking-widest text-[#e0660f] mb-2">
           Helpful Information
         </span>
-        <h2 className="font-display text-3xl md:text-4xl text-[#14352b] tracking-tight mb-2">
+        <h2 className="font-display text-3xl md:text-4xl text-[#111111] tracking-tight mb-2">
           Frequently Asked Questions
         </h2>
-        <p className="text-[#4a5750] max-w-2xl">
+        <p className="text-[#57534e] max-w-2xl">
           Find quick answers to common questions about staying with us.
         </p>
       </div>
@@ -100,14 +100,14 @@ export default function FAQSection() {
                 className="w-full px-6 py-5 flex items-center justify-between text-left focus:outline-none"
                 onClick={() => toggleFAQ(index)}
               >
-                <span className="font-display font-semibold text-lg text-[#14352b] pr-4">
+                <span className="font-display font-semibold text-lg text-[#111111] pr-4">
                   {faq.question}
                 </span>
                 <div
                   className={`w-8 h-8 rounded-full flex items-center justify-center border shrink-0 transition-transform duration-300 ${
                     isOpen
-                      ? "rotate-180 bg-[#14352b] text-white border-[#14352b]"
-                      : "bg-[#f7f1ea] text-[#14352b] border-[#ddd3c6]"
+                      ? "rotate-180 bg-[#111111] text-white border-[#111111]"
+                      : "bg-[#f7f1ea] text-[#111111] border-[#ddd3c6]"
                   }`}
                 >
                   <ChevronDown size={18} />
@@ -119,7 +119,7 @@ export default function FAQSection() {
                   isOpen ? "max-h-[800px] opacity-100 pb-6 px-6" : "max-h-0 opacity-0 px-6"
                 }`}
               >
-                <div className="text-[#1b2420] text-sm md:text-base leading-relaxed border-t border-[#ddd3c6] pt-4 mt-1">
+                <div className="text-[#1c1917] text-sm md:text-base leading-relaxed border-t border-[#ddd3c6] pt-4 mt-1">
                   {faq.answer}
                 </div>
               </div>

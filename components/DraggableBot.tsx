@@ -102,20 +102,20 @@ export default function DraggableBot() {
       className="z-[9999] cursor-grab active:cursor-grabbing flex flex-col items-end gap-3 drop-shadow-xl"
     >
       {isOpen && step !== "DISMISSED" && (
-        <div className="bg-white border border-[#ddd3c6] shadow-xl rounded-2xl p-5 w-[300px] border-b-4 border-b-[#14352b] text-[#1b2420] relative">
+        <div className="bg-white border border-[#ddd3c6] shadow-xl rounded-2xl p-5 w-[300px] border-b-4 border-b-[#111111] text-[#1c1917] relative">
           <button
             type="button"
             onClick={() => setStep("DISMISSED")}
-            className="absolute top-3 right-3 text-[#4a5750] hover:text-[#14352b] transition z-20"
+            className="absolute top-3 right-3 text-[#57534e] hover:text-[#111111] transition z-20"
           >
             <X size={16} />
           </button>
           <div className="flex gap-3 items-start mb-4 relative z-10">
-            <div className="w-11 h-11 rounded-full bg-[#14352b] flex items-center justify-center text-[#c9a15a] shrink-0">
+            <div className="w-11 h-11 rounded-full bg-[#111111] flex items-center justify-center text-[#ff7a1a] shrink-0">
               <Bot size={22} />
             </div>
             <div className="pt-0.5">
-              <h4 className="text-[#14352b] font-display font-bold text-sm leading-tight">
+              <h4 className="text-[#111111] font-display font-bold text-sm leading-tight">
                 Admin Assistant
               </h4>
               <p className="text-[10px] uppercase tracking-wider text-emerald-700 font-bold flex items-center gap-1.5 mt-0.5">
@@ -124,17 +124,17 @@ export default function DraggableBot() {
             </div>
           </div>
 
-          <div className="text-sm text-[#1b2420] mb-5 leading-relaxed font-medium">
+          <div className="text-sm text-[#1c1917] mb-5 leading-relaxed font-medium">
             {step === "ASK" ? (
               <p>
-                Hi <b className="text-[#14352b]">{botName}</b>,{" "}
+                Hi <b className="text-[#111111]">{botName}</b>,{" "}
                 {settings.bot_greeting_text || "are photos ready for rooms?"}
               </p>
             ) : (
               <p>
                 Preference saved.
                 <br />
-                <span className="text-xs text-[#4a5750] mt-2 block font-normal">
+                <span className="text-xs text-[#57534e] mt-2 block font-normal">
                   You can update display settings anytime in Admin Site Settings.
                 </span>
               </p>
@@ -146,14 +146,14 @@ export default function DraggableBot() {
               <button
                 type="button"
                 onClick={() => handleResponse(true)}
-                className="flex-[3] py-2.5 rounded-full bg-[#14352b] text-white font-semibold hover:bg-[#0e2820] transition flex items-center justify-center gap-1.5 text-xs"
+                className="flex-[3] py-2.5 rounded-full bg-[#111111] text-white font-semibold hover:bg-[#000000] transition flex items-center justify-center gap-1.5 text-xs"
               >
                 <ImageIcon size={14} /> Yes, display photos
               </button>
               <button
                 type="button"
                 onClick={() => handleResponse(false)}
-                className="flex-[2] py-2.5 rounded-full bg-[#f7f1ea] border border-[#ddd3c6] text-[#1b2420] font-semibold hover:bg-[#ddd3c6]/50 transition text-xs"
+                className="flex-[2] py-2.5 rounded-full bg-[#f7f1ea] border border-[#ddd3c6] text-[#1c1917] font-semibold hover:bg-[#ddd3c6]/50 transition text-xs"
               >
                 Not yet
               </button>
@@ -162,7 +162,7 @@ export default function DraggableBot() {
             <button
               type="button"
               onClick={() => setStep("DISMISSED")}
-              className="w-full py-2.5 rounded-full bg-[#14352b] text-white font-semibold hover:bg-[#0e2820] transition text-xs"
+              className="w-full py-2.5 rounded-full bg-[#111111] text-white font-semibold hover:bg-[#000000] transition text-xs"
             >
               Close window
             </button>
@@ -172,7 +172,7 @@ export default function DraggableBot() {
 
       <div
         onClick={() => setIsOpen(!isOpen)}
-        className="w-14 h-14 rounded-2xl bg-[#14352b] border border-[#c9a15a]/50 shadow-lg flex items-center justify-center text-[#c9a15a] hover:bg-[#0e2820] transition-all cursor-pointer z-50 float-right self-end"
+        className="w-14 h-14 rounded-2xl bg-[#111111] border border-[#ff7a1a]/50 shadow-lg flex items-center justify-center text-[#ff7a1a] hover:bg-[#000000] transition-all cursor-pointer z-50 float-right self-end"
       >
         {isOpen ? <X size={24} /> : <Bot size={28} />}
       </div>

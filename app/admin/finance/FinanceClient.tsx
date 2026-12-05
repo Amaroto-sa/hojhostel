@@ -53,11 +53,11 @@ export default function FinanceClient({
     <div>
       <div className="flex flex-wrap justify-between items-center gap-4 mb-8">
         <div>
-          <span className="inline-block text-xs font-bold uppercase tracking-widest text-[#a8803c] mb-1">
+          <span className="inline-block text-xs font-bold uppercase tracking-widest text-[#e0660f] mb-1">
             Accounting &amp; Ledger
           </span>
-          <h1 className="font-display text-3xl text-[#14352b]">Finance &amp; Net Profit</h1>
-          <p className="text-[#4a5750] text-sm mt-1">
+          <h1 className="font-display text-3xl text-[#111111]">Finance &amp; Net Profit</h1>
+          <p className="text-[#57534e] text-sm mt-1">
             Track income, log expenses, and calculate operational revenue.
           </p>
         </div>
@@ -75,29 +75,29 @@ export default function FinanceClient({
         <div className="glass p-6 border-l-4 border-l-emerald-600">
           <div className="flex items-center gap-3 mb-2">
             <TrendingUp className="text-emerald-700" size={20} />
-            <h3 className="text-[#4a5750] font-bold text-xs uppercase tracking-wider">
+            <h3 className="text-[#57534e] font-bold text-xs uppercase tracking-wider">
               Gross Income
             </h3>
           </div>
-          <p className="text-3xl font-display font-bold text-[#14352b]">
+          <p className="text-3xl font-display font-bold text-[#111111]">
             ₦{totalIncome.toLocaleString()}
           </p>
         </div>
         <div className="glass p-6 border-l-4 border-l-red-600">
           <div className="flex items-center gap-3 mb-2">
             <TrendingDown className="text-red-700" size={20} />
-            <h3 className="text-[#4a5750] font-bold text-xs uppercase tracking-wider">
+            <h3 className="text-[#57534e] font-bold text-xs uppercase tracking-wider">
               Gross Expenses
             </h3>
           </div>
-          <p className="text-3xl font-display font-bold text-[#14352b]">
+          <p className="text-3xl font-display font-bold text-[#111111]">
             ₦{totalExpenses.toLocaleString()}
           </p>
         </div>
-        <div className="glass p-6 border-l-4 border-l-[#c9a15a]">
+        <div className="glass p-6 border-l-4 border-l-[#ff7a1a]">
           <div className="flex items-center gap-3 mb-2">
-            <DollarSign className="text-[#a8803c]" size={20} />
-            <h3 className="text-[#4a5750] font-bold text-xs uppercase tracking-wider">
+            <DollarSign className="text-[#e0660f]" size={20} />
+            <h3 className="text-[#57534e] font-bold text-xs uppercase tracking-wider">
               Net Profit
             </h3>
           </div>
@@ -114,10 +114,10 @@ export default function FinanceClient({
       {/* Form */}
       {showForm && (
         <form onSubmit={handleSaveExpense} className="glass p-6 mb-8 mt-4">
-          <h3 className="font-display text-xl mb-4 text-[#14352b]">Record New Expense</h3>
+          <h3 className="font-display text-xl mb-4 text-[#111111]">Record New Expense</h3>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
             <div>
-              <label className="block text-xs font-bold uppercase tracking-wider text-[#14352b] mb-1.5">
+              <label className="block text-xs font-bold uppercase tracking-wider text-[#111111] mb-1.5">
                 Amount (₦)
               </label>
               <input
@@ -125,17 +125,17 @@ export default function FinanceClient({
                 required
                 value={form.amount}
                 onChange={(e) => setForm({ ...form, amount: e.target.value })}
-                className="w-full bg-[#f7f1ea] border border-[#ddd3c6] rounded-xl px-4 py-2.5 text-[#1b2420] font-medium"
+                className="w-full bg-[#f7f1ea] border border-[#ddd3c6] rounded-xl px-4 py-2.5 text-[#1c1917] font-medium"
               />
             </div>
             <div>
-              <label className="block text-xs font-bold uppercase tracking-wider text-[#14352b] mb-1.5">
+              <label className="block text-xs font-bold uppercase tracking-wider text-[#111111] mb-1.5">
                 Category
               </label>
               <select
                 value={form.category}
                 onChange={(e) => setForm({ ...form, category: e.target.value })}
-                className="w-full bg-[#f7f1ea] border border-[#ddd3c6] rounded-xl px-4 py-2.5 text-[#1b2420] font-medium"
+                className="w-full bg-[#f7f1ea] border border-[#ddd3c6] rounded-xl px-4 py-2.5 text-[#1c1917] font-medium"
               >
                 <option value="GENERAL">General</option>
                 <option value="GENERATOR">Generator/Fuel</option>
@@ -146,7 +146,7 @@ export default function FinanceClient({
               </select>
             </div>
             <div>
-              <label className="block text-xs font-bold uppercase tracking-wider text-[#14352b] mb-1.5">
+              <label className="block text-xs font-bold uppercase tracking-wider text-[#111111] mb-1.5">
                 Description
               </label>
               <input
@@ -155,7 +155,7 @@ export default function FinanceClient({
                 value={form.description}
                 onChange={(e) => setForm({ ...form, description: e.target.value })}
                 placeholder="e.g. Bought 50L Fuel"
-                className="w-full bg-[#f7f1ea] border border-[#ddd3c6] rounded-xl px-4 py-2.5 text-[#1b2420] font-medium"
+                className="w-full bg-[#f7f1ea] border border-[#ddd3c6] rounded-xl px-4 py-2.5 text-[#1c1917] font-medium"
               />
             </div>
           </div>
@@ -163,14 +163,14 @@ export default function FinanceClient({
             <button
               type="button"
               onClick={() => setShowForm(false)}
-              className="px-5 py-2 rounded-full bg-[#f7f1ea] border border-[#ddd3c6] text-[#1b2420] font-semibold text-sm"
+              className="px-5 py-2 rounded-full bg-[#f7f1ea] border border-[#ddd3c6] text-[#1c1917] font-semibold text-sm"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={loading}
-              className="px-6 py-2 bg-[#14352b] hover:bg-[#0e2820] text-white font-semibold rounded-full text-sm transition"
+              className="px-6 py-2 bg-[#111111] hover:bg-[#000000] text-white font-semibold rounded-full text-sm transition"
             >
               {loading ? "Saving..." : "Save Expense"}
             </button>
@@ -181,12 +181,12 @@ export default function FinanceClient({
       {/* Expenses Ledger */}
       <div className="glass rounded-2xl overflow-hidden">
         <div className="p-6 border-b border-[#ddd3c6]">
-          <h3 className="font-display text-xl text-[#14352b]">Expense Ledger</h3>
+          <h3 className="font-display text-xl text-[#111111]">Expense Ledger</h3>
         </div>
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="bg-[#f7f1ea] text-sm text-[#14352b] border-b border-[#ddd3c6]">
+              <tr className="bg-[#f7f1ea] text-sm text-[#111111] border-b border-[#ddd3c6]">
                 <th className="p-4 font-bold">Date</th>
                 <th className="p-4 font-bold">Description</th>
                 <th className="p-4 font-bold">Category</th>
@@ -201,12 +201,12 @@ export default function FinanceClient({
                     key={exp.id}
                     className="border-b border-[#ddd3c6]/60 hover:bg-[#f7f1ea]/50"
                   >
-                    <td className="p-4 text-[#4a5750]">
+                    <td className="p-4 text-[#57534e]">
                       {new Date(exp.date).toLocaleDateString()}
                     </td>
-                    <td className="p-4 text-[#1b2420] font-semibold">{exp.description}</td>
+                    <td className="p-4 text-[#1c1917] font-semibold">{exp.description}</td>
                     <td className="p-4">
-                      <span className="px-2.5 py-1 bg-[#f7f1ea] border border-[#ddd3c6] text-[#14352b] text-xs font-bold rounded-full">
+                      <span className="px-2.5 py-1 bg-[#f7f1ea] border border-[#ddd3c6] text-[#111111] text-xs font-bold rounded-full">
                         {exp.category}
                       </span>
                     </td>
@@ -217,7 +217,7 @@ export default function FinanceClient({
                       <button
                         type="button"
                         onClick={() => handleDelete(exp.id)}
-                        className="text-[#4a5750] hover:text-red-700 transition"
+                        className="text-[#57534e] hover:text-red-700 transition"
                       >
                         <Trash2 size={16} />
                       </button>
@@ -226,7 +226,7 @@ export default function FinanceClient({
                 ))
               ) : (
                 <tr>
-                  <td colSpan={5} className="p-8 text-center text-[#4a5750]">
+                  <td colSpan={5} className="p-8 text-center text-[#57534e]">
                     No expenses recorded yet.
                   </td>
                 </tr>

@@ -35,8 +35,8 @@ export default function ComplaintsAdminPage() {
   if (loading) {
     return (
       <div className="p-10 text-center">
-        <h1 className="font-display text-3xl text-[#14352b] mb-8">Complaints &amp; Issues</h1>
-        <div className="glass p-10 text-[#4a5750]">Loading complaints...</div>
+        <h1 className="font-display text-3xl text-[#111111] mb-8">Complaints &amp; Issues</h1>
+        <div className="glass p-10 text-[#57534e]">Loading complaints...</div>
       </div>
     );
   }
@@ -45,11 +45,11 @@ export default function ComplaintsAdminPage() {
     <div className="pb-10">
       <div className="flex justify-between items-center mb-8">
         <div>
-          <span className="inline-block text-xs font-bold uppercase tracking-widest text-[#a8803c] mb-1">
+          <span className="inline-block text-xs font-bold uppercase tracking-widest text-[#e0660f] mb-1">
             Maintenance &amp; Support
           </span>
-          <h1 className="font-display text-3xl text-[#14352b]">Complaints &amp; Issues</h1>
-          <p className="text-[#4a5750] text-sm mt-1">
+          <h1 className="font-display text-3xl text-[#111111]">Complaints &amp; Issues</h1>
+          <p className="text-[#57534e] text-sm mt-1">
             Manage resident reports and maintenance requests.
           </p>
         </div>
@@ -57,7 +57,7 @@ export default function ComplaintsAdminPage() {
 
       <div className="grid grid-cols-1 gap-4">
         {complaints.length === 0 ? (
-          <div className="glass p-10 text-center text-[#4a5750] italic">
+          <div className="glass p-10 text-center text-[#57534e] italic">
             No complaints reported yet.
           </div>
         ) : (
@@ -83,14 +83,14 @@ export default function ComplaintsAdminPage() {
                           ? "bg-red-50 text-red-800 border-red-300"
                           : c.priority === "HIGH"
                           ? "bg-amber-50 text-amber-800 border-amber-300"
-                          : "bg-[#f7f1ea] text-[#4a5750] border-[#ddd3c6]"
+                          : "bg-[#f7f1ea] text-[#57534e] border-[#ddd3c6]"
                       }`}
                     >
                       {c.priority} Priority
                     </span>
                   </div>
-                  <h2 className="text-xl font-display font-bold text-[#14352b]">{c.subject}</h2>
-                  <p className="text-xs text-[#a8803c] mt-1 font-bold uppercase tracking-wider">
+                  <h2 className="text-xl font-display font-bold text-[#111111]">{c.subject}</h2>
+                  <p className="text-xs text-[#e0660f] mt-1 font-bold uppercase tracking-wider">
                     {c.category}
                   </p>
                 </div>
@@ -108,7 +108,7 @@ export default function ComplaintsAdminPage() {
                     <button
                       type="button"
                       onClick={() => updateStatus(c.id, "RESOLVED")}
-                      className="flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#14352b] text-white hover:bg-[#0e2820] transition-all text-xs font-semibold"
+                      className="flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#111111] text-white hover:bg-[#000000] transition-all text-xs font-semibold"
                     >
                       <CheckCircle size={14} /> Mark Resolved
                     </button>
@@ -116,57 +116,57 @@ export default function ComplaintsAdminPage() {
                 </div>
               </div>
 
-              <div className="bg-[#f7f1ea] border border-[#ddd3c6] rounded-2xl p-5 mb-6 text-[#1b2420] text-sm leading-relaxed">
+              <div className="bg-[#f7f1ea] border border-[#ddd3c6] rounded-2xl p-5 mb-6 text-[#1c1917] text-sm leading-relaxed">
                 {c.description}
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 text-xs border-t border-[#ddd3c6] pt-5">
                 <div className="flex items-center gap-3">
-                  <div className="w-8 h-8 rounded-lg bg-[#14352b] flex items-center justify-center text-[#c9a15a]">
+                  <div className="w-8 h-8 rounded-lg bg-[#111111] flex items-center justify-center text-[#ff7a1a]">
                     <AlertCircle size={14} />
                   </div>
                   <div>
-                    <p className="text-[#4a5750] uppercase tracking-widest text-[9px] font-bold mb-0.5">
+                    <p className="text-[#57534e] uppercase tracking-widest text-[9px] font-bold mb-0.5">
                       Reporter
                     </p>
-                    <p className="text-[#14352b] font-bold">
+                    <p className="text-[#111111] font-bold">
                       {c.guestName || c.user?.name || "Anonymous"}
                     </p>
                   </div>
                 </div>
                 <div className="flex items-center gap-3">
-                  <div className="w-8 h-8 rounded-lg bg-[#14352b] flex items-center justify-center text-[#c9a15a]">
+                  <div className="w-8 h-8 rounded-lg bg-[#111111] flex items-center justify-center text-[#ff7a1a]">
                     <Home size={14} />
                   </div>
                   <div>
-                    <p className="text-[#4a5750] uppercase tracking-widest text-[9px] font-bold mb-0.5">
+                    <p className="text-[#57534e] uppercase tracking-widest text-[9px] font-bold mb-0.5">
                       Location
                     </p>
-                    <p className="text-[#14352b] font-bold">
+                    <p className="text-[#111111] font-bold">
                       {c.house?.name || "Not Specified"}
                     </p>
                   </div>
                 </div>
                 <div className="flex items-center gap-3">
-                  <div className="w-8 h-8 rounded-lg bg-[#14352b] flex items-center justify-center text-[#c9a15a]">
+                  <div className="w-8 h-8 rounded-lg bg-[#111111] flex items-center justify-center text-[#ff7a1a]">
                     <Phone size={14} />
                   </div>
                   <div>
-                    <p className="text-[#4a5750] uppercase tracking-widest text-[9px] font-bold mb-0.5">
+                    <p className="text-[#57534e] uppercase tracking-widest text-[9px] font-bold mb-0.5">
                       Contact Phone
                     </p>
-                    <p className="text-[#14352b] font-bold">{c.guestPhone || "N/A"}</p>
+                    <p className="text-[#111111] font-bold">{c.guestPhone || "N/A"}</p>
                   </div>
                 </div>
                 <div className="flex items-center gap-3">
-                  <div className="w-8 h-8 rounded-lg bg-[#14352b] flex items-center justify-center text-[#c9a15a]">
+                  <div className="w-8 h-8 rounded-lg bg-[#111111] flex items-center justify-center text-[#ff7a1a]">
                     <Clock size={14} />
                   </div>
                   <div>
-                    <p className="text-[#4a5750] uppercase tracking-widest text-[9px] font-bold mb-0.5">
+                    <p className="text-[#57534e] uppercase tracking-widest text-[9px] font-bold mb-0.5">
                       Reported On
                     </p>
-                    <p className="text-[#14352b] font-bold">
+                    <p className="text-[#111111] font-bold">
                       {new Date(c.createdAt).toLocaleDateString()}
                     </p>
                   </div>

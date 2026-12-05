@@ -89,20 +89,20 @@ export default function AdminSecurityPage() {
 
   if (loading) {
     return (
-      <div className="p-10 text-center text-[#4a5750]">Loading Security Settings...</div>
+      <div className="p-10 text-center text-[#57534e]">Loading Security Settings...</div>
     );
   }
 
   return (
     <div>
       <div className="mb-8">
-        <span className="inline-block text-xs font-bold uppercase tracking-widest text-[#a8803c] mb-1">
+        <span className="inline-block text-xs font-bold uppercase tracking-widest text-[#e0660f] mb-1">
           Admin Credentials
         </span>
-        <h1 className="font-display text-3xl text-[#14352b] flex items-center gap-3">
-          <ShieldCheck className="text-[#a8803c]" size={30} /> Security Settings
+        <h1 className="font-display text-3xl text-[#111111] flex items-center gap-3">
+          <ShieldCheck className="text-[#e0660f]" size={30} /> Security Settings
         </h1>
-        <p className="text-[#4a5750] text-sm mt-1">
+        <p className="text-[#57534e] text-sm mt-1">
           Manage your admin profile, email address, and account password.
         </p>
       </div>
@@ -124,42 +124,42 @@ export default function AdminSecurityPage() {
         {/* Profile Settings */}
         <div className="glass p-6 md:p-8 relative overflow-hidden">
           <form onSubmit={handleUpdateProfile}>
-            <h2 className="text-xl font-display text-[#14352b] mb-6 border-b border-[#ddd3c6] pb-4">
+            <h2 className="text-xl font-display text-[#111111] mb-6 border-b border-[#ddd3c6] pb-4">
               Personal Information
             </h2>
 
             <div className="space-y-5">
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-[#14352b] mb-2">
+                <label className="block text-xs font-bold uppercase tracking-wider text-[#111111] mb-2">
                   Name
                 </label>
                 <div className="relative">
                   <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
-                    <User size={16} className="text-[#4a5750]" />
+                    <User size={16} className="text-[#57534e]" />
                   </div>
                   <input
                     type="text"
                     value={profile.name}
                     onChange={(e) => setProfile({ ...profile, name: e.target.value })}
-                    className="w-full bg-[#f7f1ea] border border-[#ddd3c6] rounded-xl pl-11 pr-4 py-3 text-[#1b2420] font-medium focus:outline-none focus:border-[#14352b]"
+                    className="w-full bg-[#f7f1ea] border border-[#ddd3c6] rounded-xl pl-11 pr-4 py-3 text-[#1c1917] font-medium focus:outline-none focus:border-[#111111]"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-[#14352b] mb-2">
+                <label className="block text-xs font-bold uppercase tracking-wider text-[#111111] mb-2">
                   Email Address (Login ID)
                 </label>
                 <div className="relative">
                   <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
-                    <Mail size={16} className="text-[#4a5750]" />
+                    <Mail size={16} className="text-[#57534e]" />
                   </div>
                   <input
                     type="email"
                     value={profile.email}
                     onChange={(e) => setProfile({ ...profile, email: e.target.value })}
                     required
-                    className="w-full bg-[#f7f1ea] border border-[#ddd3c6] rounded-xl pl-11 pr-4 py-3 text-[#1b2420] font-medium focus:outline-none focus:border-[#14352b]"
+                    className="w-full bg-[#f7f1ea] border border-[#ddd3c6] rounded-xl pl-11 pr-4 py-3 text-[#1c1917] font-medium focus:outline-none focus:border-[#111111]"
                   />
                 </div>
                 <p className="text-xs text-amber-800 font-medium mt-2">
@@ -170,7 +170,7 @@ export default function AdminSecurityPage() {
               <button
                 type="submit"
                 disabled={saving}
-                className="mt-4 px-6 py-3 rounded-full bg-[#14352b] hover:bg-[#0e2820] text-white font-semibold transition-colors flex items-center gap-2 disabled:opacity-50 text-sm"
+                className="mt-4 px-6 py-3 rounded-full bg-[#111111] hover:bg-[#000000] text-white font-semibold transition-colors flex items-center gap-2 disabled:opacity-50 text-sm"
               >
                 <Save size={16} /> Update Profile
               </button>
@@ -181,13 +181,13 @@ export default function AdminSecurityPage() {
         {/* Password Settings */}
         <div className="glass p-6 md:p-8 relative overflow-hidden">
           <form onSubmit={handleUpdatePassword}>
-            <h2 className="text-xl font-display text-[#14352b] mb-6 border-b border-[#ddd3c6] pb-4">
+            <h2 className="text-xl font-display text-[#111111] mb-6 border-b border-[#ddd3c6] pb-4">
               Change Password
             </h2>
 
             <div className="space-y-4">
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-[#14352b] mb-2">
+                <label className="block text-xs font-bold uppercase tracking-wider text-[#111111] mb-2">
                   Current Password
                 </label>
                 <input
@@ -197,12 +197,12 @@ export default function AdminSecurityPage() {
                   onChange={(e) =>
                     setPasswords({ ...passwords, currentPassword: e.target.value })
                   }
-                  className="w-full bg-[#f7f1ea] border border-[#ddd3c6] rounded-xl px-4 py-3 text-[#1b2420] font-medium focus:outline-none focus:border-[#14352b]"
+                  className="w-full bg-[#f7f1ea] border border-[#ddd3c6] rounded-xl px-4 py-3 text-[#1c1917] font-medium focus:outline-none focus:border-[#111111]"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-[#14352b] mb-2">
+                <label className="block text-xs font-bold uppercase tracking-wider text-[#111111] mb-2">
                   New Password
                 </label>
                 <input
@@ -211,12 +211,12 @@ export default function AdminSecurityPage() {
                   minLength={8}
                   value={passwords.newPassword}
                   onChange={(e) => setPasswords({ ...passwords, newPassword: e.target.value })}
-                  className="w-full bg-[#f7f1ea] border border-[#ddd3c6] rounded-xl px-4 py-3 text-[#1b2420] font-medium focus:outline-none focus:border-[#14352b]"
+                  className="w-full bg-[#f7f1ea] border border-[#ddd3c6] rounded-xl px-4 py-3 text-[#1c1917] font-medium focus:outline-none focus:border-[#111111]"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-[#14352b] mb-2">
+                <label className="block text-xs font-bold uppercase tracking-wider text-[#111111] mb-2">
                   Confirm New Password
                 </label>
                 <input
@@ -227,14 +227,14 @@ export default function AdminSecurityPage() {
                   onChange={(e) =>
                     setPasswords({ ...passwords, confirmPassword: e.target.value })
                   }
-                  className="w-full bg-[#f7f1ea] border border-[#ddd3c6] rounded-xl px-4 py-3 text-[#1b2420] font-medium focus:outline-none focus:border-[#14352b]"
+                  className="w-full bg-[#f7f1ea] border border-[#ddd3c6] rounded-xl px-4 py-3 text-[#1c1917] font-medium focus:outline-none focus:border-[#111111]"
                 />
               </div>
 
               <button
                 type="submit"
                 disabled={saving}
-                className="mt-4 px-6 py-3 rounded-full bg-[#c9a15a] hover:bg-[#d6b06c] text-[#0e2820] font-bold transition-colors flex items-center gap-2 disabled:opacity-50 text-sm"
+                className="mt-4 px-6 py-3 rounded-full bg-[#ff7a1a] hover:bg-[#d6b06c] text-[#000000] font-bold transition-colors flex items-center gap-2 disabled:opacity-50 text-sm"
               >
                 <Lock size={16} /> Update Password
               </button>

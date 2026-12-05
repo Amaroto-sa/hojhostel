@@ -10,13 +10,13 @@ const config: Config = {
         extend: {
             colors: {
                 hoj: {
-                    green: "#14352b",
-                    deep: "#0e2820",
-                    gold: "#c9a15a",
-                    goldDark: "#a8803c",
+                    green: "#111111",
+                    deep: "#000000",
+                    gold: "#ff7a1a",
+                    goldDark: "#e0660f",
                     cream: "#f7f1ea",
-                    ink: "#1b2420",
-                    muted: "#4a5750",
+                    ink: "#1c1917",
+                    muted: "#57534e",
                     line: "#ddd3c6",
                 },
                 background: {
@@ -29,13 +29,13 @@ const config: Config = {
                 },
                 line: "#ddd3c6",
                 text: {
-                    DEFAULT: "#1b2420",
-                    muted: "#4a5750"
+                    DEFAULT: "#1c1917",
+                    muted: "#57534e"
                 },
                 orange: {
-                    DEFAULT: "#c9a15a",
-                    2: "#a8803c",
-                    soft: "rgba(201,161,90,0.15)"
+                    DEFAULT: "#ff7a1a",
+                    2: "#e0660f",
+                    soft: "rgba(255,122,26,0.15)"
                 }
             },
             fontFamily: {

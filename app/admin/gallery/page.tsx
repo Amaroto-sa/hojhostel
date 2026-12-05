@@ -89,8 +89,8 @@ export default function AdminGalleryPage() {
   if (loading) {
     return (
       <div>
-        <h1 className="font-display text-3xl text-[#14352b] mb-8">Gallery Management</h1>
-        <div className="glass p-10 text-center text-[#4a5750]">Loading gallery...</div>
+        <h1 className="font-display text-3xl text-[#111111] mb-8">Gallery Management</h1>
+        <div className="glass p-10 text-center text-[#57534e]">Loading gallery...</div>
       </div>
     );
   }
@@ -99,33 +99,33 @@ export default function AdminGalleryPage() {
     <div>
       <div className="flex justify-between items-center mb-8">
         <div>
-          <span className="inline-block text-xs font-bold uppercase tracking-widest text-[#a8803c] mb-1">
+          <span className="inline-block text-xs font-bold uppercase tracking-widest text-[#e0660f] mb-1">
             Media &amp; Photography
           </span>
-          <h1 className="font-display text-3xl text-[#14352b]">Gallery Management</h1>
-          <p className="text-[#4a5750] text-sm mt-1">
+          <h1 className="font-display text-3xl text-[#111111]">Gallery Management</h1>
+          <p className="text-[#57534e] text-sm mt-1">
             Manage photos shown on the public gallery section.
           </p>
         </div>
       </div>
 
       <div className="mb-8 p-8 glass border-dashed border-2 border-[#ddd3c6] flex flex-col items-center justify-center text-center rounded-2xl">
-        <UploadCloud size={40} className="text-[#14352b] mb-4" />
-        <h3 className="text-[#14352b] font-display font-bold text-lg mb-1">
+        <UploadCloud size={40} className="text-[#111111] mb-4" />
+        <h3 className="text-[#111111] font-display font-bold text-lg mb-1">
           Upload New Image
         </h3>
-        <p className="text-sm text-[#4a5750] mb-4">
+        <p className="text-sm text-[#57534e] mb-4">
           Select an image to add it immediately to your public gallery.
         </p>
 
         <div className="mb-6 w-full max-w-xs text-left">
-          <label className="block text-xs font-bold uppercase tracking-wider text-[#14352b] mb-2">
+          <label className="block text-xs font-bold uppercase tracking-wider text-[#111111] mb-2">
             Assign Location (Optional)
           </label>
           <select
             value={selectedHouseId}
             onChange={(e) => setSelectedHouseId(e.target.value)}
-            className="w-full bg-[#f7f1ea] border border-[#ddd3c6] text-[#1b2420] font-medium text-sm rounded-xl px-4 py-2.5 outline-none focus:border-[#14352b]"
+            className="w-full bg-[#f7f1ea] border border-[#ddd3c6] text-[#1c1917] font-medium text-sm rounded-xl px-4 py-2.5 outline-none focus:border-[#111111]"
           >
             <option value="general">General Gallery</option>
             {houses.map((h) => (
@@ -139,8 +139,8 @@ export default function AdminGalleryPage() {
         <label
           className={`cursor-pointer inline-block px-8 py-3 rounded-full font-semibold text-sm ${
             uploading
-              ? "bg-[#f7f1ea] text-[#4a5750]"
-              : "bg-[#14352b] hover:bg-[#0e2820] text-white transition-colors shadow-sm"
+              ? "bg-[#f7f1ea] text-[#57534e]"
+              : "bg-[#111111] hover:bg-[#000000] text-white transition-colors shadow-sm"
           }`}
         >
           {uploading ? (
@@ -161,7 +161,7 @@ export default function AdminGalleryPage() {
       </div>
 
       {images.length === 0 ? (
-        <div className="glass p-10 text-center text-[#4a5750] rounded-2xl">
+        <div className="glass p-10 text-center text-[#57534e] rounded-2xl">
           No images in gallery yet. Upload above!
         </div>
       ) : (
@@ -178,12 +178,12 @@ export default function AdminGalleryPage() {
               />
 
               {img.house && (
-                <span className="absolute top-2 left-2 bg-[#0e2820]/90 px-2.5 py-1 rounded-full text-[0.65rem] font-bold text-white">
+                <span className="absolute top-2 left-2 bg-[#000000]/90 px-2.5 py-1 rounded-full text-[0.65rem] font-bold text-white">
                   {img.house.name}
                 </span>
               )}
 
-              <div className="absolute inset-0 bg-[#0e2820]/60 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-center">
+              <div className="absolute inset-0 bg-[#000000]/60 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-center">
                 <button
                   type="button"
                   onClick={() => handleDelete(img.id)}

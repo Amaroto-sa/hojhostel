@@ -21,7 +21,7 @@ export default async function ReceiptPage({ params }: { params: { id: string } }
   });
 
   if (!receipt) {
-    return <div className="p-10 text-center text-[#1b2420]">Receipt Not Found</div>;
+    return <div className="p-10 text-center text-[#1c1917]">Receipt Not Found</div>;
   }
 
   const contactEmailSetting = await prisma.setting.findUnique({ where: { key: "contact_email" } });
@@ -37,21 +37,21 @@ export default async function ReceiptPage({ params }: { params: { id: string } }
     receipt.resident?.email || receipt.booking?.residentEmail || receipt.user?.email || "N/A";
 
   return (
-    <div className="min-h-screen text-[#1b2420] flex justify-center py-6 print:py-0 print:bg-white">
+    <div className="min-h-screen text-[#1c1917] flex justify-center py-6 print:py-0 print:bg-white">
       <div className="w-full max-w-[800px] bg-white border border-[#ddd3c6] rounded-2xl p-10 shadow-lg print:shadow-none print:p-0 print:border-none">
         {/* Header */}
         <div className="flex justify-between items-start border-b-2 border-[#ddd3c6] pb-8 mb-8">
           <div>
-            <h1 className="text-3xl font-display font-bold text-[#14352b]">HOJ HOSTEL</h1>
-            <p className="text-[#4a5750] text-sm mt-1">House of Jesse, Ajah, Lagos</p>
-            <p className="text-[#4a5750] text-sm">{contactEmail}</p>
+            <h1 className="text-3xl font-display font-bold text-[#111111]">HOJ HOSTEL</h1>
+            <p className="text-[#57534e] text-sm mt-1">House of Jesse, Ajah, Lagos</p>
+            <p className="text-[#57534e] text-sm">{contactEmail}</p>
           </div>
           <div className="text-right">
-            <h2 className="text-3xl font-display font-bold text-[#a8803c] tracking-wider">
+            <h2 className="text-3xl font-display font-bold text-[#e0660f] tracking-wider">
               RECEIPT
             </h2>
-            <p className="font-mono text-[#14352b] font-bold mt-2">{receipt.receiptNumber}</p>
-            <p className="text-[#4a5750] text-sm mt-1">
+            <p className="font-mono text-[#111111] font-bold mt-2">{receipt.receiptNumber}</p>
+            <p className="text-[#57534e] text-sm mt-1">
               {new Date(receipt.createdAt).toDateString()}
             </p>
           </div>
@@ -60,21 +60,21 @@ export default async function ReceiptPage({ params }: { params: { id: string } }
         {/* Info Grid */}
         <div className="grid grid-cols-2 gap-10 mb-8 border-b-2 border-[#ddd3c6] pb-8">
           <div>
-            <h3 className="text-xs uppercase text-[#a8803c] font-bold tracking-wider mb-2">
+            <h3 className="text-xs uppercase text-[#e0660f] font-bold tracking-wider mb-2">
               Billed To
             </h3>
-            <p className="font-bold text-[#14352b] text-lg">{clientName}</p>
-            <p className="text-[#4a5750] text-sm">{clientEmail}</p>
+            <p className="font-bold text-[#111111] text-lg">{clientName}</p>
+            <p className="text-[#57534e] text-sm">{clientEmail}</p>
           </div>
           <div className="text-right">
-            <h3 className="text-xs uppercase text-[#a8803c] font-bold tracking-wider mb-2">
+            <h3 className="text-xs uppercase text-[#e0660f] font-bold tracking-wider mb-2">
               Payment Details
             </h3>
-            <p className="text-[#4a5750] text-sm">
-              <span className="font-semibold text-[#1b2420]">Status:</span> PAID ({receipt.type})
+            <p className="text-[#57534e] text-sm">
+              <span className="font-semibold text-[#1c1917]">Status:</span> PAID ({receipt.type})
             </p>
-            <p className="text-[#4a5750] text-sm">
-              <span className="font-semibold text-[#1b2420]">Accommodation:</span> {listingName}{" "}
+            <p className="text-[#57534e] text-sm">
+              <span className="font-semibold text-[#1c1917]">Accommodation:</span> {listingName}{" "}
               @ {houseName}
             </p>
           </div>
@@ -85,18 +85,18 @@ export default async function ReceiptPage({ params }: { params: { id: string } }
           <table className="w-full text-left">
             <thead>
               <tr className="border-b border-[#ddd3c6]">
-                <th className="py-3 text-xs uppercase text-[#14352b] font-bold tracking-wider">
+                <th className="py-3 text-xs uppercase text-[#111111] font-bold tracking-wider">
                   Description
                 </th>
-                <th className="py-3 text-xs uppercase text-[#14352b] font-bold tracking-wider text-right">
+                <th className="py-3 text-xs uppercase text-[#111111] font-bold tracking-wider text-right">
                   Amount
                 </th>
               </tr>
             </thead>
             <tbody>
               <tr className="border-b border-[#ddd3c6]/50">
-                <td className="py-4 text-[#1b2420] font-medium">{receipt.description}</td>
-                <td className="py-4 text-[#14352b] text-right font-bold">
+                <td className="py-4 text-[#1c1917] font-medium">{receipt.description}</td>
+                <td className="py-4 text-[#111111] text-right font-bold">
                   ₦{receipt.amount.toLocaleString()}
                 </td>
               </tr>
@@ -108,18 +108,18 @@ export default async function ReceiptPage({ params }: { params: { id: string } }
         <div className="flex justify-end mb-16">
           <div className="w-64">
             <div className="flex justify-between py-2 border-t border-[#ddd3c6]">
-              <span className="text-[#4a5750] font-medium">Subtotal</span>
-              <span className="text-[#1b2420] font-semibold">
+              <span className="text-[#57534e] font-medium">Subtotal</span>
+              <span className="text-[#1c1917] font-semibold">
                 ₦{receipt.amount.toLocaleString()}
               </span>
             </div>
             <div className="flex justify-between py-2 border-b border-[#ddd3c6]">
-              <span className="text-[#4a5750] font-medium">Tax</span>
-              <span className="text-[#1b2420]">₦0</span>
+              <span className="text-[#57534e] font-medium">Tax</span>
+              <span className="text-[#1c1917]">₦0</span>
             </div>
             <div className="flex justify-between py-4">
-              <span className="text-[#14352b] font-bold text-lg">Total Paid</span>
-              <span className="text-[#14352b] font-display font-bold text-xl">
+              <span className="text-[#111111] font-bold text-lg">Total Paid</span>
+              <span className="text-[#111111] font-display font-bold text-xl">
                 ₦{receipt.amount.toLocaleString()}
               </span>
             </div>
@@ -127,7 +127,7 @@ export default async function ReceiptPage({ params }: { params: { id: string } }
         </div>
 
         {/* Footer */}
-        <div className="text-center text-sm text-[#4a5750] border-t border-[#ddd3c6] pt-8 print:border-none">
+        <div className="text-center text-sm text-[#57534e] border-t border-[#ddd3c6] pt-8 print:border-none">
           <p>Thank you for choosing House of Jesse (HOJ Hostel).</p>
           <p>This is a system-generated receipt and requires no signature.</p>
         </div>
@@ -136,7 +136,7 @@ export default async function ReceiptPage({ params }: { params: { id: string } }
         <div className="mt-10 text-center print:hidden">
           <button
             id="print-receipt-btn"
-            className="px-8 py-3 bg-[#14352b] hover:bg-[#0e2820] transition-colors text-white font-semibold rounded-full"
+            className="px-8 py-3 bg-[#111111] hover:bg-[#000000] transition-colors text-white font-semibold rounded-full"
           >
             Print / Save as PDF
           </button>

@@ -64,20 +64,20 @@ export default function AdminUsersPage() {
   const filteredUsers = filter === "all" ? users : users.filter((u: any) => u.role === filter);
 
   const roleColors: Record<string, string> = {
-    CUSTOMER: "text-[#14352b] bg-[#f7f1ea] border border-[#ddd3c6]",
+    CUSTOMER: "text-[#111111] bg-[#f7f1ea] border border-[#ddd3c6]",
     ADMIN: "text-blue-800 bg-blue-50 border border-blue-300",
-    SUPER_ADMIN: "text-amber-900 bg-[#c9a15a]/25 border border-[#c9a15a]",
+    SUPER_ADMIN: "text-amber-900 bg-[#ff7a1a]/25 border border-[#ff7a1a]",
   };
 
   return (
     <div>
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 gap-4">
         <div>
-          <span className="inline-block text-xs font-bold uppercase tracking-widest text-[#a8803c] mb-1">
+          <span className="inline-block text-xs font-bold uppercase tracking-widest text-[#e0660f] mb-1">
             Accounts &amp; Permissions
           </span>
-          <h1 className="font-display text-3xl text-[#14352b]">Registered Users</h1>
-          <p className="text-[#4a5750] text-sm mt-1">
+          <h1 className="font-display text-3xl text-[#111111]">Registered Users</h1>
+          <p className="text-[#57534e] text-sm mt-1">
             View all user and resident accounts registered in the system.
           </p>
         </div>
@@ -87,8 +87,8 @@ export default function AdminUsersPage() {
             onClick={() => setFilter("all")}
             className={`px-5 py-2 rounded-full text-sm font-bold transition ${
               filter === "all"
-                ? "bg-[#14352b] text-white"
-                : "text-[#4a5750] hover:text-[#14352b]"
+                ? "bg-[#111111] text-white"
+                : "text-[#57534e] hover:text-[#111111]"
             }`}
           >
             All
@@ -98,8 +98,8 @@ export default function AdminUsersPage() {
             onClick={() => setFilter("CUSTOMER")}
             className={`px-5 py-2 rounded-full text-sm font-bold transition ${
               filter === "CUSTOMER"
-                ? "bg-[#14352b] text-white"
-                : "text-[#4a5750] hover:text-[#14352b]"
+                ? "bg-[#111111] text-white"
+                : "text-[#57534e] hover:text-[#111111]"
             }`}
           >
             Customers
@@ -109,8 +109,8 @@ export default function AdminUsersPage() {
             onClick={() => setFilter("ADMIN")}
             className={`px-5 py-2 rounded-full text-sm font-bold transition ${
               filter === "ADMIN"
-                ? "bg-[#14352b] text-white"
-                : "text-[#4a5750] hover:text-[#14352b]"
+                ? "bg-[#111111] text-white"
+                : "text-[#57534e] hover:text-[#111111]"
             }`}
           >
             Admins
@@ -120,7 +120,7 @@ export default function AdminUsersPage() {
 
       <div className="glass overflow-hidden rounded-2xl">
         <table className="w-full text-left border-collapse">
-          <thead className="bg-[#f7f1ea] text-[#14352b] border-b border-[#ddd3c6]">
+          <thead className="bg-[#f7f1ea] text-[#111111] border-b border-[#ddd3c6]">
             <tr>
               <th className="px-6 py-4 font-bold text-sm">Account</th>
               <th className="px-6 py-4 font-bold text-sm">Role</th>
@@ -132,13 +132,13 @@ export default function AdminUsersPage() {
           <tbody>
             {loading ? (
               <tr>
-                <td colSpan={5} className="py-10 text-center text-[#4a5750]">
+                <td colSpan={5} className="py-10 text-center text-[#57534e]">
                   Loading user accounts...
                 </td>
               </tr>
             ) : filteredUsers.length === 0 ? (
               <tr>
-                <td colSpan={5} className="py-10 text-center text-[#4a5750]">
+                <td colSpan={5} className="py-10 text-center text-[#57534e]">
                   No {filter !== "all" ? filter.toLowerCase() : ""} users found in the system.
                 </td>
               </tr>
@@ -151,10 +151,10 @@ export default function AdminUsersPage() {
                   <td className="px-6 py-4">
                     <div className="flex items-center gap-3">
                       <div className="w-10 h-10 rounded-full bg-[#f7f1ea] border border-[#ddd3c6] flex items-center justify-center">
-                        <UserCircle size={20} className="text-[#14352b]" />
+                        <UserCircle size={20} className="text-[#111111]" />
                       </div>
                       <div>
-                        <div className="font-semibold text-[#14352b] flex items-center gap-2">
+                        <div className="font-semibold text-[#111111] flex items-center gap-2">
                           {user.name || "Unnamed User"}
                           {user.emailVerified ? (
                             <span title="Email Verified">
@@ -166,7 +166,7 @@ export default function AdminUsersPage() {
                             </span>
                           )}
                         </div>
-                        <div className="text-xs text-[#4a5750]">{user.email}</div>
+                        <div className="text-xs text-[#57534e]">{user.email}</div>
                       </div>
                     </div>
                   </td>
@@ -179,10 +179,10 @@ export default function AdminUsersPage() {
                       {user.role}
                     </span>
                   </td>
-                  <td className="px-6 py-4 text-[#1b2420] font-semibold">
+                  <td className="px-6 py-4 text-[#1c1917] font-semibold">
                     {user._count?.bookings || 0}
                   </td>
-                  <td className="px-6 py-4 text-xs text-[#4a5750] flex items-center gap-1.5 whitespace-nowrap">
+                  <td className="px-6 py-4 text-xs text-[#57534e] flex items-center gap-1.5 whitespace-nowrap">
                     <Calendar size={12} />
                     {new Date(user.createdAt).toLocaleDateString()}
                   </td>
@@ -229,28 +229,28 @@ export default function AdminUsersPage() {
 
       {viewUser && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
-          <div className="bg-white border border-[#ddd3c6] rounded-2xl p-6 w-full max-w-md relative text-[#1b2420]">
+          <div className="bg-white border border-[#ddd3c6] rounded-2xl p-6 w-full max-w-md relative text-[#1c1917]">
             <button
               type="button"
               onClick={() => setViewUser(null)}
-              className="absolute top-4 right-4 p-2 text-[#4a5750] hover:text-[#14352b] transition"
+              className="absolute top-4 right-4 p-2 text-[#57534e] hover:text-[#111111] transition"
             >
               <X size={20} />
             </button>
             <div className="flex items-center gap-4 mb-6">
               <div className="w-14 h-14 rounded-full bg-[#f7f1ea] border border-[#ddd3c6] flex items-center justify-center">
-                <UserCircle size={30} className="text-[#14352b]" />
+                <UserCircle size={30} className="text-[#111111]" />
               </div>
               <div>
-                <h3 className="font-display font-bold text-xl text-[#14352b]">
+                <h3 className="font-display font-bold text-xl text-[#111111]">
                   {viewUser.name || "Unnamed User"}
                 </h3>
-                <p className="text-[#4a5750] text-sm">{viewUser.email}</p>
+                <p className="text-[#57534e] text-sm">{viewUser.email}</p>
               </div>
             </div>
             <div className="space-y-4">
               <div className="flex justify-between items-center py-3 border-b border-[#ddd3c6]">
-                <span className="text-[#4a5750] text-sm">Role</span>
+                <span className="text-[#57534e] text-sm">Role</span>
                 <span
                   className={`px-3 py-1 text-xs font-bold rounded-full ${
                     roleColors[viewUser.role] || roleColors.CUSTOMER
@@ -260,7 +260,7 @@ export default function AdminUsersPage() {
                 </span>
               </div>
               <div className="flex justify-between items-center py-3 border-b border-[#ddd3c6]">
-                <span className="text-[#4a5750] text-sm">Status</span>
+                <span className="text-[#57534e] text-sm">Status</span>
                 <span
                   className={`text-sm font-bold ${
                     viewUser.isSuspended ? "text-amber-700" : "text-emerald-700"
@@ -270,13 +270,13 @@ export default function AdminUsersPage() {
                 </span>
               </div>
               <div className="flex justify-between items-center py-3 border-b border-[#ddd3c6]">
-                <span className="text-[#4a5750] text-sm">Total Bookings Executed</span>
-                <span className="text-[#1b2420] text-sm font-bold">
+                <span className="text-[#57534e] text-sm">Total Bookings Executed</span>
+                <span className="text-[#1c1917] text-sm font-bold">
                   {viewUser._count?.bookings || 0}
                 </span>
               </div>
               <div className="flex justify-between items-center py-3 border-b border-[#ddd3c6]">
-                <span className="text-[#4a5750] text-sm">Email Verification</span>
+                <span className="text-[#57534e] text-sm">Email Verification</span>
                 <span
                   className={`flex items-center gap-1.5 text-sm font-bold ${
                     viewUser.emailVerified ? "text-emerald-700" : "text-amber-700"
@@ -294,8 +294,8 @@ export default function AdminUsersPage() {
                 </span>
               </div>
               <div className="flex justify-between items-center py-3">
-                <span className="text-[#4a5750] text-sm">Joined Platform</span>
-                <span className="text-[#1b2420] font-semibold text-sm">
+                <span className="text-[#57534e] text-sm">Joined Platform</span>
+                <span className="text-[#1c1917] font-semibold text-sm">
                   {new Date(viewUser.createdAt).toLocaleDateString()}
                 </span>
               </div>

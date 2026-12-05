@@ -95,8 +95,8 @@ export default function AdminSettingsPage() {
   if (loading) {
     return (
       <div>
-        <h1 className="font-display text-3xl text-[#14352b] mb-8">Settings</h1>
-        <div className="glass p-10 text-center text-[#4a5750]">Loading settings...</div>
+        <h1 className="font-display text-3xl text-[#111111] mb-8">Settings</h1>
+        <div className="glass p-10 text-center text-[#57534e]">Loading settings...</div>
       </div>
     );
   }
@@ -105,11 +105,11 @@ export default function AdminSettingsPage() {
     <div>
       <div className="flex flex-wrap justify-between items-center gap-4 mb-8">
         <div>
-          <span className="inline-block text-xs font-bold uppercase tracking-widest text-[#a8803c] mb-1">
+          <span className="inline-block text-xs font-bold uppercase tracking-widest text-[#e0660f] mb-1">
             Global Configuration
           </span>
-          <h1 className="font-display text-3xl text-[#14352b]">Site Settings</h1>
-          <p className="text-[#4a5750] text-sm mt-1">
+          <h1 className="font-display text-3xl text-[#111111]">Site Settings</h1>
+          <p className="text-[#57534e] text-sm mt-1">
             Manage hostel content, contact info, and site configuration.
           </p>
         </div>
@@ -117,7 +117,7 @@ export default function AdminSettingsPage() {
           type="button"
           onClick={handleSave}
           disabled={saving}
-          className="flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#14352b] hover:bg-[#0e2820] text-white font-semibold text-sm disabled:opacity-50 transition-colors"
+          className="flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#111111] hover:bg-[#000000] text-white font-semibold text-sm disabled:opacity-50 transition-colors"
         >
           <Save size={16} /> {saving ? "Saving..." : "Save All"}
         </button>
@@ -132,7 +132,7 @@ export default function AdminSettingsPage() {
       <div className="glass p-6 md:p-8 space-y-6">
         {defaultSettings.map((s) => (
           <div key={s.key}>
-            <label className="block text-xs font-bold uppercase tracking-wider text-[#14352b] mb-2">
+            <label className="block text-xs font-bold uppercase tracking-wider text-[#111111] mb-2">
               {s.label}
             </label>
             {s.key === "logo_url" || s.key === "hero_image_url" ? (
@@ -144,11 +144,11 @@ export default function AdminSettingsPage() {
                     className="w-[60px] h-[60px] object-cover rounded-xl border border-[#ddd3c6] bg-white p-1 shadow-sm"
                   />
                 ) : (
-                  <div className="w-[60px] h-[60px] rounded-xl border border-[#ddd3c6] bg-[#f7f1ea] flex items-center justify-center text-xs text-[#4a5750]">
+                  <div className="w-[60px] h-[60px] rounded-xl border border-[#ddd3c6] bg-[#f7f1ea] flex items-center justify-center text-xs text-[#57534e]">
                     None
                   </div>
                 )}
-                <label className="cursor-pointer px-5 py-2.5 rounded-full bg-[#f7f1ea] border border-[#ddd3c6] text-[#14352b] hover:bg-[#14352b] hover:text-white transition text-sm font-semibold flex items-center gap-2">
+                <label className="cursor-pointer px-5 py-2.5 rounded-full bg-[#f7f1ea] border border-[#ddd3c6] text-[#111111] hover:bg-[#111111] hover:text-white transition text-sm font-semibold flex items-center gap-2">
                   <UploadCloud size={16} /> Update Image
                   <input
                     type="file"
@@ -190,7 +190,7 @@ export default function AdminSettingsPage() {
                   setSettings({ ...settings, [s.key]: e.target.value })
                 }
                 rows={4}
-                className="w-full bg-[#f7f1ea] border border-[#ddd3c6] rounded-xl px-4 py-3 text-[#1b2420] font-medium focus:outline-none focus:border-[#14352b] transition-colors resize-none"
+                className="w-full bg-[#f7f1ea] border border-[#ddd3c6] rounded-xl px-4 py-3 text-[#1c1917] font-medium focus:outline-none focus:border-[#111111] transition-colors resize-none"
               />
             ) : s.type === "checkbox" ? (
               <div className="flex items-center gap-3">
@@ -203,16 +203,16 @@ export default function AdminSettingsPage() {
                       [s.key]: e.target.checked ? "true" : "false",
                     })
                   }
-                  className="w-5 h-5 rounded border-[#ddd3c6] accent-[#14352b]"
+                  className="w-5 h-5 rounded border-[#ddd3c6] accent-[#111111]"
                 />
-                <span className="text-sm text-[#1b2420] font-medium">Enabled</span>
+                <span className="text-sm text-[#1c1917] font-medium">Enabled</span>
               </div>
             ) : (
               <input
                 type="text"
                 value={settings[s.key] || ""}
                 onChange={(e) => setSettings({ ...settings, [s.key]: e.target.value })}
-                className="w-full bg-[#f7f1ea] border border-[#ddd3c6] rounded-xl px-4 py-3 text-[#1b2420] font-medium focus:outline-none focus:border-[#14352b] transition-colors"
+                className="w-full bg-[#f7f1ea] border border-[#ddd3c6] rounded-xl px-4 py-3 text-[#1c1917] font-medium focus:outline-none focus:border-[#111111] transition-colors"
               />
             )}
           </div>
@@ -221,30 +221,30 @@ export default function AdminSettingsPage() {
 
       {/* Default Info */}
       <div className="glass p-6 mt-6">
-        <h3 className="font-display text-lg mb-4 text-[#14352b]">Default Contact Info</h3>
+        <h3 className="font-display text-lg mb-4 text-[#111111]">Default Contact Info</h3>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
           <div className="p-4 rounded-xl bg-[#f7f1ea] border border-[#ddd3c6]">
-            <span className="text-[#4a5750] text-xs font-bold uppercase block mb-1">
+            <span className="text-[#57534e] text-xs font-bold uppercase block mb-1">
               Default WhatsApp
             </span>
-            <span className="text-[#1b2420] font-semibold">+234 814 541 6775</span>
+            <span className="text-[#1c1917] font-semibold">+234 814 541 6775</span>
           </div>
           <div className="p-4 rounded-xl bg-[#f7f1ea] border border-[#ddd3c6]">
-            <span className="text-[#4a5750] text-xs font-bold uppercase block mb-1">
+            <span className="text-[#57534e] text-xs font-bold uppercase block mb-1">
               Default Email
             </span>
-            <span className="text-[#1b2420] font-semibold">houseofjessehostel@gmail.com</span>
+            <span className="text-[#1c1917] font-semibold">houseofjessehostel@gmail.com</span>
           </div>
         </div>
       </div>
 
       <div className="glass p-6 mt-6">
-        <h3 className="font-display text-lg mb-4 text-[#14352b]">System Backups</h3>
+        <h3 className="font-display text-lg mb-4 text-[#111111]">System Backups</h3>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
           <div className="p-4 rounded-xl bg-[#f7f1ea] border border-[#ddd3c6] flex flex-col justify-between">
             <div>
-              <span className="text-[#14352b] block mb-1 font-bold">Full Database Backup</span>
-              <span className="text-[#4a5750] block text-xs mb-4">
+              <span className="text-[#111111] block mb-1 font-bold">Full Database Backup</span>
+              <span className="text-[#57534e] block text-xs mb-4">
                 Export all resident, booking, and history records.
               </span>
             </div>
@@ -252,14 +252,14 @@ export default function AdminSettingsPage() {
               <a
                 href="/api/backup/excel"
                 download
-                className="w-fit px-5 py-2.5 bg-[#14352b] text-white hover:bg-[#0e2820] transition font-semibold rounded-full flex items-center gap-2 text-xs"
+                className="w-fit px-5 py-2.5 bg-[#111111] text-white hover:bg-[#000000] transition font-semibold rounded-full flex items-center gap-2 text-xs"
               >
                 <Download size={15} /> Export to Excel (.csv)
               </a>
               <a
                 href="/api/backup"
                 download
-                className="w-fit text-xs px-5 py-2.5 bg-white text-[#14352b] hover:bg-[#ddd3c6]/40 transition font-semibold rounded-full flex items-center gap-2 border border-[#ddd3c6]"
+                className="w-fit text-xs px-5 py-2.5 bg-white text-[#111111] hover:bg-[#ddd3c6]/40 transition font-semibold rounded-full flex items-center gap-2 border border-[#ddd3c6]"
               >
                 Raw Data (.json)
               </a>

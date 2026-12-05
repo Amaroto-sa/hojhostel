@@ -110,7 +110,7 @@ async function main() {
   const defaultSettings = [
     { key: "hostel_intro", value: "House of Jesse Hostel isn't just a place to sleep — it's your comfortable, affordable, and conveniently located accommodation with flexible payment. Suitable for starters, NYSC members, students, young professionals, and travelers." },
     { key: "whatsapp_number", value: "+2348145416775" },
-    { key: "contact_email", value: "houseofjessehostel@gmail.com" },
+    { key: "contact_email", value: "info@hojhostel.com" },
     { key: "footer_text", value: "© House of Jesse / HOJ Hostel. Ajah, Lagos." },
     { key: "house_rules", value: "1. Keep common areas clean.\n2. No loud noise after 10 PM.\n3. Visitors must sign in at the front.\n4. No smoking inside the building.\n5. Report any maintenance issues promptly.\n6. Pay rent before the due date.\n7. Respect other residents' privacy and space." },
   ];

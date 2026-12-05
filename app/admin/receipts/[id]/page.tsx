@@ -25,7 +25,7 @@ export default async function ReceiptPage({ params }: { params: { id: string } }
   }
 
   const contactEmailSetting = await prisma.setting.findUnique({ where: { key: "contact_email" } });
-  const contactEmail = contactEmailSetting?.value || "houseofjessehostel@gmail.com";
+  const contactEmail = contactEmailSetting?.value || "info@hojhostel.com";
 
   const listingName =
     receipt.resident?.listing?.title || receipt.booking?.listing?.title || "N/A";

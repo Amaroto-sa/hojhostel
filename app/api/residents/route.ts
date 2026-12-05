@@ -4,6 +4,7 @@ import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { residentSchema } from "@/lib/validations";
 import { calculateDueDate } from "@/lib/due-date";
+import { syncListingOccupancy, syncRoomOccupancy } from "@/lib/occupancy";
 
 export async function GET() {
   try {
@@ -67,17 +68,8 @@ export async function POST(request: Request) {
       },
     });
 
-    await prisma.listing.update({
-      where: { id: data.listingId },
-      data: { occupied: { increment: 1 } },
-    });
-
-    if (data.roomId) {
-      await prisma.room.update({
-        where: { id: data.roomId },
-        data: { status: "OCCUPIED" },
-      });
-    }
+    await syncListingOccupancy(data.listingId);
+    await syncRoomOccupancy(data.roomId);
 
     return NextResponse.json(resident, { status: 201 });
   } catch (error) {

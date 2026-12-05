@@ -5,7 +5,7 @@ import { QrCode, Printer, Download, Copy, Check } from "lucide-react";
 import { generateQrMatrix } from "@/lib/qr";
 
 export default function AdminQrPage() {
-  const [origin, setOrigin] = useState("https://hojhostel.vercel.app");
+  const [origin, setOrigin] = useState("https://www.hojhostel.com");
   const [mode, setMode] = useState<"express" | "new" | "renew">("express");
   const [listings, setListings] = useState<any[]>([]);
   const [selectedListingId, setSelectedListingId] = useState("");

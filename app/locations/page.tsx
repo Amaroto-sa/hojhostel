@@ -6,7 +6,7 @@ export const dynamic = "force-dynamic";
 
 export const metadata = {
   title: "Our Locations | HOJ Hostel",
-  description: "Find House of Jesse Hostel locations in Olokonla and Olokonla Ajah, Lagos State.",
+  description: "Find House of Jesse Hostel locations in Olokonla and Ajah, Lagos State.",
 };
 
 export default async function LocationsPage() {
@@ -43,19 +43,33 @@ export default async function LocationsPage() {
           {
             id: "1",
             name: "HOJ 1: Golden Rays Estate",
-            location: "Olokonla, Ajah, Lagos",
+            location: "Golden Rays Estate, Olokonla, Ajah, Lagos",
             description:
               "Our primary, fully operational hostel location. Equipped with CCTV surveillance, steady electricity, backup generator, inverter/solar support, constant water supply, high-speed Wi-Fi, wardrobes, cleaning services, kitchen access, and parking space.",
-            images: [
-              "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=1200&q=80",
-            ],
+            images: [],
           },
           {
             id: "2",
             name: "HOJ 2: Greenland Estate",
-            location: "Olokonla Ajah, Lagos",
+            location: "Greenland Estate, Olokonla, Ajah, Lagos",
             description:
-              "Our second location in Greenland Estate. We are currently finalizing our premium setup to offer the highest level of comfort. Same trusted HOJ standards applied.",
+              "Fully launched and operational location in Greenland Estate offering shared bed spaces and private rooms to the trusted HOJ standard.",
+            images: [],
+          },
+          {
+            id: "3",
+            name: "HOJ 3: Golden Rays Estate",
+            location: "Golden Rays Estate, Olokonla-Ajah, Lagos",
+            description:
+              "New expansion property currently completing final interior setup.",
+            images: [],
+          },
+          {
+            id: "4",
+            name: "HOJ Garden",
+            location: "Jubril Estate, off DKK Bus Stop, Ajah, Lagos",
+            description:
+              "Upcoming Ajah location designed for quiet, comfortable, and convenient living.",
             images: [],
           },
         ];
@@ -63,14 +77,14 @@ export default async function LocationsPage() {
   return (
     <div className="mx-auto w-[min(1200px,100%-2rem)] py-14">
       <div className="mb-10">
-        <span className="inline-block text-xs font-bold uppercase tracking-widest text-[#a8803c] mb-2">
+        <span className="inline-block text-xs font-bold uppercase tracking-widest text-[#E04600] mb-2">
           Ajah Axis, Lagos
         </span>
-        <h1 className="font-display text-4xl md:text-5xl text-[#14352b] tracking-tight mb-3">
+        <h1 className="font-display text-4xl md:text-5xl text-[#111111] tracking-tight mb-3">
           Our Locations
         </h1>
-        <p className="text-[#4a5750] text-lg max-w-2xl">
-          House of Jesse operates across multiple well-located properties in the Olokonla, Ajah
+        <p className="text-[#57534e] text-lg max-w-2xl">
+          House of Jesse operates across multiple well-located properties in the Olokonla and Ajah
           axis of Lagos.
         </p>
       </div>
@@ -89,46 +103,46 @@ export default async function LocationsPage() {
                   className="h-[260px] bg-cover bg-center relative"
                   style={{ backgroundImage: `url('${displayPhotos[0]}')` }}
                 >
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#0e2820]/80 to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#0B0907]/80 to-transparent" />
                   <div className="absolute bottom-4 left-5 right-5">
-                    <span className="px-3.5 py-1 bg-[#c9a15a] text-[#0e2820] text-xs font-bold rounded-full shadow">
+                    <span className="px-3.5 py-1 bg-[#FF5A00] text-[#000000] text-xs font-bold rounded-full shadow">
                       Active Property
                     </span>
                   </div>
                 </div>
               ) : (
-                <div className="h-[260px] bg-[#14352b] text-white flex items-center justify-center relative border-b border-[#ddd3c6]">
+                <div className="h-[220px] bg-[#111111] text-white flex items-center justify-center relative border-b border-[#ddd3c6]">
                   <div className="text-center px-6">
-                    <div className="w-16 h-16 mx-auto rounded-2xl bg-[#c9a15a]/20 border border-[#c9a15a]/40 flex items-center justify-center text-2xl mb-3">
-                      🏗️
+                    <div className="w-14 h-14 mx-auto rounded-2xl bg-[#FF5A00]/20 border border-[#FF5A00]/40 flex items-center justify-center text-2xl mb-3">
+                      🏠
                     </div>
                     <p className="text-[#e9e2d6] text-sm font-medium">
-                      More pictures coming soon
+                      Photos coming soon
                     </p>
                   </div>
                 </div>
               )}
 
               <div className="p-7 flex-1 flex flex-col">
-                <div className="inline-flex items-center gap-1.5 text-xs font-bold text-[#14352b] bg-[#f7f1ea] border border-[#ddd3c6] px-3 py-1 rounded-full w-fit mb-3">
-                  <MapPin size={13} className="text-[#a8803c]" />
+                <div className="inline-flex items-center gap-1.5 text-xs font-bold text-[#111111] bg-[#f7f1ea] border border-[#ddd3c6] px-3 py-1 rounded-full w-fit mb-3">
+                  <MapPin size={13} className="text-[#E04600]" />
                   {house.location}
                 </div>
-                <h2 className="font-display text-2xl text-[#14352b] mb-2">{house.name}</h2>
-                <p className="text-[#4a5750] leading-relaxed mt-2 mb-6 flex-1">
+                <h2 className="font-display text-2xl text-[#111111] mb-2">{house.name}</h2>
+                <p className="text-[#57534e] leading-relaxed mt-2 mb-6 flex-1">
                   {house.description}
                 </p>
                 <div className="flex gap-3 mt-auto">
                   <Link
                     href="/availability"
-                    className="flex-1 text-center py-3 rounded-full bg-[#14352b] hover:bg-[#0e2820] text-white font-semibold text-sm transition-colors"
+                    className="flex-1 text-center py-3 rounded-full bg-[#111111] hover:bg-[#000000] text-white font-semibold text-sm transition-colors"
                   >
                     Check Availability
                   </Link>
                   <Link
                     href={house.whatsappLink || `https://wa.me/2348145416775`}
                     target="_blank"
-                    className="px-6 py-3 rounded-full bg-[#f7f1ea] border border-[#ddd3c6] text-[#14352b] hover:bg-[#14352b]/10 font-semibold text-sm transition-colors"
+                    className="px-6 py-3 rounded-full bg-[#f7f1ea] border border-[#ddd3c6] text-[#111111] hover:bg-[#111111]/10 font-semibold text-sm transition-colors"
                   >
                     WhatsApp
                   </Link>
@@ -141,7 +155,7 @@ export default async function LocationsPage() {
 
       {/* Amenities across all locations */}
       <div className="bg-white border border-[#ddd3c6] rounded-2xl p-8 md:p-10 shadow-sm">
-        <h2 className="font-display text-2xl text-[#14352b] mb-6">
+        <h2 className="font-display text-2xl text-[#111111] mb-6">
           Amenities Across All Locations
         </h2>
         <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
@@ -162,7 +176,7 @@ export default async function LocationsPage() {
               className="p-4 rounded-xl bg-[#f7f1ea] border border-[#ddd3c6] text-center transition hover:-translate-y-0.5"
             >
               <div className="text-2xl mb-2">{a.icon}</div>
-              <p className="text-sm text-[#1b2420] font-semibold">{a.label}</p>
+              <p className="text-sm text-[#1c1917] font-semibold">{a.label}</p>
             </div>
           ))}
         </div>

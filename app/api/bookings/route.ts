@@ -68,7 +68,7 @@ export async function POST(request: Request) {
 
     // Check if guest booking is enabled
     const authSetting = await prisma.setting.findUnique({ where: { key: "enable_guest_booking" } });
-    const isGuestAllowed = authSetting?.value === "true";
+    const isGuestAllowed = authSetting?.value !== "false";
 
     const body = await request.json();
     const validated = bookingSchema.safeParse(body);
@@ -94,6 +94,13 @@ export async function POST(request: Request) {
 
     if (!listing) {
       return NextResponse.json({ error: "Listing not found" }, { status: 404 });
+    }
+
+    if (listing.status === "MAINTENANCE") {
+      return NextResponse.json(
+        { error: "This accommodation is currently under maintenance." },
+        { status: 400 }
+      );
     }
 
     // Resolve prior resident/booking records for returning-guest autofill & ID reuse
@@ -140,14 +147,21 @@ export async function POST(request: Request) {
 
     const isReturningVerified = Boolean(priorBookingWithId?.idDocumentUrl || existingResident?.booking?.idDocumentUrl);
 
-    // Enforce capacity check on NEW bookings (for RENEWAL of an existing stay in the same listing, allow extending)
+    // Enforce LIVE capacity check on NEW bookings (for RENEWAL of an existing stay in the same listing, allow extending)
     const isExtendingSameListing =
       data.bookingType === "RENEWAL" &&
       existingResident &&
       existingResident.listingId === data.listingId &&
       (existingResident.status === "ACTIVE" || existingResident.status === "OVERDUE");
 
-    if (!isExtendingSameListing && (listing.status === "OCCUPIED" || listing.occupied >= listing.capacity)) {
+    const liveOccupiedCount = await prisma.resident.count({
+      where: {
+        listingId: data.listingId,
+        status: { in: ["ACTIVE", "OVERDUE"] },
+      },
+    });
+
+    if (!isExtendingSameListing && liveOccupiedCount >= listing.capacity) {
       return NextResponse.json({ error: "This accommodation is fully occupied" }, { status: 400 });
     }
 
@@ -225,18 +239,6 @@ export async function POST(request: Request) {
 
     const clientEmail = data.residentEmail || session?.user?.email || null;
     const bookingRef = booking.id.substring(booking.id.length - 8).toUpperCase();
-
-    if (clientEmail) {
-      const emailSetting = await prisma.setting.findUnique({ where: { key: "email_booking_received" } });
-      const customerEmailData = bookingSubmisionEmail(
-        data.residentName,
-        listing.house?.name || "HOJ Hostel",
-        emailSetting?.value || undefined,
-        bookingRef
-      );
-      await sendEmail({ to: clientEmail, ...customerEmailData, type: "booking_confirmation" });
-    }
-
     const isVerified = !!session?.user;
     const notificationDetails = {
       bookingRef,
@@ -262,12 +264,42 @@ export async function POST(request: Request) {
       isVerified,
     };
 
-    const adminEmailSetting = await prisma.setting.findUnique({ where: { key: "notification_email" } });
-    const notifyAdminEmail = adminEmailSetting?.value || process.env.ADMIN_EMAIL || "houseofjessehostel@gmail.com";
+    // 1. Send Admin notification email FIRST (independent of customer email)
+    try {
+      const adminEmailSetting = await prisma.setting.findUnique({ where: { key: "notification_email" } });
+      const notifyAdminEmail =
+        adminEmailSetting?.value?.trim() || process.env.ADMIN_EMAIL || "info@hojhostel.com";
 
-    const adminEmailOut = adminBookingNotificationEmail(notificationDetails);
-    await sendEmail({ to: notifyAdminEmail, ...adminEmailOut, type: "admin_notification" });
+      const adminEmailOut = adminBookingNotificationEmail(notificationDetails);
+      const adminSendRes = await sendEmail({
+        to: notifyAdminEmail,
+        ...adminEmailOut,
+        type: "admin_notification",
+      });
+      if (!adminSendRes.success) {
+        console.error("[Booking] Admin notification email failed:", adminSendRes.error);
+      }
+    } catch (adminErr) {
+      console.error("[Booking] Admin notification error:", adminErr);
+    }
 
+    // 2. Send Customer confirmation email
+    if (clientEmail) {
+      try {
+        const emailSetting = await prisma.setting.findUnique({ where: { key: "email_booking_received" } });
+        const customerEmailData = bookingSubmisionEmail(
+          data.residentName,
+          listing.house?.name || "HOJ Hostel",
+          emailSetting?.value || undefined,
+          bookingRef
+        );
+        await sendEmail({ to: clientEmail, ...customerEmailData, type: "booking_confirmation" });
+      } catch (clientErr) {
+        console.error("[Booking] Customer confirmation email error:", clientErr);
+      }
+    }
+
+    // 3. Send Telegram notification
     const telegramMsg = `
 <b>🚨 ${data.bookingType === "RENEWAL" ? "New Renewal Request" : "New Booking Request"}</b>
 <b>Resident:</b> ${data.residentName} (${isVerified ? "✅ account" : isReturningVerified ? "🔁 returning" : "🆕 guest"})
@@ -278,7 +310,7 @@ export async function POST(request: Request) {
 <b>Total:</b> ₦${pricing.finalAmount.toLocaleString()}${pricing.discountApplied > 0 ? ` (3% Loyalty -₦${pricing.discountApplied.toLocaleString()})` : ""}
 ${data.referralSource ? `<b>Source:</b> ${data.referralSource}\n` : ""}<b>Check-in:</b> ${new Date(data.checkInDate).toDateString()}
 
-<a href="${process.env.NEXTAUTH_URL || "https://hojhostel.vercel.app"}/admin/bookings">View in Admin Panel</a>
+<a href="${process.env.NEXTAUTH_URL || "https://www.hojhostel.com"}/admin/bookings">View in Admin Panel</a>
     `.trim();
 
     await sendTelegramNotification(telegramMsg);

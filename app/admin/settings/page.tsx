@@ -233,7 +233,7 @@ export default function AdminSettingsPage() {
             <span className="text-[#57534e] text-xs font-bold uppercase block mb-1">
               Default Email
             </span>
-            <span className="text-[#1c1917] font-semibold">houseofjessehostel@gmail.com</span>
+            <span className="text-[#1c1917] font-semibold">info@hojhostel.com</span>
           </div>
         </div>
       </div>

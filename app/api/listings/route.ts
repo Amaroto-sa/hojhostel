@@ -3,52 +3,45 @@ import { getServerSession } from "next-auth/next";
 import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { listingSchema } from "@/lib/validations";
+import { getActiveCounts, deriveListingStatus } from "@/lib/occupancy";
 
-export async function GET(request: Request) {
+export async function GET() {
   try {
     const session = await getServerSession(authOptions);
     const isAdmin = session?.user?.role === "ADMIN" || session?.user?.role === "SUPER_ADMIN";
 
-    const listings = await prisma.listing.findMany({
-      where: isAdmin ? undefined : { isPublished: true },
-      include: {
-        house: true,
-        rooms: { orderBy: { roomNumber: "asc" } },
-      },
-      orderBy: { createdAt: "desc" },
-    });
-
-    // SELF-HEALING: Auto-correct any mismatched occupancy data (stale data from glitches)
-    // We do this by checking actual ACTIVE/OVERDUE residents in the DB for each listing
-    const activeResidentsCount = await prisma.resident.groupBy({
-      by: ['listingId'],
-      where: {
-        status: { in: ["ACTIVE", "OVERDUE"] }
-      },
-      _count: { id: true }
-    });
-
-    const activeCountsMap = new Map(
-      activeResidentsCount.filter(r => r.listingId).map(r => [r.listingId as string, r._count.id])
-    );
+    const [listings, liveCounts] = await Promise.all([
+      prisma.listing.findMany({
+        where: isAdmin ? undefined : { isPublished: true },
+        include: {
+          house: true,
+          rooms: { orderBy: { roomNumber: "asc" } },
+        },
+        orderBy: { createdAt: "desc" },
+      }),
+      getActiveCounts(),
+    ]);
 
     for (const listing of listings) {
-      const realCount = activeCountsMap.get(listing.id) || 0;
-      const expectedStatus = realCount === 0 ? "AVAILABLE" : realCount < listing.capacity ? "LIMITED" : "OCCUPIED";
+      const realCount = liveCounts.byListing.get(listing.id) || 0;
+      const expectedStatus =
+        listing.status === "MAINTENANCE"
+          ? "MAINTENANCE"
+          : deriveListingStatus(realCount, listing.capacity);
 
       if (listing.occupied !== realCount || listing.status !== expectedStatus) {
-        // Fix stale occupancy and status
         await prisma.listing.update({
           where: { id: listing.id },
-          data: { occupied: realCount, status: expectedStatus }
+          data: { occupied: realCount, status: expectedStatus },
         });
 
         listing.occupied = realCount;
         listing.status = expectedStatus;
       }
     }
+
     return NextResponse.json(listings);
-  } catch (error) {
+  } catch {
     return NextResponse.json({ error: "Internal server error" }, { status: 500 });
   }
 }

@@ -156,7 +156,7 @@ export function adminBookingNotificationEmail(details: any) {
         ` : ''}
 
         <div style="text-align:center;">
-          <a href="${process.env.NEXTAUTH_URL || 'https://hojhostel.vercel.app'}/admin/bookings" style="background:#111;color:#fff;font-weight:bold;padding:14px 32px;border-radius:30px;text-decoration:none;display:inline-block;font-size:14px;">Review in Admin Panel</a>
+          <a href="${process.env.NEXTAUTH_URL || 'https://www.hojhostel.com'}/admin/bookings" style="background:#111;color:#fff;font-weight:bold;padding:14px 32px;border-radius:30px;text-decoration:none;display:inline-block;font-size:14px;">Review in Admin Panel</a>
         </div>
         
         <p style="color:#999;font-size:12px;text-align:center;margin-top:24px;">This is an automated operational alert for HOJ Hostel Admin.</p>

@@ -74,7 +74,7 @@ export default function RegisterPage() {
   if (status === "loading") {
     return (
       <div className="min-h-[60vh] flex items-center justify-center">
-        <Loader2 className="animate-spin text-[#14352b]" size={40} />
+        <Loader2 className="animate-spin text-[#FF5A00]" size={40} />
       </div>
     );
   }
@@ -83,15 +83,15 @@ export default function RegisterPage() {
     <div className="min-h-[80vh] flex items-center justify-center px-4 py-12 relative">
       <Link
         href="/"
-        className="absolute top-6 left-6 text-[#14352b] hover:text-[#a8803c] transition-colors flex items-center gap-2 text-sm font-semibold group"
+        className="absolute top-6 left-6 text-[#111111] hover:text-[#E04600] transition-colors flex items-center gap-2 text-sm font-semibold group"
       >
         <ArrowLeft size={16} className="group-hover:-translate-x-1 transition-transform" />
         Back to Home
       </Link>
 
       <div className="bg-white border border-[#ddd3c6] rounded-2xl p-8 md:p-10 w-full max-w-md shadow-sm">
-        <h1 className="font-display text-3xl text-[#14352b] mb-2 text-center">Create Account</h1>
-        <p className="text-[#4a5750] text-center mb-8 text-sm">
+        <h1 className="font-display text-3xl text-[#111111] mb-2 text-center">Create Account</h1>
+        <p className="text-[#57534e] text-center mb-8 text-sm">
           Join HOJ Hostel to book and manage your stay
         </p>
 
@@ -103,46 +103,46 @@ export default function RegisterPage() {
 
         <form onSubmit={handleSubmit} className="flex flex-col gap-4">
           <div>
-            <label className="block text-xs font-bold uppercase tracking-wider text-[#14352b] mb-1.5">
+            <label className="block text-xs font-bold uppercase tracking-wider text-[#111111] mb-1.5">
               Full Name
             </label>
             <input
               type="text"
               value={form.name}
               onChange={(e) => setForm({ ...form, name: e.target.value })}
-              className="w-full bg-[#f7f1ea] border border-[#ddd3c6] rounded-xl px-4 py-3 text-[#1b2420] font-medium focus:outline-none focus:border-[#14352b]"
+              className="w-full bg-[#f7f1ea] border border-[#ddd3c6] rounded-xl px-4 py-3 text-[#1c1917] font-medium focus:outline-none focus:border-[#111111]"
               placeholder="John Doe"
               required
             />
           </div>
           <div>
-            <label className="block text-xs font-bold uppercase tracking-wider text-[#14352b] mb-1.5">
+            <label className="block text-xs font-bold uppercase tracking-wider text-[#111111] mb-1.5">
               Email Address
             </label>
             <input
               type="email"
               value={form.email}
               onChange={(e) => setForm({ ...form, email: e.target.value })}
-              className="w-full bg-[#f7f1ea] border border-[#ddd3c6] rounded-xl px-4 py-3 text-[#1b2420] font-medium focus:outline-none focus:border-[#14352b]"
+              className="w-full bg-[#f7f1ea] border border-[#ddd3c6] rounded-xl px-4 py-3 text-[#1c1917] font-medium focus:outline-none focus:border-[#111111]"
               placeholder="john@example.com"
               required
             />
           </div>
           <div>
-            <label className="block text-xs font-bold uppercase tracking-wider text-[#14352b] mb-1.5">
+            <label className="block text-xs font-bold uppercase tracking-wider text-[#111111] mb-1.5">
               Phone Number (Optional)
             </label>
             <input
               type="tel"
               value={form.phone}
               onChange={(e) => setForm({ ...form, phone: e.target.value })}
-              className="w-full bg-[#f7f1ea] border border-[#ddd3c6] rounded-xl px-4 py-3 text-[#1b2420] font-medium focus:outline-none focus:border-[#14352b]"
+              className="w-full bg-[#f7f1ea] border border-[#ddd3c6] rounded-xl px-4 py-3 text-[#1c1917] font-medium focus:outline-none focus:border-[#111111]"
               placeholder="+234..."
             />
           </div>
 
           <div>
-            <label className="block text-xs font-bold uppercase tracking-wider text-[#14352b] mb-1.5">
+            <label className="block text-xs font-bold uppercase tracking-wider text-[#111111] mb-1.5">
               Password
             </label>
             <div className="relative">
@@ -150,14 +150,14 @@ export default function RegisterPage() {
                 type={showPassword ? "text" : "password"}
                 value={form.password}
                 onChange={(e) => setForm({ ...form, password: e.target.value })}
-                className="w-full bg-[#f7f1ea] border border-[#ddd3c6] rounded-xl px-4 py-3 text-[#1b2420] font-medium focus:outline-none focus:border-[#14352b] pr-12"
+                className="w-full bg-[#f7f1ea] border border-[#ddd3c6] rounded-xl px-4 py-3 text-[#1c1917] font-medium focus:outline-none focus:border-[#111111] pr-12"
                 placeholder="••••••••"
                 required
                 minLength={6}
               />
               <button
                 type="button"
-                className="absolute right-4 top-1/2 -translate-y-1/2 text-[#4a5750] hover:text-[#14352b] transition-colors"
+                className="absolute right-4 top-1/2 -translate-y-1/2 text-[#57534e] hover:text-[#111111] transition-colors"
                 onClick={() => setShowPassword(!showPassword)}
               >
                 {showPassword ? <EyeOff size={20} /> : <Eye size={20} />}
@@ -166,14 +166,14 @@ export default function RegisterPage() {
           </div>
 
           <div>
-            <label className="block text-xs font-bold uppercase tracking-wider text-[#14352b] mb-1.5">
+            <label className="block text-xs font-bold uppercase tracking-wider text-[#111111] mb-1.5">
               Confirm Password
             </label>
             <input
               type={showPassword ? "text" : "password"}
               value={form.confirmPassword}
               onChange={(e) => setForm({ ...form, confirmPassword: e.target.value })}
-              className="w-full bg-[#f7f1ea] border border-[#ddd3c6] rounded-xl px-4 py-3 text-[#1b2420] font-medium focus:outline-none focus:border-[#14352b]"
+              className="w-full bg-[#f7f1ea] border border-[#ddd3c6] rounded-xl px-4 py-3 text-[#1c1917] font-medium focus:outline-none focus:border-[#111111]"
               placeholder="••••••••"
               required
             />
@@ -184,19 +184,19 @@ export default function RegisterPage() {
               type="checkbox"
               checked={agreed}
               onChange={(e) => setAgreed(e.target.checked)}
-              className="mt-0.5 h-4 w-4 rounded border-[#ddd3c6] accent-[#14352b]"
+              className="mt-0.5 h-4 w-4 rounded border-[#ddd3c6] accent-[#111111]"
             />
-            <span className="text-xs text-[#4a5750] leading-normal">
+            <span className="text-xs text-[#57534e] leading-normal">
               I agree to the{" "}
-              <span className="text-[#14352b] font-semibold">Terms &amp; Conditions</span> and{" "}
-              <span className="text-[#14352b] font-semibold">House Rules</span>.
+              <span className="text-[#111111] font-semibold">Terms &amp; Conditions</span> and{" "}
+              <span className="text-[#111111] font-semibold">House Rules</span>.
             </span>
           </label>
 
           <button
             type="submit"
             disabled={loading}
-            className="w-full bg-[#14352b] hover:bg-[#0e2820] text-white font-semibold py-3.5 rounded-full shadow-sm transition-colors mt-2 disabled:opacity-70 flex items-center justify-center gap-2"
+            className="w-full bg-[#111111] hover:bg-[#000000] text-white font-semibold py-3.5 rounded-full shadow-sm transition-colors mt-2 disabled:opacity-70 flex items-center justify-center gap-2"
           >
             {loading ? (
               <>
@@ -209,9 +209,9 @@ export default function RegisterPage() {
           </button>
         </form>
 
-        <div className="mt-8 text-center text-sm text-[#4a5750]">
+        <div className="mt-8 text-center text-sm text-[#57534e]">
           Already have an account?{" "}
-          <Link href="/login" className="text-[#14352b] hover:underline font-bold">
+          <Link href="/login" className="text-[#E04600] hover:underline font-bold">
             Sign in
           </Link>
         </div>

@@ -84,13 +84,13 @@ export default async function PricingPage() {
   return (
     <div className="mx-auto w-[min(1200px,100%-2rem)] py-14">
       <div className="text-center mb-12">
-        <span className="inline-block text-xs font-bold uppercase tracking-widest text-[#a8803c] mb-2">
+        <span className="inline-block text-xs font-bold uppercase tracking-widest text-[#E04600] mb-2">
           Honest Rates · All Amenities Included
         </span>
-        <h1 className="font-display text-4xl md:text-5xl text-[#14352b] tracking-tight mb-3">
+        <h1 className="font-display text-4xl md:text-5xl text-[#111111] tracking-tight mb-3">
           Simple, Transparent Pricing
         </h1>
-        <p className="text-[#4a5750] text-lg max-w-2xl mx-auto">
+        <p className="text-[#57534e] text-lg max-w-2xl mx-auto">
           Affordable accommodation options across our Ajah locations. All prices include power,
           water, Wi-Fi, cleaning, and security.
         </p>
@@ -102,28 +102,28 @@ export default async function PricingPage() {
             key={plan.id || plan.title}
             className={`bg-white rounded-2xl p-7 relative overflow-hidden transition-transform hover:-translate-y-1 flex flex-col shadow-sm border ${
               plan.isFeatured
-                ? "border-[#c9a15a] ring-2 ring-[#c9a15a]/40"
+                ? "border-[#FF5A00] ring-2 ring-[#FF5A00]/40"
                 : "border-[#ddd3c6]"
             }`}
           >
             {plan.isFeatured && (
-              <div className="absolute top-0 right-0 bg-[#c9a15a] text-[#0e2820] text-xs font-bold px-4 py-1.5 rounded-bl-2xl">
+              <div className="absolute top-0 right-0 bg-[#FF5A00] text-[#000000] text-xs font-bold px-4 py-1.5 rounded-bl-2xl">
                 Premium
               </div>
             )}
-            <h3 className="font-display text-xl text-[#14352b] font-semibold mb-1">
+            <h3 className="font-display text-xl text-[#111111] font-semibold mb-1">
               {plan.title}
             </h3>
             {plan.house && (
-              <p className="text-xs text-[#4a5750] font-medium mb-3">
+              <p className="text-xs text-[#57534e] font-medium mb-3">
                 {plan.house.name} — {plan.house.location}
               </p>
             )}
             <div className="flex items-baseline gap-1 mb-6 pt-2">
-              <span className="text-[#14352b] text-3xl font-bold">
+              <span className="text-[#111111] text-3xl font-bold">
                 ₦{plan.price.toLocaleString()}
               </span>
-              <span className="text-[#4a5750] text-sm font-medium">/ week</span>
+              <span className="text-[#57534e] text-sm font-medium">/ week</span>
             </div>
 
             <ul className="space-y-3 mb-8 flex-1">
@@ -133,8 +133,8 @@ export default async function PricingPage() {
               )
                 .slice(0, 6)
                 .map((f: string) => (
-                  <li key={f} className="text-sm text-[#1b2420] flex items-start gap-2.5">
-                    <CheckCircle2 size={16} className="text-[#14352b] mt-0.5 shrink-0" />
+                  <li key={f} className="text-sm text-[#1c1917] flex items-start gap-2.5">
+                    <CheckCircle2 size={16} className="text-[#E04600] mt-0.5 shrink-0" />
                     <span>{f}</span>
                   </li>
                 ))}
@@ -144,8 +144,8 @@ export default async function PricingPage() {
               href={plan.id ? `/book?listingId=${plan.id}` : "/book"}
               className={`block text-center w-full py-3 rounded-full font-semibold text-sm transition mt-auto ${
                 plan.isFeatured
-                  ? "bg-[#c9a15a] hover:bg-[#d6b06c] text-[#0e2820] font-bold shadow-sm"
-                  : "bg-[#14352b] hover:bg-[#0e2820] text-white"
+                  ? "bg-[#FF5A00] hover:bg-[#FFB400] text-[#000000] font-bold shadow-sm"
+                  : "bg-[#111111] hover:bg-[#000000] text-white"
               }`}
             >
               Book Now
@@ -155,9 +155,9 @@ export default async function PricingPage() {
       </div>
 
       {/* Loyalty Discount Banner */}
-      <div className="bg-[#14352b] text-white rounded-2xl p-6 md:p-8 mb-12 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 shadow-md">
+      <div className="bg-[#111111] text-white rounded-2xl p-6 md:p-8 mb-12 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 shadow-md">
         <div className="flex items-start gap-3.5">
-          <div className="w-11 h-11 rounded-xl bg-[#c9a15a]/20 border border-[#c9a15a]/40 flex items-center justify-center text-[#c9a15a] shrink-0">
+          <div className="w-11 h-11 rounded-xl bg-[#FF5A00]/20 border border-[#FF5A00]/40 flex items-center justify-center text-[#FF5A00] shrink-0">
             <Award size={22} />
           </div>
           <div>
@@ -172,7 +172,7 @@ export default async function PricingPage() {
         </div>
         <Link
           href="/book?mode=renew"
-          className="px-6 py-3 rounded-full bg-[#c9a15a] hover:bg-[#d6b06c] text-[#0e2820] font-bold text-sm shrink-0 transition-colors"
+          className="px-6 py-3 rounded-full bg-[#FF5A00] hover:bg-[#FFB400] text-[#000000] font-bold text-sm shrink-0 transition-colors"
         >
           Extend / Renew Stay
         </Link>
@@ -180,25 +180,25 @@ export default async function PricingPage() {
 
       {/* Stay Duration Info */}
       <div className="bg-white border border-[#ddd3c6] rounded-2xl p-8 md:p-10 shadow-sm">
-        <h2 className="font-display text-2xl text-[#14352b] mb-6">Flexible Stay Durations</h2>
+        <h2 className="font-display text-2xl text-[#111111] mb-6">Flexible Stay Durations</h2>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           <div className="p-6 rounded-2xl bg-[#f7f1ea] border border-[#ddd3c6]">
-            <h3 className="font-display font-semibold text-lg text-[#14352b] mb-2">Daily</h3>
-            <p className="text-sm text-[#4a5750] leading-relaxed">
+            <h3 className="font-display font-semibold text-lg text-[#111111] mb-2">Daily</h3>
+            <p className="text-sm text-[#57534e] leading-relaxed">
               Perfect for visitors, travelers, and short stopovers who need quick, comfortable
               accommodation.
             </p>
           </div>
           <div className="p-6 rounded-2xl bg-[#f7f1ea] border border-[#ddd3c6]">
-            <h3 className="font-display font-semibold text-lg text-[#14352b] mb-2">Weekly</h3>
-            <p className="text-sm text-[#4a5750] leading-relaxed">
+            <h3 className="font-display font-semibold text-lg text-[#111111] mb-2">Weekly</h3>
+            <p className="text-sm text-[#57534e] leading-relaxed">
               Great for trainees, temporary assignments, and guests staying for several days with
               flexible schedules.
             </p>
           </div>
           <div className="p-6 rounded-2xl bg-[#f7f1ea] border border-[#ddd3c6]">
-            <h3 className="font-display font-semibold text-lg text-[#14352b] mb-2">Monthly</h3>
-            <p className="text-sm text-[#4a5750] leading-relaxed">
+            <h3 className="font-display font-semibold text-lg text-[#111111] mb-2">Monthly</h3>
+            <p className="text-sm text-[#57534e] leading-relaxed">
               Ideal for students, NYSC members, young professionals, and long-term guests seeking
               affordable stability.
             </p>

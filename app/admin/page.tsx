@@ -22,7 +22,7 @@ export default async function AdminDashboardOverview() {
   let referralBreakdown: { source: string; count: number }[] = [];
 
   try {
-    totalListings = await prisma.listing.count();
+    totalListings = await prisma.listing.count({ where: { isPublished: true } });
     activeBookings = await prisma.booking.count({
       where: { status: "APPROVED" },
     });
@@ -33,9 +33,12 @@ export default async function AdminDashboardOverview() {
       where: { status: "ACTIVE" },
     });
 
-    // Occupied / Vacant are derived live from active residents vs. listing capacity.
+    // Occupied / Vacant are derived live from active residents vs. published, active listing capacity.
     const [capacityRows, liveCounts] = await Promise.all([
-      prisma.listing.findMany({ select: { id: true, capacity: true } }),
+      prisma.listing.findMany({
+        where: { isPublished: true, status: { not: "MAINTENANCE" } },
+        select: { id: true, capacity: true },
+      }),
       getActiveCounts(),
     ]);
     const totalCapacity = capacityRows.reduce((sum, l) => sum + l.capacity, 0);

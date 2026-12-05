@@ -35,7 +35,7 @@ export default function Footer() {
   if (pathname?.startsWith("/admin")) return null;
 
   const whatsappDigits = (settings.whatsapp_number || "2348145416775").replace(/\D/g, "");
-  const contactEmail = settings.contact_email || "houseofjessehostel@gmail.com";
+  const contactEmail = settings.contact_email || "info@hojhostel.com";
 
   return (
     <>

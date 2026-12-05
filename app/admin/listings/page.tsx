@@ -121,7 +121,15 @@ export default function AdminListingsPage() {
 
   async function handleDelete(id: string) {
     if (!confirm("Are you sure you want to delete this listing?")) return;
-    await fetch(`/api/listings/${id}`, { method: "DELETE" });
+    const res = await fetch(`/api/listings/${id}`, { method: "DELETE" });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      alert(data.error || "Failed to delete listing.");
+      return;
+    }
+    if (data.hidden) {
+      alert(data.message || "Listing has history and was hidden from public view.");
+    }
     fetchData();
   }
 
@@ -196,17 +204,17 @@ export default function AdminListingsPage() {
       body: JSON.stringify(
         roomForm.mode === "bulk"
           ? {
-              listingId: roomForm.listingId,
-              prefix: roomForm.prefix,
-              startNumber: Number(roomForm.startNumber) || 1,
-              bulkCount: Number(roomForm.bulkCount) || 1,
-              label: roomForm.label,
-            }
+            listingId: roomForm.listingId,
+            prefix: roomForm.prefix,
+            startNumber: Number(roomForm.startNumber) || 1,
+            bulkCount: Number(roomForm.bulkCount) || 1,
+            label: roomForm.label,
+          }
           : {
-              listingId: roomForm.listingId,
-              roomNumber: roomForm.roomNumber,
-              label: roomForm.label,
-            }
+            listingId: roomForm.listingId,
+            roomNumber: roomForm.roomNumber,
+            label: roomForm.label,
+          }
       ),
     });
     if (!res.ok) {
@@ -285,33 +293,30 @@ export default function AdminListingsPage() {
           <button
             type="button"
             onClick={() => setActiveTab("houses")}
-            className={`px-4 py-2 rounded-full text-sm font-bold transition ${
-              activeTab === "houses"
-                ? "bg-[#111111] text-white"
-                : "text-[#57534e] hover:text-[#111111]"
-            }`}
+            className={`px-4 py-2 rounded-full text-sm font-bold transition ${activeTab === "houses"
+              ? "bg-[#111111] text-white"
+              : "text-[#57534e] hover:text-[#111111]"
+              }`}
           >
             Houses
           </button>
           <button
             type="button"
             onClick={() => setActiveTab("listings")}
-            className={`px-4 py-2 rounded-full text-sm font-bold transition ${
-              activeTab === "listings"
-                ? "bg-[#111111] text-white"
-                : "text-[#57534e] hover:text-[#111111]"
-            }`}
+            className={`px-4 py-2 rounded-full text-sm font-bold transition ${activeTab === "listings"
+              ? "bg-[#111111] text-white"
+              : "text-[#57534e] hover:text-[#111111]"
+              }`}
           >
             Listings
           </button>
           <button
             type="button"
             onClick={() => setActiveTab("rooms")}
-            className={`px-4 py-2 rounded-full text-sm font-bold transition flex items-center gap-1.5 ${
-              activeTab === "rooms"
-                ? "bg-[#111111] text-white"
-                : "text-[#57534e] hover:text-[#111111]"
-            }`}
+            className={`px-4 py-2 rounded-full text-sm font-bold transition flex items-center gap-1.5 ${activeTab === "rooms"
+              ? "bg-[#111111] text-white"
+              : "text-[#57534e] hover:text-[#111111]"
+              }`}
           >
             <DoorOpen size={15} /> Room Map ({rooms.length})
           </button>
@@ -339,8 +344,8 @@ export default function AdminListingsPage() {
           {activeTab === "listings"
             ? "New Listing"
             : activeTab === "houses"
-            ? "New House"
-            : "Add / Label Rooms"}
+              ? "New House"
+              : "Add / Label Rooms"}
         </button>
       </div>
 
@@ -660,9 +665,8 @@ export default function AdminListingsPage() {
                     </td>
                     <td className="py-4 px-5">
                       <span
-                        className={`px-2.5 py-1 rounded-full text-xs font-bold ${
-                          statusColors[l.status] || ""
-                        }`}
+                        className={`px-2.5 py-1 rounded-full text-xs font-bold ${statusColors[l.status] || ""
+                          }`}
                       >
                         {l.status}
                       </span>
@@ -768,22 +772,20 @@ export default function AdminListingsPage() {
                     <button
                       type="button"
                       onClick={() => setRoomForm({ ...roomForm, mode: "bulk" })}
-                      className={`py-2.5 rounded-xl border text-xs font-bold ${
-                        roomForm.mode === "bulk"
-                          ? "bg-[#111111] border-[#111111] text-white"
-                          : "bg-[#f7f1ea] border-[#ddd3c6] text-[#1c1917]"
-                      }`}
+                      className={`py-2.5 rounded-xl border text-xs font-bold ${roomForm.mode === "bulk"
+                        ? "bg-[#111111] border-[#111111] text-white"
+                        : "bg-[#f7f1ea] border-[#ddd3c6] text-[#1c1917]"
+                        }`}
                     >
                       Bulk Generate (e.g. Room 1–7)
                     </button>
                     <button
                       type="button"
                       onClick={() => setRoomForm({ ...roomForm, mode: "single" })}
-                      className={`py-2.5 rounded-xl border text-xs font-bold ${
-                        roomForm.mode === "single"
-                          ? "bg-[#111111] border-[#111111] text-white"
-                          : "bg-[#f7f1ea] border-[#ddd3c6] text-[#1c1917]"
-                      }`}
+                      className={`py-2.5 rounded-xl border text-xs font-bold ${roomForm.mode === "single"
+                        ? "bg-[#111111] border-[#111111] text-white"
+                        : "bg-[#f7f1ea] border-[#ddd3c6] text-[#1c1917]"
+                        }`}
                     >
                       Single Room Label
                     </button>
@@ -924,8 +926,8 @@ export default function AdminListingsPage() {
                       const cardStyle = isMaint
                         ? "bg-gray-100 border-gray-300 text-gray-800"
                         : isOccupied
-                        ? "bg-green-100 border-green-400 text-green-950"
-                        : "bg-red-100 border-red-400 text-red-950";
+                          ? "bg-green-100 border-green-400 text-green-950"
+                          : "bg-red-100 border-red-400 text-red-950";
 
                       return (
                         <div
@@ -986,13 +988,12 @@ export default function AdminListingsPage() {
                                   )}
                                 </div>
                                 <span
-                                  className={`text-[10px] font-black uppercase px-2 py-0.5 rounded-full ${
-                                    isMaint
-                                      ? "bg-gray-600 text-white"
-                                      : isOccupied
+                                  className={`text-[10px] font-black uppercase px-2 py-0.5 rounded-full ${isMaint
+                                    ? "bg-gray-600 text-white"
+                                    : isOccupied
                                       ? "bg-green-700 text-white"
                                       : "bg-red-700 text-white"
-                                  }`}
+                                    }`}
                                 >
                                   {isMaint ? "MAINT" : isOccupied ? "OCCUPIED" : "VACANT"}
                                 </span>

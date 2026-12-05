@@ -3,8 +3,8 @@ import { getServerSession } from "next-auth/next";
 import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { z } from "zod";
+import { deriveListingStatus } from "@/lib/occupancy";
 
-// Partial schema for safe PATCH — only known listing fields are accepted
 const patchListingSchema = z.object({
   title: z.string().min(2).optional(),
   type: z.enum(["BED_SPACE", "SINGLE_ROOM", "PREMIUM_SINGLE_ROOM", "APARTMENT"]).optional(),
@@ -33,7 +33,7 @@ export async function GET(
     }
 
     return NextResponse.json(listing);
-  } catch (error) {
+  } catch {
     return NextResponse.json({ error: "Internal server error" }, { status: 500 });
   }
 }
@@ -63,18 +63,24 @@ export async function PATCH(
       return NextResponse.json({ error: "Listing not found" }, { status: 404 });
     }
 
-    // Auto-calculate new status if capacity is updated
-    let newStatus = validated.data.status || currentListing.status;
-    if (validated.data.capacity !== undefined) {
-      const occ = currentListing.occupied;
-      const cap = validated.data.capacity;
-      newStatus = occ === 0 ? "AVAILABLE" : occ < cap ? "LIMITED" : "OCCUPIED";
+    const activeCount = await prisma.resident.count({
+      where: {
+        listingId: params.id,
+        status: { in: ["ACTIVE", "OVERDUE"] },
+      },
+    });
+
+    const requestedStatus = validated.data.status;
+    let newStatus = requestedStatus || currentListing.status;
+    if (validated.data.capacity !== undefined && newStatus !== "MAINTENANCE") {
+      newStatus = deriveListingStatus(activeCount, validated.data.capacity);
     }
 
     const listing = await prisma.listing.update({
       where: { id: params.id },
       data: {
         ...validated.data,
+        occupied: activeCount,
         status: newStatus,
       },
     });
@@ -96,9 +102,26 @@ export async function DELETE(
       return NextResponse.json({ error: "Unauthorized" }, { status: 403 });
     }
 
+    const [bookingCount, residentCount] = await Promise.all([
+      prisma.booking.count({ where: { listingId: params.id } }),
+      prisma.resident.count({ where: { listingId: params.id } }),
+    ]);
+
+    if (bookingCount > 0 || residentCount > 0) {
+      await prisma.listing.update({
+        where: { id: params.id },
+        data: { isPublished: false },
+      });
+      return NextResponse.json({
+        message: "Listing has booking/resident history so it was hidden from the public site.",
+        hidden: true,
+      });
+    }
+
     await prisma.listing.delete({ where: { id: params.id } });
-    return NextResponse.json({ message: "Listing deleted" });
+    return NextResponse.json({ message: "Listing deleted", hidden: false });
   } catch (error) {
+    console.error("[Listing DELETE] Error:", error);
     return NextResponse.json({ error: "Internal server error" }, { status: 500 });
   }
 }

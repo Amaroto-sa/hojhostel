@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Hanken+Grotesk:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Hanken+Grotesk:wght@400;500;600;700&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -6,16 +6,17 @@
 
 @layer base {
   :root {
-    --green: #14352b;
-    --green-deep: #0e2820;
-    --gold: #c9a15a;
-    --gold-dark: #a8803c;
+    --orange: #FF5A00;
+    --orange-deep: #E04600;
+    --gold: #FFB400;
+    --gold-dark: #E09A00;
+    --black: #111111;
     --cream: #f7f1ea;
     --cream-soft: #efe7dc;
-    --ink: #1b2420;
-    --muted: #4a5750;
+    --ink: #1c1917;
+    --muted: #57534e;
     --line: #ddd3c6;
-    --serif: "Fraunces", Georgia, "Times New Roman", serif;
+    --serif: "Bricolage Grotesque", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     --sans: "Hanken Grotesk", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
     --font-inter: var(--sans);
     --font-clash-display: var(--serif);
@@ -40,7 +41,7 @@
   }
 
   :focus-visible {
-    outline: 3px solid var(--gold);
+    outline: 3px solid var(--orange);
     outline-offset: 3px;
   }
 
@@ -59,13 +60,13 @@
   }
 
   ::-webkit-scrollbar-thumb:hover {
-    background: #14352b;
+    background: #111111;
   }
 
   /* Selection color */
   ::selection {
-    background: rgba(20, 53, 43, 0.18);
-    color: #0e2820;
+    background: rgba(255, 90, 0, 0.18);
+    color: #111111;
   }
 }
 
@@ -75,7 +76,7 @@
     background: #ffffff;
     border: 1px solid var(--line);
     border-radius: 20px;
-    box-shadow: 0 10px 30px rgba(14, 40, 32, 0.06);
+    box-shadow: 0 10px 30px rgba(26, 20, 16, 0.06);
     color: var(--ink);
   }
 
@@ -85,12 +86,12 @@
     background: #ffffff;
     border: 1px solid var(--line);
     border-radius: 20px;
-    box-shadow: 0 10px 28px rgba(14, 40, 32, 0.06);
+    box-shadow: 0 10px 28px rgba(26, 20, 16, 0.06);
     color: var(--ink);
   }
 
   .text-gradient {
-    background: linear-gradient(135deg, #14352b, #a8803c);
+    background: linear-gradient(135deg, #FF5A00, #FFB400);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
   }
@@ -108,7 +109,7 @@
 @keyframes fadeInUp {
   from {
     opacity: 0;
-    transform: translateY(28px);
+    transform: translateY(24px);
   }
   to {
     opacity: 1;
@@ -117,7 +118,13 @@
 }
 
 .animate-fade-in-up {
-  animation: fadeInUp 0.75s ease forwards;
+  animation: fadeInUp 0.6s ease forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-in-up {
+    animation: none;
+  }
 }
 
 /* Loading skeleton animation */
@@ -127,7 +134,7 @@
 }
 
 .skeleton {
-  background: linear-gradient(90deg, rgba(20, 53, 43, 0.05) 25%, rgba(20, 53, 43, 0.1) 50%, rgba(20, 53, 43, 0.05) 75%);
+  background: linear-gradient(90deg, rgba(17, 17, 17, 0.05) 25%, rgba(255, 90, 0, 0.1) 50%, rgba(17, 17, 17, 0.05) 75%);
   background-size: 200% 100%;
   animation: shimmer 1.5s infinite;
   border-radius: 12px;

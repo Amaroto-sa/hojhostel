@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { ChevronDown } from "lucide-react";
 
 const faqs = [
@@ -46,11 +47,18 @@ const faqs = [
     question: "Where are your hostels located?",
     answer: (
       <div className="space-y-2">
-        <p>We currently have two locations:</p>
+        <p>Our primary hostels in Olokonla, Ajah, Lagos are at:</p>
         <ul className="list-disc pl-5 space-y-1">
           <li>Golden Rays Estate, Olokonla, Ajah, Lagos.</li>
           <li>Greenland Estate, Olokonla, Ajah, Lagos.</li>
         </ul>
+        <p>
+          You can also view new and upcoming properties on our{" "}
+          <Link href="/locations" className="text-[#E04600] font-semibold underline">
+            Locations page
+          </Link>
+          .
+        </p>
       </div>
     ),
   },
@@ -59,8 +67,85 @@ const faqs = [
     answer: (
       <p>
         No. Rooms are allocated on a first come, first served basis. Availability changes
-        regularly, so we advise you to check availability or contact us directly when you are ready
-        to move in.
+        regularly, so we advise you to check live availability or contact us when you are ready to
+        move in.
+      </p>
+    ),
+  },
+  {
+    question: "Do you offer discounts?",
+    answer: (
+      <p>
+        Yes. Discounts may be available depending on your stay duration and room availability.
+        Returning residents who extend their stay 5 times also automatically receive a 3% loyalty
+        discount on subsequent renewals. Please contact us to discuss longer stays.
+      </p>
+    ),
+  },
+  {
+    question: "Do you have any other hostel locations?",
+    answer: (
+      <p>
+        We operate our properties in the Ajah axis of Lagos (including Olokonla and our upcoming
+        locations). Any newly launched locations are always announced on our website and social
+        media pages.
+      </p>
+    ),
+  },
+  {
+    question: "What is included in the accommodation?",
+    answer: (
+      <div className="space-y-2">
+        <p>Our hostels are designed to provide a comfortable living experience. Amenities include:</p>
+        <ul className="list-disc pl-5 space-y-1">
+          <li>High-speed internet (Wi-Fi)</li>
+          <li>Solar / inverter backup</li>
+          <li>Generator backup</li>
+          <li>Functional kitchen</li>
+          <li>Clean and secure environment with CCTV surveillance</li>
+        </ul>
+        <p className="text-xs text-[#57534e]">Amenities may vary slightly by location.</p>
+      </div>
+    ),
+  },
+  {
+    question: "Who can stay in the hostel?",
+    answer: (
+      <p>
+        Our accommodation is suitable for students, interns, NYSC members, young professionals,
+        starters, and travelers looking for safe and affordable short- or medium-term accommodation.
+      </p>
+    ),
+  },
+  {
+    question: "How do I make payment?",
+    answer: (
+      <p>
+        Payment is made before check-in. Once you submit a booking request and it is approved, our
+        team automatically sends our official bank account details via email and WhatsApp. After
+        transfer, share your payment receipt on WhatsApp (+234 814 541 6775) for confirmation.
+      </p>
+    ),
+  },
+  {
+    question: "Can I inspect the hostel before paying?",
+    answer: (
+      <p>
+        Yes. We encourage prospective guests to inspect the property before making payment, subject
+        to scheduling and current room availability.
+      </p>
+    ),
+  },
+  {
+    question: "How do I know if a room is available?",
+    answer: (
+      <p>
+        Room availability changes frequently. You can check our real-time room map on the{" "}
+        <Link href="/availability" className="text-[#E04600] font-semibold underline">
+          Availability page
+        </Link>{" "}
+        or call/WhatsApp us on <strong>08145416775</strong> to confirm current availability before
+        visiting.
       </p>
     ),
   },

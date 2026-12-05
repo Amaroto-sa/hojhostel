@@ -73,7 +73,7 @@ export default function LoginPageClient() {
   if (status === "loading") {
     return (
       <div className="min-h-[60vh] flex items-center justify-center">
-        <Loader2 className="animate-spin text-[#14352b]" size={40} />
+        <Loader2 className="animate-spin text-[#FF5A00]" size={40} />
       </div>
     );
   }
@@ -82,20 +82,20 @@ export default function LoginPageClient() {
     <div className="min-h-[80vh] flex items-center justify-center px-4 py-10 relative">
       <Link
         href="/"
-        className="absolute top-6 left-6 text-[#14352b] hover:text-[#a8803c] transition-colors flex items-center gap-2 text-sm font-semibold group"
+        className="absolute top-6 left-6 text-[#111111] hover:text-[#E04600] transition-colors flex items-center gap-2 text-sm font-semibold group"
       >
         <ArrowLeft size={16} className="group-hover:-translate-x-1 transition-transform" />
         Back to Home
       </Link>
 
       <div className="bg-white border border-[#ddd3c6] rounded-2xl p-8 md:p-10 w-full max-w-md shadow-sm">
-        <h1 className="font-display text-3xl text-[#14352b] mb-2 text-center">Welcome Back</h1>
-        <p className="text-[#4a5750] text-center mb-8 text-sm">
+        <h1 className="font-display text-3xl text-[#111111] mb-2 text-center">Welcome Back</h1>
+        <p className="text-[#57534e] text-center mb-8 text-sm">
           Sign in to your HOJ Hostel account
         </p>
 
         {successMsg && (
-          <div className="bg-emerald-50 border border-emerald-300 text-emerald-900 p-3.5 rounded-xl mb-6 text-sm text-center font-medium">
+          <div className="bg-[#FFF6E5] border border-[#FFD166] text-[#653300] p-3.5 rounded-xl mb-6 text-sm text-center font-medium">
             {successMsg}
           </div>
         )}
@@ -116,21 +116,21 @@ export default function LoginPageClient() {
 
         <form onSubmit={handleSubmit} className="flex flex-col gap-5">
           <div>
-            <label className="block text-xs font-bold uppercase tracking-wider text-[#14352b] mb-2">
+            <label className="block text-xs font-bold uppercase tracking-wider text-[#111111] mb-2">
               Email Address
             </label>
             <input
               type="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="w-full bg-[#f7f1ea] border border-[#ddd3c6] rounded-xl px-4 py-3 text-[#1b2420] font-medium focus:outline-none focus:border-[#14352b]"
+              className="w-full bg-[#f7f1ea] border border-[#ddd3c6] rounded-xl px-4 py-3 text-[#1c1917] font-medium focus:outline-none focus:border-[#111111]"
               placeholder="your@email.com"
               required
             />
           </div>
 
           <div>
-            <label className="block text-xs font-bold uppercase tracking-wider text-[#14352b] mb-2">
+            <label className="block text-xs font-bold uppercase tracking-wider text-[#111111] mb-2">
               Password
             </label>
             <div className="relative">
@@ -138,13 +138,13 @@ export default function LoginPageClient() {
                 type={showPassword ? "text" : "password"}
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className="w-full bg-[#f7f1ea] border border-[#ddd3c6] rounded-xl px-4 py-3 text-[#1b2420] font-medium focus:outline-none focus:border-[#14352b] pr-12"
+                className="w-full bg-[#f7f1ea] border border-[#ddd3c6] rounded-xl px-4 py-3 text-[#1c1917] font-medium focus:outline-none focus:border-[#111111] pr-12"
                 placeholder="••••••••"
                 required
               />
               <button
                 type="button"
-                className="absolute right-4 top-1/2 -translate-y-1/2 text-[#4a5750] hover:text-[#14352b] transition-colors"
+                className="absolute right-4 top-1/2 -translate-y-1/2 text-[#57534e] hover:text-[#111111] transition-colors"
                 onClick={() => setShowPassword(!showPassword)}
               >
                 {showPassword ? <EyeOff size={20} /> : <Eye size={20} />}
@@ -156,14 +156,14 @@ export default function LoginPageClient() {
             <label className="flex items-center gap-2 cursor-pointer">
               <input
                 type="checkbox"
-                className="w-4 h-4 rounded border-[#ddd3c6] accent-[#14352b]"
+                className="w-4 h-4 rounded border-[#ddd3c6] accent-[#111111]"
               />
-              <span className="text-[#4a5750] font-medium">Remember me</span>
+              <span className="text-[#57534e] font-medium">Remember me</span>
             </label>
 
             <button
               type="button"
-              className="text-[#14352b] font-semibold hover:underline"
+              className="text-[#111111] font-semibold hover:underline"
               onClick={() =>
                 alert("Password reset is handled by Admin. Please contact the front desk.")
               }
@@ -175,7 +175,7 @@ export default function LoginPageClient() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full bg-[#14352b] hover:bg-[#0e2820] text-white font-semibold py-3.5 rounded-full shadow-sm transition-colors mt-2 disabled:opacity-70 flex items-center justify-center gap-2"
+            className="w-full bg-[#111111] hover:bg-[#000000] text-white font-semibold py-3.5 rounded-full shadow-sm transition-colors mt-2 disabled:opacity-70 flex items-center justify-center gap-2"
           >
             {loading ? (
               <>
@@ -188,9 +188,9 @@ export default function LoginPageClient() {
           </button>
         </form>
 
-        <div className="mt-8 text-center text-sm text-[#4a5750]">
+        <div className="mt-8 text-center text-sm text-[#57534e]">
           Don&apos;t have an account?{" "}
-          <Link href="/register" className="text-[#14352b] hover:underline font-bold">
+          <Link href="/register" className="text-[#E04600] hover:underline font-bold">
             Create one
           </Link>
         </div>

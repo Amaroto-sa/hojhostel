@@ -11,7 +11,7 @@ export default function Navbar() {
   const [logoUrl, setLogoUrl] = useState<string | null>(null);
   const [showAuth, setShowAuth] = useState(true);
   const [whatsapp, setWhatsapp] = useState("2348145416775");
-  const [contactEmail, setContactEmail] = useState("houseofjessehostel@gmail.com");
+  const [contactEmail, setContactEmail] = useState("info@hojhostel.com");
   const { data: session } = useSession();
   const pathname = usePathname();
 

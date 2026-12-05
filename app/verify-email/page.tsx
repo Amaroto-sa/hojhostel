@@ -50,26 +50,26 @@ function VerifyEmailContent() {
       <div className="bg-white border border-[#ddd3c6] rounded-2xl p-10 w-full max-w-md text-center shadow-sm">
         {status === "loading" && (
           <>
-            <Loader2 className="animate-spin text-[#14352b] mx-auto mb-6" size={44} />
-            <h1 className="font-display text-2xl text-[#14352b] mb-2">Verifying your email...</h1>
-            <p className="text-[#4a5750] text-sm">Please wait a moment.</p>
+            <Loader2 className="animate-spin text-[#FF5A00] mx-auto mb-6" size={44} />
+            <h1 className="font-display text-2xl text-[#111111] mb-2">Verifying your email...</h1>
+            <p className="text-[#57534e] text-sm">Please wait a moment.</p>
           </>
         )}
 
         {status === "success" && (
           <>
-            <div className="w-16 h-16 rounded-full bg-emerald-100 border border-emerald-300 flex items-center justify-center mx-auto mb-5">
-              <CheckCircle2 className="text-emerald-700" size={34} />
+            <div className="w-16 h-16 rounded-full bg-[#FFEBC2] border border-[#FFD166] flex items-center justify-center mx-auto mb-5">
+              <CheckCircle2 className="text-[#E04600]" size={34} />
             </div>
-            <h1 className="font-display text-3xl text-[#14352b] mb-3">Email Verified!</h1>
-            <p className="text-[#4a5750] text-sm mb-6">
+            <h1 className="font-display text-3xl text-[#111111] mb-3">Email Verified!</h1>
+            <p className="text-[#57534e] text-sm mb-6">
               Your email has been verified successfully. You can now sign in to your HOJ Hostel
               account.
             </p>
-            <p className="text-xs text-[#4a5750] mb-6">Redirecting you to login in 3 seconds...</p>
+            <p className="text-xs text-[#57534e] mb-6">Redirecting you to login in 3 seconds...</p>
             <Link
               href="/login?verified=true"
-              className="inline-block bg-[#14352b] hover:bg-[#0e2820] text-white font-semibold py-3 px-8 rounded-full transition-colors"
+              className="inline-block bg-[#111111] hover:bg-[#000000] text-white font-semibold py-3 px-8 rounded-full transition-colors"
             >
               Sign In Now
             </Link>
@@ -78,16 +78,16 @@ function VerifyEmailContent() {
 
         {status === "already" && (
           <>
-            <div className="w-16 h-16 rounded-full bg-emerald-100 border border-emerald-300 flex items-center justify-center mx-auto mb-5">
-              <CheckCircle2 className="text-emerald-700" size={34} />
+            <div className="w-16 h-16 rounded-full bg-[#FFEBC2] border border-[#FFD166] flex items-center justify-center mx-auto mb-5">
+              <CheckCircle2 className="text-[#E04600]" size={34} />
             </div>
-            <h1 className="font-display text-3xl text-[#14352b] mb-3">Already Verified</h1>
-            <p className="text-[#4a5750] text-sm mb-8">
+            <h1 className="font-display text-3xl text-[#111111] mb-3">Already Verified</h1>
+            <p className="text-[#57534e] text-sm mb-8">
               Your email address has already been verified. Just sign in to your account.
             </p>
             <Link
               href="/login"
-              className="inline-block bg-[#14352b] hover:bg-[#0e2820] text-white font-semibold py-3 px-8 rounded-full transition-colors"
+              className="inline-block bg-[#111111] hover:bg-[#000000] text-white font-semibold py-3 px-8 rounded-full transition-colors"
             >
               Go to Sign In
             </Link>
@@ -99,16 +99,16 @@ function VerifyEmailContent() {
             <div className="w-16 h-16 rounded-full bg-red-100 border border-red-300 flex items-center justify-center mx-auto mb-5">
               <XCircle className="text-red-700" size={34} />
             </div>
-            <h1 className="font-display text-3xl text-[#14352b] mb-3">Verification Failed</h1>
-            <p className="text-[#4a5750] text-sm mb-8">{errorMsg}</p>
+            <h1 className="font-display text-3xl text-[#111111] mb-3">Verification Failed</h1>
+            <p className="text-[#57534e] text-sm mb-8">{errorMsg}</p>
             <div className="flex flex-col gap-3">
               <Link
                 href="/register"
-                className="inline-block bg-[#14352b] hover:bg-[#0e2820] text-white font-semibold py-3 px-8 rounded-full transition-colors"
+                className="inline-block bg-[#111111] hover:bg-[#000000] text-white font-semibold py-3 px-8 rounded-full transition-colors"
               >
                 Register Again
               </Link>
-              <Link href="/" className="text-[#4a5750] hover:text-[#14352b] text-sm font-medium">
+              <Link href="/" className="text-[#57534e] hover:text-[#111111] text-sm font-medium">
                 Back to Home
               </Link>
             </div>
@@ -124,7 +124,7 @@ export default function VerifyEmailPage() {
     <Suspense
       fallback={
         <div className="min-h-[80vh] flex items-center justify-center">
-          <Loader2 className="animate-spin text-[#14352b]" size={40} />
+          <Loader2 className="animate-spin text-[#FF5A00]" size={40} />
         </div>
       }
     >

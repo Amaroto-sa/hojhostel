@@ -56,7 +56,7 @@ export async function POST(request: Request) {
     });
 
     // Send verification email
-    const appUrl = process.env.NEXTAUTH_URL || "https://hojhostel.vercel.app";
+    const appUrl = process.env.NEXTAUTH_URL || "https://www.hojhostel.com";
     const verifyUrl = `${appUrl}/verify-email?token=${verificationToken}`;
     const emailData = verificationEmail(name, verifyUrl);
     await sendEmail({ to: email, ...emailData, type: "email_verification" });

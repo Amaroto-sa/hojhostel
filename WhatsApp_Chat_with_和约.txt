@@ -1,0 +1,1787 @@
+3/27/26, 3:17 AM - Messages and calls are end-to-end encrypted. Only people in this chat can read, listen to, or share them. *Learn more*
+3/27/26, 3:17 AM - Joshua caleb: Hi is this the owner of orange saloon spa and school services ? 😊
+3/27/26, 3:18 AM - Joshua caleb: And Hoj hostel
+3/27/26, 3:19 AM - 和约: Hi, this is Uju❤️
+Will be with you in a moment
+3/27/26, 3:20 AM - 和约: Yes good morning
+3/27/26, 3:20 AM - 和约: How may I help you?
+3/27/26, 3:26 AM - Joshua caleb: Good morning Uju 😊
+My name is Joshua Caleb, I run Fixhub Technology. I came across HOJ Hostel and honestly I think the accommodation looks solid, but the online presentation can be made much stronger so people trust it faster and book easier. I’m a web designer, and I had a simple idea — a clean booking-focused page for HOJ Hostel that shows the rooms, key features like CCTV/security, steady electricity, location, stay options, and direct WhatsApp contact in a much more professional way. If you’re open to it, I can show you a simple concept direction first
+3/27/26, 3:34 AM - 和约: Sounds good , let me see the concept
+3/27/26, 4:21 AM - Joshua caleb: Sorry for late response had some few hiccups 
+Perfect 😊 I quickly created a concept direction for HOJ Hostel so you can see the kind of clean, trustworthy, booking-focused online presence I had in mind. It’s designed to present the hostel more professionally and make inquiries easier.”
+3/27/26, 4:21 AM - Joshua caleb: please check out via link https://hojconcept.netlify.app/
+3/27/26, 4:22 AM - Joshua caleb: <Media omitted>
+3/27/26, 4:30 AM - 和约: Looks good but thinking how this will benefit me, can I track room bookings, availability and due date?
+3/27/26, 4:34 AM - Joshua caleb: Yes, definitely. The concept I shared is the customer-facing side, but we can also build the operational side so you can track bookings, know which rooms are occupied or available, monitor due dates/renewals, and manage guest records more easily. That way, it becomes both a professional online presence and a simple hostel management tool.
+3/27/26, 4:42 AM - 和约: Sounds interesting
+3/27/26, 4:42 AM - 和约: Now it comes to cost
+3/27/26, 4:42 AM - 和约: How much should I be looking at?
+3/27/26, 4:50 AM - Joshua caleb: Since there are two parts to it, I’d price it in two options so you only pay for what you actually need 😊
+
+
+Option 1: the customer-facing website only — the clean professional site for trust, room display, features, and inquiries/booking flow: ₦120,000
+
+
+Option 2: the full package — website + simple management dashboard for tracking bookings, room availability, due dates/renewals, and guest records: ₦220,000
+
+
+So if you want the full working system, you should be looking at around ₦220,000. If you prefer, we can also start with the website first and expand into the management side after.”
+3/27/26, 7:28 AM - 和约: Thank you,it will be a nice to have but the cost is high
+3/27/26, 11:45 AM - 和约: I will like to go for option 2 if the cost can be around 150k
+
+I also would like to have lesser human intervention in tracking due date, can that be automated? Based on the bookings
+3/27/26, 1:43 PM - Joshua caleb: Good evening 
+
+Thank you, that makes sense 😊
+Yes — the due-date side can definitely be automated based on the booking/check-in date and the selected stay duration, so the system can automatically calculate due dates, show upcoming renewals, and reduce manual tracking.
+
+
+
+To make it practical, I can work with your ₦150,000 budget for a focused version of Option 2 that includes:
+the customer-facing website
+
+admin dashboard
+
+room availability tracking
+
+booking records
+
+guest records
+
+automatic due-date/renewal calculation inside the system
+
+That way, you still get the core value of the full system in a clean and useful first version. If that works for you, we can proceed with that structure and I’ll outline everything clearly before we start
+3/27/26, 2:34 PM - 和约: Pls go ahead and outline the structure:
+I will also want to know what the page layout will contain.
+3/27/26, 2:38 PM - Joshua caleb: Perfect 😊 Here’s the structure I have in mind for the focused version:
+1. Customer-facing website/page This is the side your guests will see.
+It can contain:
+Hero section with hostel name, clean branding, and a strong first impression
+Short intro about the hostel
+Room/space preview
+Key features such as security/CCTV, electricity, comfort, location, etc.
+Stay options (daily / weekly / monthly if needed)
+Contact and direct inquiry/booking button
+Simple booking/inquiry form or WhatsApp flow
+Location/details section
+Clean footer with contact information
+
+
+2. Admin dashboard (private side for you) This is the management side only you/admin can access.
+It can contain:
+Overview/dashboard summary
+Add and manage rooms
+Mark rooms as occupied or available
+Add new guest/booking records
+Check-in date and stay duration input
+Automatic due-date calculation
+Renewal/due-date tracking
+Guest records/history
+Booking status management
+
+3. Automation inside the system To reduce manual work:
+Due date can be calculated automatically from check-in date + selected duration
+Upcoming renewals can be visible on the dashboard
+Occupancy/availability can update clearly based on bookings
+So in simple terms, the public page helps the hostel look professional and attract inquiries, while the private dashboard helps you manage bookings, room availability, and due dates more easily.
+
+If you’d like, my next step can be to break it down into the exact pages/sections one after the other for full clarity before we proceed.” <This message was edited>
+3/27/26, 2:54 PM - 和约: Great, I have few comments:
+
+We operate a bed space hostel ( info you will need)
+Can there be Whatsapp button on the page?
+Can bookings automatically sync with the dashboard so there will not be over bookings or clashes.
+( How will clients know if we have bed space available without contacting us)
+Can there be email notifications for clients? 
+
+Can we have testimonials as part of the footter
+3/27/26, 2:59 PM - Joshua caleb: Perfect, thank you — that helps a lot 😊
+
+Knowing that it is a bed space hostel actually makes the structure clearer.
+
+Yes, we can include a WhatsApp button on the page.
+
+Yes, bookings made through the website can sync into the dashboard so bed space availability updates properly and helps avoid clashes or overbooking. For any bookings that come through WhatsApp or offline, those would just need to be entered into the dashboard so the availability stays accurate.
+
+Yes, clients can be shown bed space availability on the public side, so they can see whether spaces are available before contacting you.
+
+Yes, email notifications can also be included for booking/inquiry updates.
+
+And yes, testimonials can absolutely be added as part of the page — I’d likely place them as a trust section close to the bottom so they strengthen credibility before the final contact/booking area.
+
+So with your comments in mind, I would structure it around:
+
+bed space availability display
+
+website-to-dashboard booking sync
+
+WhatsApp contact button
+
+admin tracking
+
+automatic due-date/renewal calculation
+
+email notifications
+
+testimonials/trust section
+
+
+This is all very workable — your feedback is actually helping shape it into a stronger system.
+3/27/26, 3:02 PM - 和约: Why do I have a feeling that im relating with AI
+3/27/26, 3:03 PM - 和约: Ok I would also ask for a bonus service, I would like my business number to reflect the name of my business when someone calls the number
+3/27/26, 3:04 PM - 和约: We can proceed with the breakdown into pages / sections
+3/27/26, 3:09 PM - Joshua caleb: 😄 Haha, not AI — just me being very structured so everything is clear.
+
+And yes, regarding the bonus service, I can also guide the setup for making the business number appear more professionally with the business name where possible, although the exact display can sometimes depend on the caller’s network/app/device.
+
+For the breakdown, I’d structure it like this:
+
+A. Public website/page (customer-facing)
+This is what people will see:
+
+1. Homepage / Hero section
+
+
+
+Hostel name and clean branding
+
+Short strong intro
+
+WhatsApp button
+
+Book / Check availability button
+
+
+2. About the hostel
+
+
+
+Short explanation of what you offer
+
+That it is a bed space hostel
+
+Who it is suitable for
+
+
+3. Bed space availability section
+
+
+
+Show whether spaces are available
+
+Help visitors know availability before contacting you
+
+
+4. Features / Why choose us
+
+
+
+Security / CCTV
+
+Steady electricity
+
+Comfort / cleanliness
+
+Location advantage
+
+Any other key benefits
+
+
+5. Booking / Inquiry section
+
+
+
+Simple booking or inquiry form
+
+WhatsApp option
+
+This is where bookings from the website can enter the system
+
+
+6. Testimonials / Trust section
+
+
+
+Reviews or testimonials
+
+Helps strengthen credibility before the final contact area
+
+
+7. Contact / Location / Footer
+
+
+
+Business contact details
+
+Location details
+
+WhatsApp button again
+
+Clean footer presentation
+
+
+B. Private admin dashboard (your management side)
+This is what only you/admin will use:
+
+1. Dashboard overview
+
+
+2. Bed space management
+
+
+3. Availability tracking
+
+
+4. Booking records
+
+
+5. Guest records
+
+
+6. Check-in date + stay duration input
+
+
+7. Automatic due-date calculation
+
+
+8. Renewal tracking
+
+
+9. Email notification setup/updates
+
+
+
+So in simple terms, the public side helps the business look professional and convert inquiries, while the private side helps you manage bed space, bookings, and due dates with less manual work.
+
+If this structure aligns with what you have in mind, we can proceed from there
+3/27/26, 3:15 PM - 和约: Yes the structure is good, we can proceed
+3/27/26, 3:15 PM - 和约: When is delivery time?
+3/27/26, 3:16 PM - 和约: What information would you want me to provide?
+3/27/26, 3:37 PM - Joshua caleb: Perfect 😊
+Delivery time for this focused version will be within 72 hours after I receive the required information and the upfront payment so I can begin properly.
+
+To proceed, I would need:
+
+1. 50% upfront payment to start
+
+
+2. Business name exactly as you want it to appear
+
+
+3. Logo (if available) if not I can create one
+
+
+4. Short hostel description / intro
+
+
+5. Exact location/address
+
+
+6. WhatsApp number, phone number, and email to use
+
+
+7. Bed space details — categories/types, availability structure, and prices if you want prices shown publicly
+
+
+8. Key features/amenities you want highlighted
+
+
+9. Photos/videos of the hostel/bed spaces
+
+
+10. Booking rules/process — what a client needs to provide to book
+
+
+11. Check-in duration options and how due dates/renewals should work
+
+
+12. Testimonials/reviews you would like displayed
+
+
+13. Any preferred color/style direction for the design
+
+
+
+Once I have these, I can organize everything clearly and begin immediately. The balance can then be paid on completion. <This message was edited>
+3/28/26, 6:48 AM - 和约: Good morning, I will try and provide as much as I can
+3/28/26, 7:29 AM - 和约: 2: House of Jesse
+3. I will share
+4. ⁠House of Jesse Hostel isn’t just a place to sleep — it’s your  Comfortable, affordable, and conveniently located accomodation with flexible payment.
+Suitable for starters, NYSC members , students, young professional, travelers in need of a clean, safe space for a night, week or a month, we’ve got you covered.
+
+5.HOJ 1: Golden Rays Estate, Olokonla 
+HOJ 2: Greenland estate, Olokonla Ajah ( also pick from map)
+6.+234 814 541 6775 ( please create a Gmail for HOJ)
+7bed spaces (21-7 bed spaces are 30k per week,14 bed spaces are 40k weekly
+Single rooms (2) one room is 40k a week, one is 70k a week
+
+8 : CCTV surveillance 📹
+Steady electricity ⚡
+Backup generator 🔌
+Inverter / solar support ☀️
+Constant water supply
+High-speed Wi-Fi 📶
+Wardrobes & storage 🧥
+Cleaning services 🧹
+Kitchen
+Parking space 🚘
+
+9 will share
+10:Name of Resident,Address of Resident, mobile number of residents, Emergency contact, relationship of Emergency contact , email ( All these information are mandatory except email)
+ House rules will be in the welcome message sent via email
+
+11: day, weekly, monthly
+
+12, will provide
+
+13. Orange with black as shown in Logo, clean and appealing
+
+
+14.
+3/28/26, 7:29 AM - 和约: <Media omitted>
+3/28/26, 7:29 AM - 和约: 
+3/28/26, 7:29 AM - 和约: <Media omitted>
+3/28/26, 7:29 AM - 和约: <Media omitted>
+3/28/26, 7:29 AM - 和约: <Media omitted>
+3/28/26, 7:29 AM - 和约: <Media omitted>
+3/28/26, 7:29 AM - 和约: <Media omitted>
+3/28/26, 7:29 AM - 和约: We will add more pictures later
+3/28/26, 7:30 AM - 和约: Send act details
+3/28/26, 1:04 PM - Joshua caleb: Good evening,
+Perfect 😊 Thank you. Here are the payment details for the 50% upfront so I can begin immediately:
+3/28/26, 1:05 PM - Joshua caleb: Account Name: Joshua Arinze Caleb
+
+Bank: Moniepoint MFB
+
+Account Number: 9060990946
+
+Amount: ₦75,000
+3/28/26, 1:05 PM - Joshua caleb: Once payment is made, kindly send the payment receipt/screenshot so I can confirm and start immediately. I’ve received the initial details and photos, and we can add the remaining pictures/details as we proceed.
+3/28/26, 1:19 PM - 和约: <Media omitted>
+3/28/26, 1:20 PM - 和约: The second house is in progress, can we add the pictures when it's done?
+3/28/26, 1:39 PM - Joshua caleb: <Media omitted>
+3/28/26, 1:55 PM - 和约: I trust to see an excellent job soon
+3/30/26, 6:51 AM - Joshua caleb: Good afternoon
+3/30/26, 6:51 AM - Joshua caleb: Perfect 😊 The website system is now fully built — homepage, user account side, and admin/dashboard side. It’s currently in QA/dev mode for final review and testing. Once you approve it, I’ll proceed with the final launch
+3/30/26, 6:51 AM - Joshua caleb: I’ll now share the preview/review link so you can go through it comfortably and let me know any final adjustments you’d like before launch
+3/30/26, 6:51 AM - Joshua caleb: https://hojhostel.vercel.app
+3/30/26, 7:23 AM - Joshua caleb: For admin login 
+Here are the credentials
+ 
+Email: admin@hojhostel.com
+Password: Admin2026hoj
+3/30/26, 8:22 AM - 和约: Good day🔆
+Great and timely job. I noted the following:
+
+Whatsapp button didn't work, same as quick contact
+
+Clients should be able to book without creating or having an account
+
+Complaint button which should appear on Admin dashboard only 
+
+Share the email login details
+
+Add our SM accounts
+
+Couldn't view the Admin page as it wasn't opening.
+
+Couldn't
+3/30/26, 8:32 AM - 和约: <Media omitted>
+3/30/26, 8:32 AM - 和约: The couldn't sign in
+3/30/26, 8:49 AM - 和约: <Media omitted>
+3/30/26, 9:05 AM - Joshua caleb: Thank you so much for the feedback will resolve the issue in few hours 😊🙏🏽 <This message was edited>
+3/30/26, 11:19 AM - Joshua caleb: Hi 😊 Thank you again for the review and clear feedback. I’ve now worked on the corrections and fixed the items you pointed out:
+
+WhatsApp button now works properly
+Quick contact now works
+Clients can now book without creating an account
+Complaint button is now on the admin side only
+Social media accounts can be added
+Admin page/login issue has been corrected
+
+You can kindly check to confirm and provide feedback . so i can recommend additional features
+3/30/26, 1:08 PM - 和约: Instagram/ TikTok- houseofjesse
+Great, all seems ok
+ 
+I will use this evening to navigate the app well 
+
+Pls go ahead with your suggestions
+
+The welcome notification message which should contain house rules, how will it work?
+
+When there is a new booking, will we get a notification?
+
+Please use a good hosting to avoid frequent down time
+
+Also share the email login details <This message was edited>
+3/30/26, 1:41 PM - Joshua caleb: Hi 😊 yes, all of that is available.
+
+The welcome notification can work as an email message sent to the client after a booking is submitted or approved, and it can contain the house rules and any other instructions you want included.
+
+Also, everything is tied into the admin dashboard — including:
+
+inquiry notifications from the contact form
+
+booking requests
+
+booking status updates
+
+availability/management flow
+
+
+So whenever someone makes a booking or inquiry, it can reflect in the admin dashboard, and the client can also receive a notification/update depending on the outcome, for example if the booking is approved or declined due to unavailability.
+
+For quicker alerts, I also added a Telegram bot notification system, so new bookings and inquiries won’t only show on the dashboard — they can also send a faster alert.
+
+For professionalism, the current preview link hojhostel.vercel.app is just for QA/review. For the final launch, it should use a custom domain such as hojhostel.com or a similar branded domain.
+
+For hosting, I can place it on a more stable setup through Fixhub Technology infrastructure with a 99% uptime target. I’ll handle the hosting free for the first 6 months, then it would be ₦9,800 monthly after that.
+
+I’ll also share the email login details separately.
+3/30/26, 1:51 PM - 和约: In the booking page, there is no option for email
+
+The hosting is expensive
+Can you explore less expensive but efficient options?
+For notifications, telegram seems ok but I will have to turn notifications on which will drop other telegram notifications which would be alot ( is there a way to manage it)
+Can email work?
+And the client gets a confirmation with other details, I will draft a welcome note I would like to have
+
+Again the renew button is domant , I expected it to allow us extend stay for the client ( pls check <This message was edited>
+3/30/26, 1:55 PM - 和约: Please replace Twitter with Tiktok account
+3/30/26, 2:03 PM - Joshua caleb: Hi 😊 thank you, I’ve noted everything clearly.
+
+I’ll add the email field to the booking page
+
+Email notifications can work for clients, including confirmation, updates, and your welcome note/house rules
+
+I’ll make email the main notification option, while Telegram can remain optional
+
+I’ll fix the renew button so it allows stay extension from the admin side
+
+I’ll replace Twitter with TikTok
+
+
+Regarding hosting, I understand your concern. The option I mentioned is the best balance of stability, support, and performance for this kind of system, so I would still recommend it for proper long-term use.
+
+I’ll work on these adjustments and update you once they’re ready.
+3/30/26, 2:06 PM - 和约: Hello and welcome to House of Jesse! 😊
+
+We’re excited to have you stay with us.
+
+To confirm your booking, kindly proceed with payment using the details below:
+
+Account Name: IBBella
+Account Number: 4207708420
+Bank: Providus Bank
+
+Once payment is made, please share your receipt with us on WhatsApp for confirmation.+234 814 541 6775
+
+If you have any questions or need assistance, feel free to reach out—we’re here to help!
+
+We look forward to hosting you 🤍
+3/30/26, 2:08 PM - 和约: I will be expecting, you didn't make the suggestions, please let me know what can be added or taken away for a smooth customer experience
+3/30/26, 5:09 PM - Joshua caleb: Hi 😊 I’ve completed the work, including the requested updates, and the system is now ready for final launch. The remaining balance can now be settled, and once that is confirmed, I’ll proceed immediately with the live deployment and handover.
+3/31/26, 2:09 AM - 和约: Good morning🔆
+Ok I will review and get back as soon as I settle down this morning
+3/31/26, 2:20 AM - 和约: This message was deleted
+3/31/26, 2:21 AM - 和约: This message was deleted
+3/31/26, 2:22 AM - 和约: This message was deleted
+3/31/26, 2:23 AM - 和约: I will update the house rules
+3/31/26, 2:25 AM - 和约: <Media omitted>
+3/31/26, 2:25 AM - 和约: https://docs.google.com/forms/d/e/1FAIpQLSeL5zIBMolgTKikTrM-P-N5skb_nDibolZFxhS-ehbTOS2lKw/viewform?usp=publish-editor
+3/31/26, 2:25 AM - 和约: These are the house rules 
+3/31/26, 2:28 AM - 和约: Thank you for the detailed work, it's meets my expectations, I love the personalized welcome ( name mentioning)
+3/31/26, 2:35 AM - 和约: I also obseverd that when to renew, number of weeks in 1 which is not deletable, I can only add to it making the number to be from 11 weeks etc, pls look into it
+3/31/26, 2:36 AM - 和约: I think it's fine at this point but we may be need few teeeks as we use the site and come to you for assistance.
+3/31/26, 2:38 AM - 和约: Lastly you have not customized the business line for me and make me visible in search engines, help oo, so I can enjoy this beautiful site you have built <This message was edited>
+3/31/26, 4:56 AM - Joshua caleb: Hi 😊 noted. The house rules part is fine since you can already update that yourself from the admin settings.
+For the renew part, I understand what you mean. I’ll just make that field behave more naturally so it’s easier to edit directly without stress.
+3/31/26, 5:37 AM - Joshua caleb: Fixed
+3/31/26, 6:05 AM - 和约: <Media omitted>
+3/31/26, 6:06 AM - 和约: Ok I have sent the bal, will continue to explore the site
+
+Please don't forget the phone thing and share necessary details and logins we need to have
+3/31/26, 7:46 AM - Joshua caleb: Gmail login info
+ Email: houseofjessehostel.info@gmail.com
+Password : Pokerjoker90@
+3/31/26, 7:48 AM - Joshua caleb: IT has 2fa enabled kindly use it to bypass security check through Google authenticator
+Below is key <This message was edited>
+3/31/26, 7:48 AM - Joshua caleb: zn7q k63f 5uq3 cjk7 nba5 2kpq glih 54ah <This message was edited>
+3/31/26, 7:49 AM - 和约: This is too long
+3/31/26, 7:49 AM - 和约: And too clustered
+3/31/26, 7:50 AM - 和约: And why Gmail?
+3/31/26, 7:50 AM - 和约: When we have an official site
+3/31/26, 8:05 AM - Joshua caleb: Hi 😊 noted. The current link is still a Vercel preview (QA Test ) link which i told you recently, 
+so for the site to look fully professional and use an official business email, we need to buy a custom domain first.
+Which would you prefer for the business:
+
+hojhostel.com
+hojhostel.ng
+At the moment, .com is around  N20,000 for the first year, while .ng is around ₦18,500 depending on the reputable registrar/promo at the point of purchase.
+3/31/26, 8:06 AM - Joshua caleb: The domain registration cost is separate. If you’d like me to handle the custom-domain connection, official business email setup, and related professional setup, that part will also be a separate setup fee. Once you choose the extension you want, I’ll confirm the total clearly and proceed
+3/31/26, 8:07 AM - Joshua caleb: from hojhostel.vercel.app
+To hojhostel.com or hojhostel.ng
+3/31/26, 8:08 AM - Joshua caleb: to receive a professional email . Eg support@hojhostel.com , help@hojhostel.com
+Or email customization of your choice
+3/31/26, 8:18 AM - 和约: May I understand what you mean by official setup and domain registration?
+
+I'm struggling to understand bcos I currently have two other sites for other businesses and have not heard of such
+
+I know that .com and .Ng have different prices
+3/31/26, 8:22 AM - Joshua caleb: I understand 😊 Let me put it more simply.
+
+Domain registration just means buying the website name itself, for example hojhostel.com or hojhostel.ng.
+
+Right now, the site is still opening on a temporary/project link (hojhostel.vercel.app).
+Once a custom domain is bought, I connect it so it opens on your own branded address instead.
+
+So in simple terms:
+
+Domain registration = buying the name
+
+Domain setup/connection = linking that name to your website so it works properly
+
+Professional email setup = creating a branded email on that domain, like info@hojhostel.com
+
+
+That is what I meant.
+
+So the separate cost is mainly because:
+
+1. the domain itself is paid for yearly, and
+
+
+2. if you want, I can also handle the connection/configuration and branded email setup for you.
+
+
+
+If you already prefer a registrar or want to buy the domain yourself, that is fine too — I can simply connect it to the website after.
+3/31/26, 9:02 AM - 和约: Ok I understand now
+3/31/26, 9:02 AM - 和约: You buy it and handle it for me
+3/31/26, 9:03 AM - 和约: Bcos I can't have a site and be using a Gmail
+3/31/26, 9:04 AM - 和约: And also have a domain not connected
+3/31/26, 1:01 PM - Joshua caleb: 😊 yeah, I can handle the domain and professional email setup for you.
+
+The next step is simply for you to choose the domain name/extension you want for the business:
+
+hojhostel.com — ₦20,000
+
+hojhostel.ng — ₦18,500
+
+
+Once you choose the one you prefer and payment is made, I’ll handle the setup, including:
+
+buying the domain
+
+connecting it to the website
+
+setting up a professional email on it
+
+
+For example:
+
+info@hojhostel.com
+
+admin@hojhostel.ng
+
+
+So kindly let me know which one you want to go with.
+-----------
+please choose wisely if difficult kindly request for a suggestion from me
+3/31/26, 1:07 PM - 和约: Pls suggest, you are the subject matter expert
+3/31/26, 1:07 PM - 和约: 🙏
+3/31/26, 1:16 PM - Joshua caleb: Well 😊 My professional recommendation is that we go with hojhostel.com.
+It gives the business a more standard, professional, and widely trusted look, especially for the website and branded email.
+
+So I would suggest:
+
+hojhostel.com — ₦20,000
+
+
+Once payment is made, I’ll handle:
+
+domain purchase
+
+connection to the website
+
+professional email setup on it
+
+
+For example:
+
+info@hojhostel.com
+
+admin@hojhostel.com
+
+
+If you agree, we can proceed with hojhostel.com.
+3/31/26, 1:41 PM - 和约: Thank you, I will share the receipt shortly
+3/31/26, 1:44 PM - 和约: <Media omitted>
+3/31/26, 5:04 PM - Joshua caleb: Hi 😊
+
+The work is now completed and the website has been launched live successfully on:
+
+www.hojhostel.com
+
+Below are the key details/logins for your use:
+
+1. Live website
+www.hojhostel.com
+
+2. Business email login (Zoho Mail)
+Login URL: https://mail.zoho.com
+Or download Zoho mail app
+
+Main inbox:
+info@hojhostel.com
+Password: dd_bFyt3
+
+Admin email:
+admin@hojhostel.com
+Password: jwy2mwJ!
+
+
+
+Suggestions:
+
+use info@hojhostel.com for customer-facing communication
+
+use admin@hojhostel.com for admin/business-side access
+
+kindly save the login details somewhere safe
+
+The site is now live and connected to the domain properly.
+You can continue exploring it, and if you need support with any future update or assistance, let me know.
+
+Thank you again 😊 <This message was edited>
+4/1/26, 12:55 AM - 和约: Great and thank you
+4/1/26, 1:02 AM - 和约: <Media omitted>
+4/1/26, 1:23 AM - 和约: <Media omitted>
+4/1/26, 1:29 AM - 和约: <Media omitted>
+4/1/26, 1:32 AM - 和约: Let me summarize observations:
+
+Update email to reflect new one
+
+When clients send message on the site, where does the message hit? 
+
+There is no notification when a client makes a booking
+
+Couldn't go to backend to check others.
+
+
+Thank you for fixing those
+4/1/26, 6:49 AM - 和约: A friend swab your work and asked for your contact, pls treat them well.
+I will share your contact with her
+4/1/26, 8:18 AM - Joshua caleb: Good morning 😊
+
+I’ve fixed the issues you pointed out:
+
+the email has been updated to reflect the new one
+
+the admin/backend login issue has been corrected
+
+inquiries/messages from the site go into the dashboard
+
+booking notifications are also reflected in the dashboard for admin follow-up
+
+
+Thank you as well for the referral 😊 your friend can go ahead and reach out, I’ll treat her well.
+4/1/26, 8:18 AM - Joshua caleb: My business WhatsApp contact : +2349060990946
+4/1/26, 2:24 PM - 和约: Good evening, all is looking ok but no notification
+
+In the test we have booking notification to us via email
+Approved and welcome notification
+
+None of these for now, please take a look
+4/1/26, 3:13 PM - Joshua caleb: Good evening , Please elaborate so I may understand . are you making reference regarding notification of clients who make bookings    to reflect via email to your department not just dashboard ?
+4/1/26, 3:20 PM - 和约: No when clients book , we get email notifications which prompts us to go to dashboard 
+When we approve client get notified also and received welcome message
+
+But none happened .
+No notification at all
+4/1/26, 3:35 PM - Joshua caleb: Ok I tried logging into the admin dashboard may ask if there's a password change if yes please provide 😊 <This message was edited>
+4/1/26, 3:37 PM - Joshua caleb: quick question : have logged into zoho email 📧? Application
+4/1/26, 3:39 PM - 和约: Yes
+4/1/26, 3:39 PM - 和约: Muna2013
+4/1/26, 3:39 PM - 和约: Yes and I did a test which worked
+4/1/26, 3:49 PM - Joshua caleb: May I know which email was successful for login via mail Application
+4/1/26, 3:53 PM - 和约: The official email
+4/1/26, 3:54 PM - 和约: info@hojhostel.com
+4/1/26, 3:54 PM - 和约: <Media omitted>
+4/1/26, 5:55 PM - Joshua caleb: please where do you prefer to recieve a notification and reminder of new booking request made by customer ?
+4/1/26, 5:56 PM - Joshua caleb: is it to your personal email or admin email ?
+4/2/26, 2:04 AM - 和约: Good morning, I slept off
+The personal-info@hojhostel.com
+4/2/26, 2:14 AM - Joshua caleb: I suggest uju@hojhostel.com for personal email reminder
+4/2/26, 2:14 AM - Joshua caleb: Good morning 😊 what are your takes on the suggestion
+4/2/26, 2:41 AM - 和约: It's fine but navigating several emails, I will like a central email , let every communication about the hostel hit info@hojhostel.com
+4/2/26, 2:53 AM - Joshua caleb: Unfortunately I tried it but the mailing flow crashed yesterday almost ruined the mail system
+i would prioritize using admin@hojhostel.com to receive reminder to avoid navigating several emails as your request 😊 <This message was edited>
+4/2/26, 3:03 AM - 和约: Ok that's fine, can add it to the Zoho app for central viewing?
+4/2/26, 4:18 AM - Joshua caleb: Yeah sure 😊
+4/2/26, 5:50 AM - Joshua caleb: Hi I did a quick check and fixed the issue regarding and I have fixed it
+4/2/26, 5:50 AM - Joshua caleb: Info@hojhostel.com
+4/2/26, 5:51 AM - Joshua caleb: This mail will receive all mails regarding booking notification and stuff generally
+4/2/26, 5:52 AM - Joshua caleb: It was a minor bug in the system that cause this issue sorry for inconvenience 
+you don't have to use admin@hojhostel.com to receive notification any more if you wish
+4/2/26, 5:53 AM - 和约: Great, thank you, I will check again later
+4/2/26, 5:57 AM - Joshua caleb: I still have recommendations ( suggestion)
+(very interesting)regarding this product (software) i designed for you, But that will by evening timeframe 😊🙏🏽 .
+4/2/26, 5:59 AM - 和约: Ok, let me know
+4/2/26, 5:59 AM - 和约: And it should include how to get full bookings non stop
+4/2/26, 2:12 PM - 和约: Hello
+ My colleague gave me your number and I have been trying to you 
+ Pls call me or how best  can l reach you
+4/2/26, 2:12 PM - 和约: My friend sent this, please respond to her 
+4/2/26, 2:13 PM - Joshua caleb: <Media omitted>
+4/2/26, 2:14 PM - Joshua caleb: Good evening 😊, Yes I received this message .
+4/7/26, 4:04 PM - Joshua caleb: Good evening ma'am
+4/7/26, 4:05 PM - Joshua caleb: Happy Easter holiday
+4/7/26, 4:07 PM - Joshua caleb: Hi 😊 I forgot to mention 
+The suggestion
+(Optional ) helpful idea on thursday i was working on Miss Nosa's project 
+
+— there is a very valuable next upgrade I’d recommend for House of Jesse.
+
+The biggest one is payment integration. This would allow guests to pay directly through the system, making bookings and renewals faster, smoother, and more professional while reducing manual payment checking from your side.
+
+Other strong upgrades are:
+
+exact room/bed allocation
+
+PDF invoice/receipt generation
+
+full system backup option
+
+
+And since your goal is to get bookings consistently, the next business step is also stronger visibility and conversion — helping more people find the hostel and complete bookings more easily.
+
+So in summary, the current system is already strong, but this next phase would make it more automated and even better for growth.
+
+If you want, I can structure it clearly as the next upgrade phase for you
+4/8/26, 2:10 AM - 和约: Good morning, great ideas, online payment collection platforms charge a %, I have a Selar account for another business so it could be a pain giving the amount I'm selling my product, we can explore it if there are more affordable options.
+
+Exact room/ bed allocated and booking will be awesome, I have that in my head but haven't figured how to identify the beds
+
+Auto receipt generation is good, eliminates manual work.
+
+Most important to me is the visibility, I could do all these when the business is making money
+4/8/26, 2:55 AM - Joshua caleb: Good morning ma'am 😊 thank you, I understand clearly. Since visibility is the most important to you right now, we can focus on that first as the next phase. That would be centered on helping House of Jesse appear more strongly online, attract the right audience, and convert more inquiries into bookings. Then the other upgrades like bed allocation, auto receipts, and payment integration can come later as the business grows. If you want, I can structure the visibility phase clearly for you.
+4/8/26, 5:50 AM - 和约: Yes pls go ahead
+4/8/26, 1:48 PM - Joshua caleb: Good evening ma😊
+
+Perfect. The visibility phase will focus on helping House of Jesse get found more easily online and turn more visitors into real inquiries/bookings.
+
+This will cover:
+
+stronger Google/search presence for hojhostel.com
+
+cleaner website positioning for trust and conversion
+
+better contact/booking flow
+
+preparation for later traffic from ads, referrals, and partnerships
+
+
+So the idea is: first make the business visible and conversion-ready, then push more audience to it.
+
+The cost for this phase is ₦70,000.
+(Any future ad budget itself will be separate.)
+
+If you’re okay with that, I can proceed any further questions I'll be glad to answer.
+4/10/26, 3:22 AM - 和约: Ok good morning, I will plan towards it
+4/10/26, 3:41 PM - Joshua caleb: Good evening ma , thank you so much for your cooperation and also i did a little bit of tweak and make hojhostel seo rank on google just a bonus service and as it's added to google search engine result it will improve performance and drive traffic (suggestion )
+4/10/26, 3:41 PM - Joshua caleb: you can try that out by searching for " hojhostel.com " on chrome browser
+4/10/26, 4:33 PM - Joshua caleb: and also i would like to express my gratitude towards the referral to your friend i did a really nice work for her , and also appreciating the trust out of blue i've been trying to reach out to some business and they do have trust issue , but on this side it was completely different case . i wish your business more success and growth . anyways i don't just render tech services , i render alot of IT related services like social media growth etc 😊
+4/10/26, 4:37 PM - 和约: Great🥰, I'm happy to hear she's satisfied, thank you for the bonus service, I appreciate🙏 When we are done with the HOJ 2, I will reach out for picture upload
+4/24/26, 9:04 AM - 和约: Good day to you? hope you are doing great? two things:
+No i can i have the cost for the suggestion on HOJ upgrade without payment integration? also can this have pictorial rep of the room during booking?
+no 2 i noticed that the single room kept showing occupied when moved out ( please take a look)
+4/24/26, 9:20 AM - 和约: Also its 15 bed space not 14, the extra one is among the 40k
+4/24/26, 9:51 AM - 和约: Also booking/ renewal  history of residents
+4/24/26, 11:33 AM - Joshua caleb: Good day ma I'm fine today😊
+
+For the HOJ upgrade (without payment integration),
+ I’ll:
+• add pictorial room displayb during booking
+• fix the room status issue
+• update bed space to 15 (including the ₦40k category)
+• update booking and renewal history
+• improve the booking flow
+
+This will make the system more accurate, visual, and easier to manage.
+
+The cost is ₦100,000.
+
+If you have any questions, please feel free to ask 👍
+4/24/26, 11:52 AM - Joshua caleb: Done for this part ✅ it's just configuration
+4/24/26, 12:45 PM - 和约: This is too much, I will offer 50k
+Including full system backup
+
+You missed the receipt generation part.
+4/24/26, 12:55 PM - Joshua caleb: I understand ma 😊
+
+Since the scope now includes the upgrade, receipt generation, and full system backup, it’s quite a bit of work.
+
+However, I can adjust it to ₦70,000 so everything is handled properly and delivered cleanly.
+
+Let me know if that works for you 👍 pls
+4/24/26, 1:03 PM - Joshua caleb: Just to clarify ma 😊
+
+Part of the reason for the adjustment is to ensure the system runs smoothly without issues.
+
+Features like receipt generation and continuous data updates require a stable setup, including proper server handling for backup and performance. This prevents errors, data loss, or system slowdowns as usage increases.
+
+I want to make sure everything works reliably for you long-term, not just temporarily 👍
+4/24/26, 1:26 PM - 和约: My business hasn't started making money ooo
+4/24/26, 1:26 PM - 和约: Biko it's 50k I have
+4/24/26, 1:26 PM - 和约: Pls help check why the single room is not showing available
+4/24/26, 1:27 PM - 和约: If we should proceed, how do we Identify the beds? 
+
+We are still renovating and the setup and pictures are not ready yet
+4/24/26, 1:47 PM - Joshua caleb: I understand ma 😊 and I truly appreciate you — especially for referring Miss Nosa, that really meant a lot to me.
+
+Because of that, I’ll support you fully on this.
+
+We can proceed with ₦50k, and I’ll handle everything we discussed — including fixing the issues, setting up the system properly, and preparing it for smooth operation.
+
+I’ll make sure everything is done clean and works reliably for you 👍
+
+Let me know so I can start immediately 🙂
+4/24/26, 1:53 PM - 和约: Thank you very much, I will surely refer more people because I appreciate your job and delivery.
+
+As mentioned, we do not have the room setup and the pictures yet. 
+
+Can we add those later?
+4/24/26, 2:10 PM - Joshua caleb: Yes ma 😊 that’s perfectly fine.
+
+We’ll start with the core setup now, and I’ll structure everything so it’s easy to add the room setup and pictures later without any issues.
+
+Once you’re ready, I’ll begin immediately and handle everything cleanly.
+
+To proceed, kindly confirm so I can share payment details and get started right away 👍
+4/24/26, 3:31 PM - 和约: Yes please go ahead
+4/24/26, 3:34 PM - 和约: I have also come up with room differenciation , the single room s will be captured as premium rooms.
+take a look and advise
+4/24/26, 3:34 PM - 和约: <Media omitted>
+4/24/26, 4:14 PM - Joshua caleb: 😊Ok ma well this looks good. I like the room differentiation idea, especially capturing the single rooms as premium rooms. It will help the system feel more organized and easier to manage. I’d only suggest we keep the labels simple and clear so both staff and guests can understand them easily. Once the room setup is ready, we can structure it properly and map each bed/room cleanly. <This message was edited>
+4/24/26, 4:19 PM - Joshua caleb: Below are my payment details:
+
+Account Name: Joshua Arinze Caleb
+
+Bank: Moniepoint MFB
+
+Account Number: 9060990946
+
+Once payment is confirmed, I’ll begin immediately at perfect work hour and keep you updated 👍
+4/25/26, 12:32 PM - 和约: <Media omitted>
+4/25/26, 12:34 PM - 和约: Pls look at my comments while you work on the upgrade
+4/25/26, 12:48 PM - Joshua caleb: <Media omitted>
+4/25/26, 6:29 PM - Joshua caleb: Good evening ma 😊 the upgrade is now ready. I have fixed the room status issue, updated the bed setup, added the booking/renewal history, receipt generation, and structured the system for the new room differentiation.
+And the room pictorial stuff in standby waiting for photo uploads anytime it's ready
+ Please take a look and let me know if everything is fine on your side.
+4/26/26, 6:27 AM - 和约: Thank you, I observed the following:
+
+15 bed space is in Hoj2 
+Address- Greenland estate, Olokonla- lagos
+
+Residents don't receive approved message and that contains our banking details instructions
+
+In settings I could add the message I need but I couldn't anymore.
+
+The full database setup , can it export as pdf, Excel,JSON is difficult to analyse.
+
+I didn't see the receipt generation
+
+I didn't understand what changed in the bed setup and room differenciation.
+4/26/26, 6:34 AM - Joshua caleb: Good morning ma ok thank you so much for the feedback may I ask what device you're using to access the admin dashboard? from recent screenshot it was an ios device . Well to analyze few things is that components in admin dashboard needs a much extended space to see functions.
+4/26/26, 6:36 AM - Joshua caleb: May I confirm if you have iPad , tablet or desktop computer and I would like you to sign out of the admin dashboard
+4/26/26, 6:36 AM - Joshua caleb: so new updates can reflect
+4/26/26, 6:36 AM - Joshua caleb: If it doesn't I'll fix it asap 😊
+4/26/26, 6:42 AM - Joshua caleb: <Media omitted>
+4/26/26, 6:42 AM - 和约: I used a tablet this morning
+4/26/26, 6:43 AM - 和约: Please where did you find this?
+4/26/26, 6:44 AM - Joshua caleb: This function exists in residents side on the admin dashboard
+4/26/26, 6:44 AM - Joshua caleb: of approved residents <This message was edited>
+4/26/26, 6:45 AM - Joshua caleb: This receipt function is in beta mode .
+4/26/26, 6:46 AM - 和约: Ok I will like again
+4/26/26, 6:46 AM - 和约: Help check other concerns
+4/26/26, 7:35 AM - 和约: The welcome message
+4/26/26, 7:35 AM - 和约: Do you still need me to sign out?
+4/26/26, 7:39 AM - Joshua caleb: yeah sure
+4/26/26, 7:39 AM - Joshua caleb: and clear cache and log back in
+4/26/26, 9:53 AM - Joshua caleb: Good afternoon ma , I have fixed this issues and mostly the database export I've made easier for you in csv ( excel ) more flexible for you . 
+The receipt and email approve notification side Is also fixed 😊
+4/26/26, 11:50 AM - 和约: Thank you, Ok I will check and revert
+4/26/26, 4:30 PM - 和约: I have gone through,
+
+The welcome message is good👍🏼
+
+15 rooms is HOJ 2 not HOJ 1please update there correct location.
+
+In terms of bedspace allocation and diffentiacion, what was done? <This message was edited>
+4/26/26, 4:32 PM - 和约: <Media omitted>
+4/26/26, 4:43 PM - 和约: Thank you for the broadcast feature, I thought it's for message to the residents but it didn't work.
+
+I booked and sent a broadcast message but didn't receive any messages
+
+Please let me know if I missed the intent
+4/26/26, 4:44 PM - 和约: It will be awesome if it can be linked to residents numbers as whatapp messages or email
+4/26/26, 4:51 PM - Joshua caleb: Good evening ma , you can update or delete that via the admin dashboard (listing ) side 
+And for differentiation part that needs much more complex to break down and structure to identify it to avoid break the existing feature
+4/26/26, 4:52 PM - Joshua caleb: That typo will be fixed
+4/26/26, 4:54 PM - Joshua caleb: For Brocast feature is just optional ( Beta )A/B Testing by me... it's just for alerting active residents regarding any issues like maintenance and many more .
+4/26/26, 4:58 PM - 和约: Ok I tried updating but it didn't work ( the correct address for 15 rooms)
+4/26/26, 4:58 PM - Joshua caleb: You mean Whatsapp notification 🔔 ? well that'll be a massive work load and different upgrade later because it'll be an integration and has different prices . but the Broadcast is basically for email notification ( Test mode )
+4/26/26, 4:58 PM - 和约: This is brilliant but the message didn't deliver, pls take a look, email is fine
+4/26/26, 5:02 PM - Joshua caleb: I'll work on that later on ..it's still under construction my major expectation is to ensure the functions you requested for are working.
+4/26/26, 5:04 PM - 和约: Ok
+4/26/26, 5:07 PM - Joshua caleb: Fixed ✅
+4/26/26, 5:09 PM - Joshua caleb: I understand well on this because it's too vague
+ what are you takes what we should call this "15 spaces " In the approved email notification
+4/26/26, 5:12 PM - Joshua caleb: If you have difficulties on it I may suggest one for you 😊
+4/26/26, 5:18 PM - 和约: Yeah I want the confirmation not too be for 15 spaces bcos it's one bed space that the individual booked.
+
+Please suggest what may work
+4/26/26, 5:25 PM - Joshua caleb: Yes, that makes sense since it’s just one bed space out of 15, it shouldn’t mention 15 spaces.
+
+We can simply use something clearer like “Bed Space Reservation Confirmation” or “1 Bed Space Booking Confirmation” so it reflects exactly what the guest booked.
+
+Let me know which one you prefer, or I can refine it further 😊 <This message was edited>
+4/27/26, 2:06 AM - 和约: They sound ok but refine it further let's see other options
+4/27/26, 10:55 AM - Joshua caleb: Good afternoon ma , how're you doing today ? i have fixed all you have pointed out
+4/27/26, 10:57 AM - Joshua caleb: in line with the broadcast function for notifying Active residents regarding maintainence and futher more <This message was edited>
+4/27/26, 1:15 PM - 和约: Thank you and good day
+What did you do about the 15 rooms notification?
+4/27/26, 1:17 PM - 和约: And the broadcast is working?
+Active residents will get in their email?
+4/27/26, 1:18 PM - Joshua caleb: Fixed
+4/27/26, 1:18 PM - Joshua caleb: Yup implemented it
+4/27/26, 1:22 PM - 和约: Ok thank you
+4/27/26, 1:22 PM - 和约: I will check later
+4/27/26, 1:53 PM - 和约: I spoted a challenge, I can't check in for a past dare;
+
+This is the challenge, guests sometimes don't renew the exact day as they should, when we click renew will it backdate?
+4/27/26, 2:21 PM - Joshua caleb: Yes ma Absolutely, did you encounter any bug ?
+4/27/26, 2:32 PM - 和约: It didn't go back to past date
+4/27/26, 2:32 PM - 和约: The check in, gave funny error
+4/27/26, 2:37 PM - Joshua caleb: Ok ma may I understand if you mean renewing tenant's duration ? 
+or check in
+4/27/26, 2:38 PM - 和约: Check-in <This message was edited>
+4/27/26, 2:40 PM - 和约: I presume renewal will be auto from checin date
+4/27/26, 2:40 PM - 和约: Pls correct me
+4/27/26, 2:42 PM - Joshua caleb: Clients makes booking ------- >Gets approved ----->
+-------> checks in ----> Rent expires ----- >either move out or extend duration
+4/27/26, 2:44 PM - 和约: Yes I meant we can't back date check in
+4/27/26, 2:52 PM - Joshua caleb: Ok ma🤔 still checking how that will make sense 
+I'll fix it's just a minor Adds on . do you have any other further issues ? Before I proceed with fixing this back date stuff to round up. 😊I would appreciate your feedback
+4/27/26, 3:02 PM - 和约: I don't think so
+4/27/26, 3:02 PM - 和约: Thank you
+4/28/26, 4:11 AM - Joshua caleb: Good morning ma , how're doing today i have fixed this issue regarding back dating feature i hope it matches your preferrences . 😊
+4/28/26, 4:12 AM - Joshua caleb: it seems you changed the admin credential i tried logging in but it's absolutely perfect
+4/28/26, 4:54 AM - 和约: Yes I changed it, do you need it
+4/28/26, 4:54 AM - 和约: Some active residents were moved out so I changed it to have absolute control
+4/28/26, 4:55 AM - Joshua caleb: Oh it's fine and sorry about that
+4/28/26, 5:02 AM - 和约: Thank you
+4/28/26, 5:05 AM - Joshua caleb: You're welcome ma 🤗
+5/4/26, 9:21 AM - 和约: Good day to you, I can't approve bookings.
+It will not respond, please take a look.
+
+Thank you
+5/4/26, 1:36 PM - 和约: <Media omitted>
+5/4/26, 3:07 PM - Joshua caleb: Good evening ma, may i have the password ?
+5/4/26, 3:11 PM - 和约: Try Muna2013
+muna2013
+5/4/26, 4:45 PM - Joshua caleb: Hello ma 😊 , i checked and there seems to be no issues although saw the interface for approval isn't friendly so i've adjusted it and also i've fixed the bot issue
+5/4/26, 4:45 PM - 和约: Ok let me check
+5/4/26, 4:46 PM - 和约: If I tap approve button, I will dim and freeze
+5/4/26, 4:46 PM - Joshua caleb: yeah i noticed that ma
+5/4/26, 4:53 PM - 和约: It looks ok now
+5/4/26, 4:54 PM - Joshua caleb: Thank you so much ma and it's great to hear that 😊 <This message was edited>
+6/8/26, 2:12 PM - 和约: Howdy
+The new house is ready, pls help add these pictures in the gallery and also take a look at the renew function, it's hanging when I click renew
+6/8/26, 2:14 PM - 和约: 
+6/8/26, 2:14 PM - 和约: <Media omitted>
+6/8/26, 2:14 PM - 和约: <Media omitted>
+6/8/26, 2:14 PM - 和约: <Media omitted>
+6/9/26, 4:05 AM - Joshua caleb: Good morning ma 😊, I'm great and you ? I hope all is going well . Ok I've updated the photos and also I'll look into the issue ( bug ) regarding the renewal function 🙏🏽
+6/9/26, 4:07 AM - 和约: Thank you🙏
+6/9/26, 4:04 PM - Joshua caleb: Good evening ma 😊, how're you doing ? sorry for late response in my home we're facing more of electricity issues barely having  electricity and my devices are dead . i've fixed the issue right now sorry about that system get too overwhelmed and stuff i hope it goes well for you
+6/9/26, 4:04 PM - Joshua caleb: fixed <This message was edited>
+6/9/26, 4:11 PM - 和约: Ohh sorry about that, explore solar energy.
+6/9/26, 4:11 PM - 和约: Thank you , I will check it out
+6/9/26, 4:34 PM - Joshua caleb: That would be a dream come true😊 , you're welcome ma take your time
+6/13/26, 6:39 AM - 和约: Good day
+6/13/26, 6:39 AM - 和约: Hope you are doing well?
+6/13/26, 6:40 AM - 和约: I want to be able to collect means of identification when clients are submitting the form
+6/13/26, 6:40 AM - 和约: Can I have that option and as mandatory?
+6/13/26, 6:40 AM - 和约: Then view the identification upload backend
+6/13/26, 4:21 PM - Joshua caleb: Good evening ma 😊, i'm fine and you ? Ok to pretty much understand what you mean by " Identification" may i know if you're referring to kyc e.g identity cards etc ? <This message was edited>
+6/13/26, 4:36 PM - 和约: Yes like driver license upload
+6/14/26, 3:00 PM - Joshua caleb: Good evening ma 😊, how're you today ? great sorry for the late response I was working a project to release an app on playstore 
+that's by the way 
+.
+Please I need a few quick clarifications about the ID upload:
+
+1. Which ID types should we accept?
+2. Do you want front only or front and back?
+3. Should it be view-only in the backend or also downloadable?
+4. Do you want an approval status like pending/approved/rejected?
+5. Should it be mandatory for every booking? <This message was edited>
+6/14/26, 3:12 PM - 和约: congratulations on the project completion;
+
+Any government ID will be accepted
+Only front is ok
+It will be downloadable
+Yes we want to be able to accept/reject the identification upload
+Yes it will be a mandatory field
+
+Thank you
+6/14/26, 4:41 PM - Joshua caleb: Ok ma😊 I can add this as a manual ID upload feature with backend review and status handling <This message was edited>
+6/14/26, 5:45 PM - Joshua caleb: Alright ma 😊, I’ve completed the ID upload feature.
+
+It now:
+
+- accepts any government ID
+- allows front side only
+- is mandatory on the form
+- can be viewed and downloaded in the backend
+- has accept/reject status handling
+
+Please kindly check it and let me know if everything looks okay or if you want any adjustments.
+6/15/26, 8:13 AM - 和约: Great, you are amazing
+6/15/26, 8:13 AM - 和约: Thank you very much
+6/15/26, 8:15 AM - 和约: We have started selling, we will revisit the optimizing option soon so they can be found easily online
+6/15/26, 8:17 AM - Joshua caleb: Good afternoon ma 😊, i appreciate your kindness you're highly welcomed
+6/15/26, 8:18 AM - Joshua caleb: that sounds like progress wishing more success to Hoj hostel <This message was edited>
+6/19/26, 10:00 AM - 和约: Good day, sorry to border you, please after approving the ID cards of residents, where can I access it later, is there a place I can view it again if not saved
+6/20/26, 4:50 PM - Joshua caleb: Good evening ma😊 , sorry for the late response i've fixed it <This message was edited>
+6/20/26, 4:50 PM - Joshua caleb: you can locate it through this guide
+6/20/26, 4:50 PM - Joshua caleb: Go to the Residents page (/admin/residents).
+Find the resident and click the File/Document icon on the far right (View History & Receipts).
+On their detail page, right under their Phone, Email, and Due Dates on the left side, there is now a permanent "ID Document: View Document" link.
+6/21/26, 2:54 AM - 和约: Thank you very much, I will check.
+Good morning
+6/21/26, 7:07 AM - Joshua caleb: Good morning ma 😊, ok sure take your time
+6/21/26, 7:13 AM - Joshua caleb: Fixed it <This message was edited>
+6/21/26, 7:18 AM - Joshua caleb: . <This message was edited>
+6/29/26, 4:53 AM - 和约: Good morning
+6/29/26, 4:53 AM - 和约: I will be sharing your contact with a friend
+6/29/26, 4:54 AM - 和约: Note: he's not educated, please build him a good product that I will be proud of
+
+He may communicate more with phone calls, hope you are open to that
+6/29/26, 4:56 AM - Joshua caleb: Good morning ma😊, how're you doing today ? Great . I appreciate  sure I will do that .
+6/29/26, 5:16 AM - Joshua caleb: +234 802 657 1462
+
+I received a phone call from him and i responded on a friendly sentence regarding his project I'll render good services to him 😊ma <This message was edited>
+6/29/26, 5:18 AM - 和约: Thank you
+7/1/26, 8:10 AM - Joshua caleb: Good afternoon ma😊, how're doing ? Great just quick heads up about your referral is bit
+ incompliance I hope all is well ? <This message was edited>
+7/1/26, 8:57 AM - 和约: Good day
+7/1/26, 8:58 AM - 和约: I'm well, I don't understand the message, did he reach out?
+7/1/26, 10:50 AM - Joshua caleb: Not really ma he hasn't reached out for conclusions regarding his project yet
+7/1/26, 10:51 AM - Joshua caleb: 
+7/1/26, 10:51 AM - Joshua caleb: <Media omitted>
+7/1/26, 10:51 AM - Joshua caleb: <Media omitted>
+7/1/26, 10:51 AM - Joshua caleb: <Media omitted>
+7/1/26, 10:51 AM - Joshua caleb: <Media omitted>
+7/1/26, 11:15 AM - 和约: Ok he will
+7/1/26, 11:32 AM - Joshua caleb: Alright thank you so much ma 🙏🏽😊
+7/7/26, 11:15 AM - 和约: Good day
+7/7/26, 11:15 AM - 和约: Please let me know when you're available
+7/7/26, 6:06 PM - Joshua caleb: Good evening ma 😊, how're you doing today ? Great what' up with the message
+7/8/26, 3:57 AM - 和约: Sorry I slept off
+I'm thinking if we can have chats on the site apart from directing to Whatsapp
+
+Whatsapp option will also be there
+Secondly can the braodcast be on their Whatsapp ( the number they used in booking)
+
+
+Reasons being that our Whatsapp keep getting banned ( yet to figure out the reason)
+
+Most don't check their emails to see broadcast messages.
+7/8/26, 7:14 AM - Joshua caleb: Good morning ma 😊, I’ve been thinking through the chat and broadcast feature properly so I can keep it clear and organized.
+
+What I can do is divide it into parts:
+
+1. Basic website chat0/message box — this will let clients send messages directly from the website, and I can also make the messages visible in the backend for easy follow-up.
+
+
+2. WhatsApp option — I can still keep the WhatsApp button there as a contact option, so clients can still reach you through WhatsApp too.
+
+
+3. Broadcast feature — if you want announcements to go to booked clients, that can be handled as a separate module because it involves messaging setup and delivery logic.
+
+
+4. AI-assisted notifications — this can also be built as an upgrade if you want smarter broadcasting through WhatsApp, SMS, and even calls, but that will be a more advanced feature.
+
+
+
+So basically, the basic chat/message box is one part, the WhatsApp broadcast is another part, and the AI notification system is a separate upgrade. Please let me know which one you want first, ma, so I can price and set it up properly. <This message was edited>
+7/8/26, 11:35 AM - 和约: Ok I already have 1 and two
+
+I will like have no 3 , broadcast delivered to Whatsapp
+
+And no 1
+7/8/26, 12:01 PM - 和约: Ok I will like to have a web life chat
+
+Since I'm having issues with Whatsapp, I'm considering unlinking it but will want notification for prompt response
+
+And
+
+broadcast delivered to Whatsapp
+7/8/26, 12:06 PM - 和约: I also want to have a FAQ on the page
+7/8/26, 12:15 PM - 和约: What does AI notification system mean
+7/8/26, 12:40 PM - 和约: Frequently Asked Questions (FAQs)
+
+1. What are your accommodation rates?
+
+Our rooms are charged weekly.
+
+Premium Rooms
+
+Single Room (Private) – ₦70,000/week
+
+Single Room (Private) – ₦40,000/week
+
+Shared Rooms – ₦40,000/week per person
+
+2 persons in a room
+
+3 persons in a room
+
+4 persons in a room
+
+Shared Rooms – ₦30,000/week per person
+
+2 persons in a room
+
+3 persons in a room
+
+4 persons in a room
+
+If you intend to stay for one month, simply multiply the weekly rate by 4 weeks.
+
+2. Where are your hostels located?
+
+We currently have two locations:
+
+Golden Ray Estate, Olokonla, Ajah, Lagos.
+
+Greenland Estate, Olokonla, Ajah, Lagos.
+
+3. Can I reserve a room before I arrive?
+
+No. Rooms are allocated on a first come, first served basis. Availability changes regularly, so we recommend contacting us when you're ready to move in.
+
+4. Do you offer discounts?
+
+Yes. Discounts may be available depending on your stay duration and room availability. Please contact us to discuss.
+
+5. Do you have any other hostel locations?
+
+At the moment, we only operate our two hostels in Olokonla, Ajah, Lagos. We will announce any new locations on our website and social media.
+
+6. What is included in the accommodation?
+
+Our hostels are designed to provide a comfortable living experience. Amenities include:
+
+High-speed internet
+
+Solar backup
+
+Generator backup
+
+Functional kitchen
+
+Clean and secure environment
+
+Amenities may vary slightly by location.
+
+7. Who can stay in the hostel?
+
+Our accommodation is suitable for students, interns, NYSC members, young professionals, and anyone looking for safe and affordable short- or medium-term accommodation.
+
+8. How do I make payment?
+
+Payment is made before check-in. Our team will provide the payment details once your preferred room is available.
+
+9. Can I inspect the hostel before paying?
+
+Yes. We encourage prospective guests to inspect the property before making payment, subject to scheduling and availability.
+
+10. How do I know if a room is available?
+
+Room availability changes frequently. Please contact @ https://www.hojhostel.com/  or phone to confirm current availability before visiting.
+7/8/26, 1:18 PM - Joshua caleb: Good day ma 😊, thank you for the clarification. I now understand the direction clearly.
+
+So what you want is:
+
+• A live chat on the website so clients can message directly there.
+
+• A broadcast system that sends messages to the WhatsApp number used during booking.
+
+• A FAQ section on the page.
+
+The AI notification system simply means an automatic alert system that notifies you immediately whenever a client sends a message or makes a booking, so you can respond faster. It can also send reminder notifications to tenants before their stay or rent is due.
+
+As a more advanced option, I can also build an AI support assistant that can answer common questions, assist visitors, and automatically remind tenants before their rent is due.
+
+I'll organize everything in that direction and keep it simple and practical for the site, ma. 😊
+7/8/26, 1:57 PM - 和约: Yes this is good
+7/8/26, 1:58 PM - 和约: But AI assistant will come later as Nigerians like to converse with humans
+7/8/26, 2:03 PM - Joshua caleb: Perfect ma 😊. I agree with you. We can introduce the AI assistant later and focus on the human interaction first.
+
+For this phase, the scope will include:
+• Live website chat.
+• WhatsApp broadcast to clients using the booking number.
+• FAQ section.
+
+Since these are new features outside the current scope of the project, I'll prepare the implementation plan and the additional cost for this phase before I begin, so everything is clear and transparent.
+
+Once you're comfortable with it, I'll proceed immediately, ma.
+7/8/26, 2:06 PM - 和约: Pls proceed
+7/8/26, 2:09 PM - 和约: Let me know the additional cost and delivery time so I can look into it
+7/8/26, 2:14 PM - Joshua caleb: Ok ma 😊
+
+For the additional features:
+• Live website chat
+• WhatsApp broadcast integration to clients' booking numbers
+• FAQ section
+
+The additional cost will be ₦85,000.
+
+The estimated delivery time is 2-3 working days, as the WhatsApp broadcast integration requires proper setup and testing to ensure everything works reliably.
+
+Once approved, I'll begin implementation immediately and keep you updated on the progress. Thank you, ma. 😊
+7/8/26, 2:16 PM - 和约: The cost is high ooo
+I will.pay 50k
+But I need the Live web chat active soonest
+
+I'm also sure the FAQ can be done sooner
+
+The braodcast can be delivered in 2-3 working days
+7/8/26, 2:24 PM - Joshua caleb: That's fine😊, ma. I appreciate it. If possible, can we meet at ₦60,000 since the WhatsApp integration requires additional implementation and testing? I'll prioritize the live chat and FAQ immediately, then complete the broadcast within the agreed timeline
+7/8/26, 2:24 PM - 和约: Bikooo
+7/8/26, 2:25 PM - 和约: I don't have 60k
+7/8/26, 2:26 PM - Joshua caleb: No problem ma 😊. I'll work with the ₦50,000.
+
+For this phase, it will cover: • Live website chat. • FAQ section.
+ • WhatsApp broadcast integration.
+
+I'll prioritize the live chat and FAQ first, then complete the WhatsApp broadcast within the agreed timeline.
+
+Once payment is received 
+
+ I'll get started right away. 😊
+7/8/26, 2:27 PM - Joshua caleb: 9060990946
+Moniepoint 
+Joshua arinze caleb
+7/8/26, 3:24 PM - 和约: I sent from JCJ account
+7/8/26, 3:24 PM - 和约: I couldn't send receipt
+7/8/26, 3:24 PM - 和约: Pls confirm
+7/8/26, 4:45 PM - Joshua caleb: <Media omitted>
+7/8/26, 4:45 PM - Joshua caleb: <Media omitted>
+7/8/26, 4:46 PM - Joshua caleb: Sorry for the late response Payment received successfully, ma. Thank you very much. 😊
+I'll begin work immediately and keep you updated on the progress. I'll prioritize the live website chat and FAQ first, then proceed with the WhatsApp broadcast integration as discussed.
+If any information is needed I'll reach out
+Thank you once again, ma. <This message was edited>
+7/8/26, 7:31 PM - Joshua caleb: Hello ma 😊I already completed the first prioritized work the live chat is working on the 
+Like wise the FAQs 
+
+The only work close to completion is whatsapp broadcasting which will require complex set up from your end . 
+Although you made mention of your whatsapp business getting banned back and forth .
+7/9/26, 6:28 AM - Joshua caleb: Good morning ma 😊, how're you doing ? Great just reaching out regarding the live chat support on the site i setted up here is a quick guide to use to it so you don't go to admin dashboard for managing chat support                                                                                                                                                                                           *Step 1 ( Download Tawk.to ) from your app store                                                                                                         *Step 2 ( Login using the credentials below )                                                                                                                           --------- Email : info@hojhostel.com ,     Password: TRpTPhKayDFFH8n                                                                                 Once you've downloaded the application login with the credentials above after that you can test it by visiting the homepage of Hojhostel and you'll see a Chat icon pop up on Right side try messaging as a client you will get a high notification alert regarding a new chat request you can simply open it from your app and get into conversation with the consumer
+7/9/26, 6:29 AM - Joshua caleb: <Media omitted>
+7/9/26, 6:30 AM - Joshua caleb: The above image is a description of how it looks like on the public users end on their device
+7/9/26, 6:37 AM - 和约: Hello , ok I will check it out and respond.
+7/9/26, 6:56 AM - Joshua caleb: Alright ma to get started regarding the whatsapp business set up i would like to confirm if you have Meta business account ?(facebook) actually if so i believe you have a personal account connected to it to avoid risk i've did some investigations on your facebook profile facebook.com/azubike.ella it seems you have really good record there i would advice you to get a meta verified check <This message was edited>
+7/9/26, 6:59 AM - Joshua caleb: probably like N4,500 /month it might be N300 for the first month  can't conclude on it yet but it'll help alot reducing ban risks on meta products you use it's worth the shot <This message was edited>
+7/9/26, 7:00 AM - Joshua caleb: after that i can walk you through on the next step so we can get this done
+7/9/26, 8:14 AM - 和约: Oh really?
+7/9/26, 8:14 AM - 和约: Yes that's my profile
+7/9/26, 8:15 AM - 和约: I also think my number is linked to account
+7/9/26, 8:15 AM - 和约: I will look into it
+7/9/26, 8:20 AM - 和约: Do you want me to do the verification thing before you continue?
+7/9/26, 8:23 AM - Joshua caleb: Yes ma 😊 , I wouldn't risk getting your Facebook account  banned because Facebook's algorithm regarding business activities are really strict
+7/9/26, 8:31 AM - 和约: I see
+7/9/26, 8:32 AM - 和约: I will look into it
+7/9/26, 8:39 AM - Joshua caleb: Alright😊 ma take your time
+7/10/26, 5:18 AM - Joshua caleb: Good morning ma 😊, how're you doing today ? Great just quick heads regarding your meta account if it's successful on your end
+7/10/26, 5:19 AM - Joshua caleb: any progress so far ?
+7/11/26, 5:02 AM - 和约: Good morning
+7/11/26, 5:02 AM - 和约: Sorry I was traveling and just setting down
+7/11/26, 5:02 AM - 和约: I will look into it this weekend🙏
+7/11/26, 8:12 AM - Joshua caleb: Good afternoon ma 😊, alright sure take your time.
+7/16/26, 4:57 AM - 和约: Good day to you, we have identified the reason we are having issues with Whatsapp. 
+
+We send estate access codes to guests alot using Whatsapp, now we have changed to sms and the ban stopped
+7/16/26, 4:57 AM - 和约: So you can proceed with the remaining project
+7/16/26, 6:45 AM - Joshua caleb: Good morning Ma 😊 how're doing today ? Great, 
+So glad regarding the overpassing of the WhatsApp ban .
+
+do you already have a WhatsApp Business account connected to a Meta Business account, or are we setting it up from scratch?
+7/16/26, 6:48 AM - 和约: Sorry I don't understand the question
+7/16/26, 6:48 AM - 和约: I have a Whatsapp for the business
+7/16/26, 6:48 AM - 和约: But connecting to mete business is where I got confused
+7/16/26, 3:29 PM - Joshua caleb: Good evening ma 
+No worries, ma 😊. Since you already have WhatsApp Business, the remaining step is to set up the Meta Business side and give me developer access so I can connect it securely to the website.
+
+I’ll send you the email address to invite. I’ll also guide you step by step through where to add me, so you won’t need to share your Facebook password or login details with me.
+
+Once I have the required access, I’ll proceed immediately with the WhatsApp broadcast integration, ma.
+7/16/26, 8:33 PM - 和约: Ok , thank you, pls let me know when you are ready <This message was edited>
+7/17/26, 8:01 AM - Joshua caleb: Good afternoon ma how're you doing today? Great😊. I’m ready for the Meta Business setup now.
+
+Please use this email to invite me to your Meta Business account as a developer/admin:
+
+familymummy372@gmail.com
+
+Once the invitation is sent, kindly let me know so I can accept it and continue with the WhatsApp broadcast integration immediately. <This message was edited>
+7/17/26, 8:18 AM - 和约: Ok I will try it now
+7/17/26, 8:19 AM - 和约: What do I do with the email
+7/17/26, 8:31 AM - Joshua caleb: No problem ma 😊. Please open your Meta Business Suite, then go to:
+
+Settings → People → Invite people
+
+Enter this email:
+
+familymummy372@gmail.com
+
+Then give me access to the business account and WhatsApp assets. Once the invitation is sent, kindly let me know and I’ll accept it immediately.
+
+If you don’t see the option, please send me a screenshot and I’ll guide you step by step, ma.
+7/17/26, 9:01 AM - 和约: Partial or full access
+7/17/26, 9:05 AM - Joshua caleb: Partial access please, ma 😊.
+
+After selecting partial access, kindly give me access to the WhatsApp Business account and the related business assets needed for the integration.
+
+There is no need to give me full control of your entire Meta Business account.
+7/17/26, 9:19 AM - 和约: <Media omitted>
+7/17/26, 9:26 AM - Joshua caleb: Thank you, ma 😊. Please tap Send request.
+
+Once the invitation reaches my email, I’ll accept it immediately.
+
+After that, we may need to use Meta Business Suite on a computer to assign the WhatsApp Business account to me, because this current invitation only gives basic portfolio access.
+
+Also, please confirm that the coachme_by_ella business portfolio is the one connected to, or intended to manage, the HOJ Hostel WhatsApp Business number, ma.
+7/17/26, 2:19 PM - 和约: That's how it's showing
+7/17/26, 2:19 PM - 和约: I don't know how else to navigate
+7/17/26, 4:42 PM - Joshua caleb: Good evening ma😊 , i would suggest using your pc for this since options shown on your mobile device are really minimal and it might end up not helping out and really need to get done with this last phase of project regarding whatsapp broadcasting features . if it's becoming difficult on you end i think manual broadcasting with whatsapp's existing features is fine but it's really complex and i wouldn't like you to stress on that <This message was edited>
+7/19/26, 6:36 AM - Joshua caleb: Good morning ma 😊, how're you doing today ? Great reaching out regarding our last step just quicks heads up regarding the progress
+7/19/26, 7:34 AM - 和约: Ok , I traveled and do not have a PC with me, I will try it next weekend when I'm back
+7/19/26, 11:14 AM - Joshua caleb: Ok😊ma,  sorry about the inconveniences take care . When you're ready for that feel free to reach out to me
+8/1/26, 3:14 AM - 和约: Ok good morning
+8/1/26, 3:15 AM - 和约: I'm ready, when you can please let me know what to do
+8/1/26, 3:15 AM - 和约: How do I access business suite on a laptop?
+8/6/26, 3:48 AM - Joshua caleb: Good morning ma 😊. how're you doing today ? Great i’m very sorry for the delayed response been hooked up with alot of tasks recently.
+
+To access Meta Business Suite on your laptop, please open your browser and go to Meta Business Suite, then log in with the Facebook account connected to your business.
+
+Once you’re inside, kindly let me know or send me a screenshot of the page you see, and I’ll guide you through the remaining steps to assign the required access and complete the WhatsApp broadcast setup.
+
+Thank you for your patience, ma.
+8/6/26, 4:26 AM - Joshua caleb: Business.facebook.com
+8/6/26, 4:27 AM - Joshua caleb: or Business.meta.com
+8/6/26, 4:29 AM - 和约: Ok I will try
+8/6/26, 4:29 AM - 和约: Good morning
+8/6/26, 4:31 AM - Joshua caleb: Ok ma please take your time 😊
+8/10/26, 8:46 AM - Joshua caleb: Good afternoon ma 😊, how're you doing ? Great just quick heads up regarding the process if it's going smooth on your end
+8/10/26, 9:19 AM - 和约: Hello
+8/10/26, 9:19 AM - 和约: I'm doing great
+8/10/26, 9:19 AM - 和约: I have not been able to
+8/10/26, 9:19 AM - 和约: Please remind me what we wish to achieve again?
+8/10/26, 9:21 AM - 和约: The broadcast via WhatsApp right
+8/10/26, 9:21 AM - 和约: Is that the only way to integrate it?
+8/10/26, 9:28 AM - Joshua caleb: Yes ma 😊, the goal is still the WhatsApp broadcast feature so you can send announcements and updates directly to the WhatsApp numbers clients used during booking.
+
+The Meta Business/WhatsApp Business Platform route is the official and safest way to integrate it properly with the website, especially for long-term use.
+
+There are other third-party options, but since we want something stable and professional that reduces the risk of restrictions, I recommend we continue with the official Meta setup.
+
+Once the access is completed, I’ll handle the technical integration from my end and make the process simple for you, ma. 😊
+8/10/26, 9:30 AM - 和约: Ok in will try this evening
+8/10/26, 9:34 AM - Joshua caleb: Ok ma please take your time and quick heads up regarding your friend I think he's unresponsive and might have trust issues 😅 I really want to extend my services to people (referrals) I rely heavily on my job to ensure all client's satisfaction 🙏🏽
+8/10/26, 1:05 PM - 和约: Ok I will reach out to him
+8/10/26, 1:16 PM - 和约: I have sent the invite
+8/10/26, 1:26 PM - Joshua caleb: Ok ma 😊I'll be glad
+8/10/26, 1:26 PM - Joshua caleb: alright sure I'll check it out
+8/16/26, 10:02 AM - Joshua caleb: Good afternoon ma 😊, how are you doing today?
+
+I’m really sorry for the late feedback and any inconvenience. I was quite sick for the past few days and wasn’t able to work properly, but I’m feeling better now.
+
+Today I quickly rounded up the remaining setup and tested the WhatsApp feature on my end, and everything worked successfully.
+
+Please let me know when you’ll be available or free (active ) online, so I can connect the HOJ Hostel WhatsApp Business number and proceed with the verification process to submit it to meta , ma. 😊 <This message was edited>
+8/16/26, 11:04 AM - 和约: Good day and happy Sunday
+8/16/26, 11:04 AM - 和约: My manager is with the phone and receives messages
+8/16/26, 11:05 AM - 和约: But we can have a 3way call when you are ready
+8/17/26, 2:05 AM - Joshua caleb: Good morning ma 😊, how're you today ? Great .
+Well yeah sure I can keep up at 4pm today if that will be possible. all I just need is the phone number of hoj hostel used on business WhatsApp and someone has to be active on the line to send a verification token sent by meta to me  so I can submit it to them for review
+8/17/26, 2:22 AM - 和约: Ok good morning
+8/17/26, 2:22 AM - 和约: She will chat you up
+8/17/26, 2:25 AM - Joshua caleb: Ok ma 👌😊, sure
+8/17/26, 11:50 AM - Joshua caleb: Good evening ma 😊. I’ve reviewed the WhatsApp setup properly.
+
+Since the current HOJ WhatsApp number is already actively being used on WhatsApp Business for customer support, the safest and fastest option is to leave that number as the customer help line and use a separate WhatsApp number specifically for the broadcast system.
+
+That way, the existing customer support WhatsApp remains untouched, while the new number will be connected to the website for sending announcements and updates to clients from the admin dashboard.
+
+This will also make the setup cleaner and reduce the risk of disrupting the WhatsApp number you already use daily.
+
+If this is okay with you, ma, please provide a new number that can receive the Meta verification code, and I’ll proceed with the broadcast integration immediately.
+8/17/26, 11:53 AM - 和约: Can I use my personal number which is also in use on business Whatsapp
+8/17/26, 11:54 AM - Joshua caleb: Yes ma 😊, it can be a personal number, but since that particular number is already being used on WhatsApp Business, we would run into the same restriction again.
+
+For the fastest and safest setup, we need a separate number that is not currently registered on WhatsApp or WhatsApp Business. It can simply be a new SIM/number that can receive the Meta verification code.
+
+That number will then be dedicated to the HOJ broadcast system, while your existing numbers can continue being used normally for customer support, ma.
+8/17/26, 11:55 AM - Joshua caleb: For the fastest and safest setup, we need a separate number that is not currently registered on WhatsApp or WhatsApp Business. It can simply be a new SIM/number that can receive the Meta verification code.
+8/17/26, 11:56 AM - 和约: But can I make and receive call with it?
+8/17/26, 11:57 AM - Joshua caleb: Yes ma 😊, you can still make and receive normal phone calls and SMS with the new number.
+
+We’ll only be using its WhatsApp side for the broadcast system, so the SIM itself will still work normally for calls and text messages.
+
+That makes it suitable for this setup, ma.
+8/17/26, 11:58 AM - 和约: Ok
+8/17/26, 11:58 AM - 和约: Try +234 806 061 1148
+8/17/26, 11:59 AM - Joshua caleb: ok ma
+8/17/26, 11:59 AM - Joshua caleb: on it
+8/17/26, 12:06 PM - Joshua caleb: unfortunately this number is already is on whatsapp
+8/17/26, 12:07 PM - Joshua caleb: <Media omitted>
+8/17/26, 12:08 PM - 和约: Let me see and disconnect
+8/17/26, 12:09 PM - Joshua caleb: Alright ma 😊please take your time
+8/17/26, 12:12 PM - 和约: Pls check now
+8/17/26, 12:13 PM - Joshua caleb: Ok ma may i confirm if you deleted the account from settings ?
+8/17/26, 12:14 PM - 和约: No we logged ofg
+8/17/26, 12:14 PM - 和约: Logged out
+8/17/26, 12:15 PM - Joshua caleb: Well it has to be closure of the account and logging out won't disconnect it from whatsapp it just stays there <This message was edited>
+8/17/26, 12:16 PM - 和约: What do we do?
+8/17/26, 12:16 PM - Joshua caleb: can you delete a whatsapp account ?
+8/17/26, 12:16 PM - 和约: Let's check
+8/17/26, 12:17 PM - Joshua caleb: Ok ma When you log back in please go the settings and you'll find " account" section <This message was edited>
+8/17/26, 12:19 PM - 和约: Let me find a fresh number
+8/17/26, 12:19 PM - 和约: Will get back
+8/17/26, 12:19 PM - Joshua caleb: Ok ma😊 take your time
+8/17/26, 12:20 PM - Joshua caleb: and ensure it's not used on whatsapp
+8/17/26, 12:21 PM - 和约: +234 9159999589
+Please check this one
+8/17/26, 12:21 PM - 和约: If this doesn't work I will have to register a new number
+8/17/26, 12:21 PM - Joshua caleb: <Media omitted>
+8/17/26, 12:22 PM - Joshua caleb: Ok ma please check a code was sent in sms
+8/17/26, 12:22 PM - 和约: 593825
+8/18/26, 2:43 AM - 和约: Good morning
+Please let me know the update
+8/18/26, 3:59 AM - Joshua caleb: Good morning ma 😊, how're you doing today ? Great
+8/18/26, 3:59 AM - Joshua caleb: Yeah the best part is everything are completed pretty well I've rounded up <This message was edited>
+8/18/26, 3:59 AM - Joshua caleb: you can test it out
+8/18/26, 4:00 AM - Joshua caleb: I believe you received a broadcast test message on whatsapp
+8/18/26, 4:06 AM - Joshua caleb: 🎉
+8/18/26, 4:06 AM - Joshua caleb: 🎉 🎊🎊🎊🎊
+8/18/26, 5:53 AM - 和约: Blessed morning
+8/18/26, 5:54 AM - 和约: Ok
+8/18/26, 5:56 AM - 和约: I didn't but I will test it now
+8/19/26, 2:43 AM - Joshua caleb: Good morning ma 😊, how're you doing today ? Great i just checked you made an attempt to send a broadcast it didn't go through
+8/19/26, 2:44 AM - Joshua caleb: please note that the Meta template " category " is for me as a technical expert i use it to trace issues <This message was edited>
+8/19/26, 2:44 AM - Joshua caleb: kindly use the custom option alright ? tap on " Custom Text" and compile your message <This message was edited>
+8/19/26, 2:45 AM - Joshua caleb: and send
+8/19/26, 2:47 AM - Joshua caleb: <Media omitted>
+8/19/26, 3:00 AM - 和约: ohh thank you
+8/19/26, 3:00 AM - 和约: I will try it
+8/19/26, 3:00 AM - 和约: Good morning and have a great day
+8/20/26, 10:20 AM - Joshua caleb: Good afternoon ma 😊, how are you doing today? I hope your day is going well.
+
+I wanted to briefly share something with you when you’re free. It’s a project my brother and I have been building for some time now, and I believe you may find it interesting.
+
+Please let me know when you’re available, ma.
+8/20/26, 10:20 AM - 和约: I'm always free to talk business
+8/20/26, 10:21 AM - 和约: Call when you can
+8/20/26, 10:34 AM - Joshua caleb: Alright ma 😊, thank you. I really appreciate that. I’ll give you a call shortly. It’s about an AI technology project my brother and I have already developed and launched, and I’d like to briefly show you where we are with it and discuss a possible business/investment opportunity with you.
+8/20/26, 10:42 AM - Joshua caleb: 
+8/20/26, 10:42 AM - Joshua caleb: 
+8/20/26, 10:55 AM - Joshua caleb: 
+8/20/26, 12:09 PM - Joshua caleb: Hi ma 😊, thank you again for the conversation earlier.
+
+Davora is already live on the web and the Android app is currently in Play Store closed testing. 
+
+Our main limitation now is infrastructure — server scaling, API capacity, database performance, redundancy and uptime.
+
+Our next milestone is to strengthen the platform so it can scale toward about 100,000 users.
+
+For this phase, we are looking to raise approximately ₦7,500,000 for infrastructure and API expansion.
+
+We are not looking for a loan. We would like to bring you in as an early investor, with the investment structure and percentage properly discussed and documented based on what is fair to both sides.
+
+Here ma is davora.xyz link for preview 😊.
+8/20/26, 1:49 PM - 和约: Ok please let me look at this and get back in 24hrs
+8/20/26, 4:39 PM - Joshua caleb: Good evening Alright ma 😊, thank you. Please take your time to review it properly. I’ll be available whenever you’re ready to discuss further
+8/22/26, 4:10 AM - 和约: Good morning
+The link is requesting login details
+8/22/26, 4:10 AM - 和约: I will like to preview
+8/22/26, 5:18 AM - Joshua caleb: Good morning ma 😊. Yes, the main link currently opens through the login page.
+
+I have prepared test credentials for you so you can preview Davora properly without creating a new account.
+
+Login details:
+
+Email: josh.tech.expert.ai@gmail.com
+
+Password: Pokerjomer900@
+
+You can use these credentials to log in and explore the platform. Please feel free to test the available features, ma, and I’ll be available if you have any questions while reviewing it. 😊
+8/24/26, 11:24 AM - Joshua caleb: Good evening ma 😊, how're you doing today ?Great just checking in regarding Davora.
+
+I hope you were able to access the test account and preview the platform successfully. I just wanted to confirm everything worked properly on your end and if you have any questions for me after reviewing it.
+
+I’ll be available whenever you’re ready to discuss further, ma. <This message was edited>
+8/29/26, 11:03 AM - 和约: Good evening to you, apologies for my delayed response, and yes I was able to access it, it look like ChatGPT , it's a great concept, I tried to peach it to my partner and that was what too long, he likes the idea but concerned Abt the timing as we are working on a new hostel which is taking a lot of resources, we hope to be part of your upcoming projects🙏
+8/29/26, 12:47 PM - Joshua caleb: Good evening ma 😊, how're you doing today ? Great thank you very much for taking the time to review Davora and also share it with your partner.
+
+ I really appreciate the feedback and I completely understand the timing, especially with the new hostel project taking priority at the moment.
+
+
+I’m glad you both like the concept. 
+
+We’ll continue developing and growing Davora from our end, and hopefully there will be an opportunity for us to work together on it or another project in the future.
+
+
+Thank you again for your support and encouragement, ma 🙏🏽😊
+9/30/26, 6:31 AM - 和约: Good morning🔆
+I trust you are doing great?
+I'm wondering if we can have a QR code for bookings
+
+So clients can just scan and it takes them straight to bookings.
+
+Also can the site remember people's name eg if I have booked earlier and on the subsequent bookings my name's can auto populate ?
+9/30/26, 6:31 AM - 和约: Thinking of a better experience for the residents
+9/30/26, 10:15 AM - Joshua caleb: Good afternoon ma 😊, I'm great absolutely. Well yes i understand what you mean.
+
+We can create a QR code that takes clients directly to the booking page, so they can simply scan and proceed with their reservation.
+
+For returning residents, we can also improve the booking experience so that when someone who has booked before returns, their existing details can be recognized and relevant information automatically populated, making subsequent bookings much faster and easier.
+
+Since these are additional features outside the previous update, I can handle both as a new update package for ₦60,000, including the development, database integration, mobile-friendly interface and testing.
+
+I should be able to complete the update within 48 hours, ma. 😊🙏🏽 <This message was edited>
+9/30/26, 12:08 PM - 和约: Ok , also to make it easier for those extending, can the option of emergency contact, uploading identification not be mandatory for every contact already previously captured.
+
+Also the broadcast is not working, please label residents status correctly eg active residents, checked out residents- lastly I think charging 60k for additional feature is pricey, 
+
+
+
+The broadcast is not working, it's expected to
+9/30/26, 12:12 PM - 和约: You can also suggest other features that can encourage clients to use the site
+9/30/26, 12:59 PM - Joshua caleb: Yes ma, I understand. For the returning residents, I can make the emergency contact and ID upload optional where their information has already been captured, so they won't have to repeatedly provide the same details
+This can be done with proper logic that detect the clients information to ensure that ID information won't be needed if the Client has already checked in before.
+
+I’ll also check the broadcast issue and the resident status labels to identify what is causing the problem.
+
+For the ₦60,000 update, I can keep the main scope focused on the QR booking, returning-resident autofill and the booking experience improvements. 
+
+The broadcast correction and any additional system improvements can be handled separately once I review them, especially since they involve the existing backend and WhatsApp integration.
+
+I’ll also put together a few practical features that can encourage residents to book directly through the website  and we can decide which ones are worth adding.
+
+That way we can keep the current update manageable and avoid adding too much into one package, ma. 😊🙏
+9/30/26, 1:01 PM - Joshua caleb: (Suggestion)" When I'm done with the Qr code structure I'll you QR code that will be placed  at the hostel/reception → instant booking , Booking confirmation page + WhatsApp confirmation Sent to client When booking is approved ( this is if there number is on whatsapp )" <This message was edited>
+10/6/26, 3:25 AM - Joshua caleb: Good morning ma 😊
+
+Hope you're doing well. Just following up on the Hoj Hostel updates we discussed last week.
+
+Whenever you're ready, kindly let me know which of the proposed improvements you'd like us to proceed with, and I'll finalize the scope and timeline accordingly.
+
+I'll also review the broadcast issue and resident-status updates as discussed, so we can properly separate the fixes from the new feature additions.
+
+Thank you ma 🙏
+10/7/26, 3:06 AM - 和约: Ok thank you
+10/7/26, 3:06 AM - 和约: I'm ready but the charges is much
+10/7/26, 3:06 AM - 和约: It feels like a new project
+10/7/26, 5:06 AM - Joshua caleb: Good morning ma 😊
+
+I understand ma. I can adjust the update to ₦50,000, covering the QR booking, returning-resident improvements, existing system fixes, broadcast issue and testing/deployment.
+
+I believe this keeps the update reasonable while addressing the improvements needed. 🙏
+10/8/26, 1:44 AM - 和约: Good morning, having busy days recently, the only new add on is the QR code and returning residents improvements , others exists but not functioning optimally
+
+I will pay 40k
+
+However I will like to know how the QR code will work because I'm particular about customer experience
+
+I'm seeing a scenario where a customer clicks the code and have the option of new book and extend or renew booking
+
+And each option will determine the forms and data memory available
+
+Please think it through with experience and suggest how best
+10/8/26, 2:03 AM - 和约: I will like a brief meeting as I have some items to discuss about the site <This message was edited>
+10/8/26, 2:39 AM - 和约: This message was deleted
+10/8/26, 5:18 AM - Joshua caleb: Good morning ma 😊
+
+Yes ma, I understand. The QR and returning-resident flow will be the new additions, while I'll also look into the existing issues you mentioned.
+
+I'd be happy to have the brief meeting so we can go through the QR experience and the other items you have in mind.
+
+What time would be convenient for you today, ma? I have students to teach mathematics during their break period, so I'd like to work around your schedule as well. 🙏 <This message was edited>
+10/8/26, 5:45 AM - 和约: Ok I will prepare tomorrow morning
+10/8/26, 5:45 AM - 和约: Between 9-11
+10/8/26, 5:45 AM - 和约: Is fine , any time in between
+10/8/26, 5:12 PM - Joshua caleb: Alright ma 😊 Tomorrow morning works. Let's meet at 10 AM, if that's convenient for you. Thank you ma 🙏
+10/9/26, 6:31 AM - Joshua caleb: Good morning ma 😊, how're you doing today ? just a quick heads regarding our meeting (call) today i'd be glad to know if it still works on your schedule .
+10/9/26, 2:06 PM - 和约: I'm sorry
+10/9/26, 2:06 PM - 和约: Had a busy day
+10/9/26, 2:07 PM - 和约: Can we do 9am tomorrow morning?
+10/9/26, 3:49 PM - Joshua caleb: Good evening, No problem ma 😊 Tomorrow at 9 AM works. Thank you for letting me know. I look forward to our discussion, ma. 🙏
+10/10/26, 3:57 AM - 和约: Good morning
+10/10/26, 3:57 AM - 和约: Hope you are ready
+10/10/26, 3:59 AM - 和约: 
+10/10/26, 4:00 AM - 和约: Hellooo
+10/10/26, 4:06 AM - 和约: I thought we planned for 9am?? You are not reachable
+10/10/26, 4:45 AM - 和约: The line was too bad
+10/10/26, 7:03 AM - 和约: 1: QR code for new and renew bookings  (max of three clicks)
+
+2: Notification for renewal and  check out (2days) prior ( server service)
+
+3: Broadcasting error on WhatsApp 
+
+5: Labeling of rooms
+
+6: Royalty for resident that have extended 5 times to have a 3% discount 
+
+7: House rules and welcome message not delivering via emails 
+
+8: The broadcast to be able to select the active resident and the checked out resident.
+
+9:Automated response from clients on the site.
+
+10: Occupied rooms numbers (Green) and Vacant rooms (Red)
+
+11: How did you hear about us on new booking (Google,Instagram, Tiktok,WhatsApp, Referral, Facebook, other
+10/10/26, 10:14 AM - Joshua caleb: Good afternoon ma😊
+
+Thank you for the detailed requirements. The agreed QR booking and returning-resident update remains ₦40,000, while the existing system issues will be fixed at no additional cost.
+
+For the six additional improvements discussed, the development fee will be ₦120,000, covering implementation, integration, testing and deployment. The estimated timeline is 5–7 working days.
+
+The total for everything will be ₦160,000, including the agreed QR package and additional features, with the existing fixes remaining free.
+
+Please let me know your thoughts, ma. 🙏
+10/12/26, 6:17 AM - Joshua caleb: Good morning ma 😊 Hope you had a lovely weekend. I'm just following up on the Hoj Hostel quotation I sent. Kindly let me know your thoughts when convenient, ma, so we can agree on the next steps. 🙏
+10/12/26, 1:03 PM - 和约: Good evening, ok, only that 160k is much, we will pay 120k for all improvement, we are a small business and this is almost the cost of building a new site
+10/12/26, 1:13 PM - Joshua caleb: Good evening ma 😊. I understand, and I appreciate your consideration. I can work with the ₦120,000 for the agreed improvements, alongside the QR booking package at ₦40,000 and the existing-system fixes at no additional cost.
+
+I'll ensure we keep the scope clear and prioritize the agreed features so we can deliver everything properly. Thank you ma 🙏
+10/12/26, 1:16 PM - 和约: What has changed here?
+10/12/26, 1:17 PM - 和约: And why are we separating the issues?
+10/12/26, 1:21 PM - Joshua caleb: I'm sorry for the confusion, ma. Nothing has changed in the requirements. I was only trying to distinguish the new improvements from the existing issues, not separate them unnecessarily. I understand you want everything discussed handled together. I'll keep the full scope in view so we're clear on what will be delivered for the agreed budget, ma. 🙏
+10/12/26, 1:23 PM - Joshua caleb: which means, the ₦120k covers everything we discussed, including the QR booking, all additional improvements, and fixing the existing issues at no extra cost. 🙏
+10/12/26, 1:29 PM - 和约: Ok
+10/12/26, 1:30 PM - 和约: That's ok
+10/12/26, 1:40 PM - 和约: we will progress within the week
+10/13/26, 5:27 AM - Joshua caleb: Good morning ma Alright , thank you. 🙏 Once payment is made, I'll proceed with the agreed improvements and keep you updated on the progress.
+10/19/26, 5:45 AM - Joshua caleb: Good morning, ma 😊. Hope you had a good weekend. I'm following up on our agreement and wanted to check when we can proceed. Thank you, ma. 🙏
+10/19/26, 1:06 PM - 和约: Yes we will commence by month end 🙏
+10/19/26, 1:10 PM - Joshua caleb: Alright ma, thank you for letting me know. I'll be ready to proceed once payment is made. 🙏
+10/28/26, 7:32 AM - 和约: Good morning
+I will like to proceed, hope you have not forgotten the expectations?
+10/28/26, 8:01 AM - Joshua caleb: Good afternoon, ma 😊. No, ma, I haven't forgotten. I remember all the agreed requirements, and the total is ₦120,000 for everything we discussed. Once payment is made, I'll proceed with the full scope as agreed. 🙏
+11/2/26, 10:17 AM - Joshua caleb: Good afternoon, ma. Just following up on the project. Please let me know if we're proceeding this week, so I can plan accordingly. Thank you, ma. 🙏
+11/3/26, 2:22 AM - 和约: Yes we are
+11/3/26, 2:22 AM - 和约: Good morning
+11/3/26, 2:22 AM - 和约: Please send your account so I advance
+11/3/26, 2:27 AM - Joshua caleb: Good morning, ma 😊
+
+Thank you, ma. Here are my account details:
+
+Moniepoint MFB
+Joshua Arinze Caleb
+9060990946
+
+Thank you, ma 🙏
+11/6/26, 9:18 AM - Joshua caleb: Good afternoon, ma 😊 how're you doing today ? Great . Just following up on the payment details I sent earlier. 
+Please let me know when I should expect the payment so I can schedule the work. Thank you, ma.
+11/11/26, 4:16 AM - Joshua caleb: Good morning ma 😊, how're you doing today? Great just tried to check up on you to see if everything is going fine on your end ? 🩶I hope all is well and ok ?
+11/11/26, 7:59 AM - 和约: Yes everything is fine
+11/11/26, 8:00 AM - 和约: Only that  I travelled and have not given much attention to businessI, our discussion is as agreed
+11/11/26, 8:01 AM - 和约: We will pick it up as soon as I get back🙏
+11/11/26, 8:22 AM - Joshua caleb: Alright ma, no problem at all 😊. I completely understand. Have a safe trip, ma. We'll pick things up whenever you're back. Thank you 🙏
+11/28/26, 1:22 AM - Joshua caleb: Good morning, ma 😊. I hope you're doing well. Just checking in to see how things are going and whether you're back. I wanted to follow up on our website improvement project and know when we can proceed. Thank you, ma 🙏
+11/28/26, 1:53 AM - 和约: Good morning
+11/28/26, 1:54 AM - 和约: The project was on my mind this morning
+11/28/26, 1:54 AM - 和约: We will work on it nxt week
+11/28/26, 1:54 AM - 和约: Thank you for following up
+11/28/26, 1:54 AM - 和约: Yes I'm back
+11/28/26, 1:55 AM - Joshua caleb: That's great, ma 😊. Welcome back! No problem at all. I'll be available next week so we can get everything moving. Thank you, ma 🙏
+11/29/26, 1:49 PM - 和约: Hello
+11/29/26, 1:50 PM - Joshua caleb: Good evening ma , 😊
+11/29/26, 1:50 PM - 和约: happy sunday, hope you have not forgotten the items we want to update, i will go ahead to make part payment of 100k
+11/29/26, 1:51 PM - 和约: please check if there is any good to have feature that we currently do not have
+11/29/26, 1:56 PM - Joshua caleb: Yes ma, I still have the requirements we discussed. I'll make sure the necessary updates and improvements are properly taken care of. I'll also bring in some of my own modern design touches to give the website a fresh, attractive look ahead of the Christmas season. I want the platform to feel more modern while keeping everything easy to use, ma. 😊
+11/29/26, 1:56 PM - 和约: <Media omitted>
+11/29/26, 1:57 PM - 和约: Thank you, i trust you.
+11/29/26, 3:40 PM - Joshua caleb: Thank you so much, ma. I've received the payment successfully. I truly appreciate your trust. I'll organise the work and make sure we carefully address the agreed requirements. I'll keep you updated as we make progress. Thank you, ma 🙏
+11/29/26, 3:41 PM - Joshua caleb: One more thing, ma. I noticed the WhatsApp broadcast feature hasn't been functioning properly. I suspect the access previously granted to me on the Meta Business Suite or connected WhatsApp Business account may have been changed. I'll need the necessary access restored so I can properly investigate and fix the issue.
+11/29/26, 3:48 PM - 和约: Ok but I didn't do anything to it, we can look at it again tomorrow at your convenience but not at night oo
+11/29/26, 3:48 PM - Joshua caleb: Alright ma sure i'll work on other things
+11/30/26, 4:56 PM - Joshua caleb: Good evening, ma 😊 how're you doing today ? . I'm pleased to let you know that all the requested HOJ Hostel website updates have been completed and deployed, including the QR booking system, returning resident features, loyalty discount, WhatsApp broadcasts, automated reminders, room management improvements, email notifications and automated replies.
+
+I've also given the website a fresh, modern Christmas-season design refresh.
+
+Everything is now live and ready for you to review. Thank you again for your trust, ma! 🙏🏽
+12/1/26, 1:17 PM - 和约: Ohh really? Ok pls give me tommorow to review and get back
+12/1/26, 1:17 PM - Joshua caleb: Good evening Alright ma 😊, 🙏🏽 please take your time
+12/2/26, 8:30 AM - 和约: How are you?
+
+Thank you for the fast attention and the site fresh look . I have the following observations:
+
+Hoj brand color are orange and gold, please use these colours. I will share our logo also for uniform branding
+
+Listing ; we have14 bed space not 15 bed .
+15 bed spaces in Hoj 1 doesn't exist , kindly delete it
+
+Site Customers support automamation: what happens after submitting the pop up message? Where does it go? How do we see it?
+
+Location: Hoj 2 is fully lunched and operational -kindly update 
+
+Hoj 3:  setup in progress
+Address: Golden Rays estate, Olokonla-Ajah, Lagos.
+
+HOJ Garden
+Address: Jubril estate, off DKk bstop,Ajah-Lagos
+
+Room labelling will come after the ongoing setup.
+
+
+How does the WhatsApp broadcast message dropped while you tested it? can you share the message?
+
+Notification of renewal : this is supposed to auto prompt 2 days to renewal, how does this work? Where will it go to ? email or Whatsapp
+
+I need a printable version of the QR code so we can keep at the reception
+12/2/26, 10:49 AM - Joshua caleb: Thank you, ma. Just to clarify:
+
+1. Customer Support: Website inquiries appear in your admin dashboard, with additional Telegram and email notifications.
+2. WhatsApp Broadcast: I'll share screenshots of the tested general announcement and personalised booking confirmation messages.
+3. Renewal Reminders: Automatic reminders are configured to go out 2 days before the due date through both WhatsApp and email.
+4. QR Code: It's downloadable from your admin dashboard. I'll also send you a printable copy for reception.
+
+I'll handle the remaining branding and location updates once I receive your logo.
+
+Thank you, ma. 😊
+12/2/26, 10:49 AM - Joshua caleb: <Media omitted>
+12/2/26, 10:50 AM - Joshua caleb: <Media omitted>
+12/2/26, 10:50 AM - Joshua caleb: <Media omitted>
+12/2/26, 3:12 PM - Joshua caleb: <Media omitted>
+12/2/26, 3:12 PM - Joshua caleb: <Media omitted>
+12/3/26, 5:47 PM - 和约: This is the logo, I will review and respond tomorrow, thank you for your patience
+12/3/26, 5:47 PM - 和约: <Media omitted>
+12/4/26, 10:28 AM - 和约: This message was deleted
+12/4/26, 10:47 AM - 和约: Good day: I have further reviewed and have the following observation:
+
+1. We need to have a guest registration option : only two lines for guest name and host then submit.
+2. The QR code should be on the booking page on main page and not the dashboard.
+3. Remove the write up (what happens next on the main page ) to make page look less busy
+4. Update page with our logo and colours (Black and Orange)
+5. The broadcast number is not our number, please change to 08145416775
+6. The customer support messages doesn't drop on the dash board but the sender gets an acknowledgement 👍, can the acknowledgement contain our number?08145416775
+7. We do not get notification of site booking, ( I think it was dropping via email before)
+8. Vacant rooms still shows 0 when any is occupied, it doesn't update based on the room occupancy
+please delete the listing of 15 rooms , we don't have that.

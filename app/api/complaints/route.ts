@@ -38,16 +38,16 @@ export async function POST(request: Request) {
                     to: effectiveEmail,
                     subject: `Issue Report Received (${complaint.category}) — HOJ Hostel`,
                     html: `
-                        <div style="font-family:Arial,sans-serif;max-width:600px;margin:0 auto;padding:24px;background:#14352b;color:#f7f1ea;border-radius:16px;">
-                            <h1 style="color:#c9a15a;font-size:22px;margin-bottom:16px;">Maintenance &amp; Support Report Logged</h1>
+                        <div style="font-family:Arial,sans-serif;max-width:600px;margin:0 auto;padding:24px;background:#111111;color:#f7f1ea;border-radius:16px;">
+                            <h1 style="color:#FF5A00;font-size:22px;margin-bottom:16px;">Maintenance &amp; Support Report Logged</h1>
                             <p style="font-size:15px;line-height:1.6;">Dear ${effectiveName},</p>
                             <p style="font-size:15px;line-height:1.6;">We have received your report regarding <strong>"${subject}"</strong> at <strong>${houseLabel}</strong>.</p>
-                            <div style="background:rgba(255,255,255,0.08);padding:16px;border-radius:12px;margin:20px 0;border-left:4px solid #c9a15a;">
+                            <div style="background:rgba(255,255,255,0.08);padding:16px;border-radius:12px;margin:20px 0;border-left:4px solid #FF5A00;">
                                 <p style="margin:0;font-size:14px;line-height:1.6;"><strong>Category:</strong> ${complaint.category}<br/><strong>Status:</strong> Open — Assigned to Management</p>
                             </div>
                             <p style="font-size:14px;line-height:1.6;">Our facility team has been notified and will attend to this promptly. For urgent matters, you can also reach the front desk via WhatsApp.</p>
                             <div style="margin:18px 0;">
-                                <a href="{{WHATSAPP_LINK}}" style="background:#c9a15a;color:#0e2820;font-weight:bold;padding:12px 24px;border-radius:30px;text-decoration:none;display:inline-block;font-size:14px;">Contact Front Desk</a>
+                                <a href="{{WHATSAPP_LINK}}" style="background:#FF5A00;color:#000000;font-weight:bold;padding:12px 24px;border-radius:30px;text-decoration:none;display:inline-block;font-size:14px;">Contact Front Desk</a>
                             </div>
                         </div>
                     `,

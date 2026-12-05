@@ -99,7 +99,7 @@ export default function AdminGalleryPage() {
     <div>
       <div className="flex justify-between items-center mb-8">
         <div>
-          <span className="inline-block text-xs font-bold uppercase tracking-widest text-[#e0660f] mb-1">
+          <span className="inline-block text-xs font-bold uppercase tracking-widest text-[#E04600] mb-1">
             Media &amp; Photography
           </span>
           <h1 className="font-display text-3xl text-[#111111]">Gallery Management</h1>

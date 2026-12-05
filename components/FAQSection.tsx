@@ -76,7 +76,7 @@ export default function FAQSection() {
   return (
     <section className="scroll-mt-24" id="faq">
       <div className="mb-8">
-        <span className="inline-block text-xs font-bold uppercase tracking-widest text-[#e0660f] mb-2">
+        <span className="inline-block text-xs font-bold uppercase tracking-widest text-[#E04600] mb-2">
           Helpful Information
         </span>
         <h2 className="font-display text-3xl md:text-4xl text-[#111111] tracking-tight mb-2">

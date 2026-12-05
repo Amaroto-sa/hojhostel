@@ -367,7 +367,7 @@ export default function BroadcastClient({
           <div className="hidden lg:block">
             <div className="bg-white rounded-2xl border border-[#ddd3c6] p-6 shadow-sm sticky top-24">
               <h3 className="text-[#111111] font-display font-semibold text-lg mb-4 flex items-center gap-2">
-                <MessageSquare size={18} className="text-[#e0660f]" /> WhatsApp Preview
+                <MessageSquare size={18} className="text-[#E04600]" /> WhatsApp Preview
               </h3>
 
               <div className="bg-[#efeae2] rounded-xl p-4 min-h-[260px] relative overflow-hidden shadow-inner flex flex-col justify-end border border-[#ddd3c6]">

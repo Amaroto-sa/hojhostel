@@ -79,7 +79,7 @@ export default function AdminEmailsPage() {
     <div>
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 gap-4">
         <div>
-          <span className="inline-block text-xs font-bold uppercase tracking-widest text-[#e0660f] mb-1">
+          <span className="inline-block text-xs font-bold uppercase tracking-widest text-[#E04600] mb-1">
             Automated Templates
           </span>
           <h1 className="font-display text-3xl text-[#111111]">Mailing &amp; Emails</h1>
@@ -140,7 +140,7 @@ export default function AdminEmailsPage() {
                   onClick={() => setSettings({ ...settings, house_rules: DEFAULT_HOUSE_RULES })}
                   className="text-xs px-3.5 py-1.5 rounded-full bg-[#111111] text-white hover:bg-[#000000] transition flex items-center gap-1 font-semibold"
                 >
-                  <Sparkles size={12} className="text-[#ff7a1a]" /> Insert Default House Rules
+                  <Sparkles size={12} className="text-[#FF5A00]" /> Insert Default House Rules
                 </button>
               )}
             </div>

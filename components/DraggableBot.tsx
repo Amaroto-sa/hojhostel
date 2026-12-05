@@ -111,7 +111,7 @@ export default function DraggableBot() {
             <X size={16} />
           </button>
           <div className="flex gap-3 items-start mb-4 relative z-10">
-            <div className="w-11 h-11 rounded-full bg-[#111111] flex items-center justify-center text-[#ff7a1a] shrink-0">
+            <div className="w-11 h-11 rounded-full bg-[#111111] flex items-center justify-center text-[#FF5A00] shrink-0">
               <Bot size={22} />
             </div>
             <div className="pt-0.5">
@@ -172,7 +172,7 @@ export default function DraggableBot() {
 
       <div
         onClick={() => setIsOpen(!isOpen)}
-        className="w-14 h-14 rounded-2xl bg-[#111111] border border-[#ff7a1a]/50 shadow-lg flex items-center justify-center text-[#ff7a1a] hover:bg-[#000000] transition-all cursor-pointer z-50 float-right self-end"
+        className="w-14 h-14 rounded-2xl bg-[#111111] border border-[#FF5A00]/50 shadow-lg flex items-center justify-center text-[#FF5A00] hover:bg-[#000000] transition-all cursor-pointer z-50 float-right self-end"
       >
         {isOpen ? <X size={24} /> : <Bot size={28} />}
       </div>

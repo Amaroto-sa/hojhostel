@@ -96,11 +96,11 @@ export default function AdminSecurityPage() {
   return (
     <div>
       <div className="mb-8">
-        <span className="inline-block text-xs font-bold uppercase tracking-widest text-[#e0660f] mb-1">
+        <span className="inline-block text-xs font-bold uppercase tracking-widest text-[#E04600] mb-1">
           Admin Credentials
         </span>
         <h1 className="font-display text-3xl text-[#111111] flex items-center gap-3">
-          <ShieldCheck className="text-[#e0660f]" size={30} /> Security Settings
+          <ShieldCheck className="text-[#E04600]" size={30} /> Security Settings
         </h1>
         <p className="text-[#57534e] text-sm mt-1">
           Manage your admin profile, email address, and account password.
@@ -234,7 +234,7 @@ export default function AdminSecurityPage() {
               <button
                 type="submit"
                 disabled={saving}
-                className="mt-4 px-6 py-3 rounded-full bg-[#ff7a1a] hover:bg-[#d6b06c] text-[#000000] font-bold transition-colors flex items-center gap-2 disabled:opacity-50 text-sm"
+                className="mt-4 px-6 py-3 rounded-full bg-[#FF5A00] hover:bg-[#FFB400] text-[#000000] font-bold transition-colors flex items-center gap-2 disabled:opacity-50 text-sm"
               >
                 <Lock size={16} /> Update Password
               </button>

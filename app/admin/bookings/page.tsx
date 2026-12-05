@@ -137,7 +137,7 @@ export default function AdminBookingsPage() {
     <div>
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 gap-4">
         <div>
-          <span className="inline-block text-xs font-bold uppercase tracking-widest text-[#e0660f] mb-1">
+          <span className="inline-block text-xs font-bold uppercase tracking-widest text-[#E04600] mb-1">
             Reservations &amp; Renewals
           </span>
           <h1 className="font-display text-3xl text-[#111111]">Booking Management</h1>
@@ -167,7 +167,7 @@ export default function AdminBookingsPage() {
               placeholder="Search bookings..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full bg-white border border-[#ddd3c6] rounded-xl pl-10 pr-4 py-2 text-sm text-[#1c1917] font-medium focus:outline-none focus:border-[#111111] transition-all placeholder:text-[#5d6a63]/75"
+              className="w-full bg-white border border-[#ddd3c6] rounded-xl pl-10 pr-4 py-2 text-sm text-[#1c1917] font-medium focus:outline-none focus:border-[#111111] transition-all placeholder:text-[#6B625A]/75"
             />
           </div>
 
@@ -212,7 +212,7 @@ export default function AdminBookingsPage() {
                     <h3 className="font-display font-bold text-lg text-[#111111]">
                       {booking.residentName}
                     </h3>
-                    <span className="text-xs font-mono text-[#e0660f] font-bold tracking-wider">
+                    <span className="text-xs font-mono text-[#E04600] font-bold tracking-wider">
                       #{booking.id.substring(booking.id.length - 8).toUpperCase()}
                     </span>
                     {booking.bookingType === "RENEWAL" && (
@@ -320,7 +320,7 @@ export default function AdminBookingsPage() {
                         href={booking.idDocumentUrl}
                         target="_blank"
                         rel="noreferrer"
-                        className="text-[#111111] font-bold hover:text-[#e0660f] underline flex items-center gap-1 text-xs mb-1"
+                        className="text-[#111111] font-bold hover:text-[#E04600] underline flex items-center gap-1 text-xs mb-1"
                       >
                         <Eye size={12} /> View Document
                       </a>

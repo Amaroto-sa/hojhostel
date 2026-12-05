@@ -33,3 +33,19 @@
 - WhatsApp webhook has no signature verification.
 - Rotate every credential that was shared in chat or inside the zip.
 - Confirm Vercel plan (Hobby is non-commercial).
+
+---
+
+# Round 3: brand colours, hero, page transition
+
+- **Palette:** electric orange `#FF5A00` + gold `#FFB400` (deep orange `#E04600` for hovers). Applied across 47 files; green-tinted greys/shadows removed. Tokens live in `app/globals.css` and `tailwind.config.ts` (`hoj-orange`, `hoj-gold`).
+- **Display font:** Fraunces -> Bricolage Grotesque (one change to `--serif`, so every `font-display` heading updates).
+- **Hero rewritten (`app/page.tsx`):** one solid black layer instead of photo + 2 gradients + translucent cards; Christmas badge, emoji pills and 4 buttons removed. Headline now uses the real lowest weekly price; the right side is the photo plus a LIVE "Open beds right now" panel (same source as /availability). No stock-photo fallback: if no hero image or gallery photo exists, only the availability panel shows. Set `hero_image_url` in Settings or upload gallery photos.
+- **Page transition (`app/template.tsx`):** orange-to-gold wipe + content ease-in on in-site navigation only. Skipped on first load, in /admin, and with reduced-motion.
+- Hero load animation is CSS-only and respects reduced-motion.
+- Not run through `next build` here (no network). Run a Preview deploy and check /, /book, /availability on a phone.
+
+## Fix: MAINTENANCE no longer overwritten
+A listing marked MAINTENANCE by admin was silently reset to AVAILABLE/LIMITED/OCCUPIED by
+`GET /api/listings`, resident check-out/renew (`api/residents/[id]`, 2 places) and booking
+approve/cancel (`api/bookings/[id]`, 2 places). All five now keep MAINTENANCE and only update the `occupied` count.

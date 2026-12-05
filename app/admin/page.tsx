@@ -127,7 +127,7 @@ export default async function AdminDashboardOverview() {
 
   return (
     <div>
-      <span className="inline-block text-xs font-bold uppercase tracking-widest text-[#e0660f] mb-1">
+      <span className="inline-block text-xs font-bold uppercase tracking-widest text-[#E04600] mb-1">
         Management Overview
       </span>
       <h1 className="font-display text-3xl md:text-4xl mb-2 text-[#111111]">Admin Dashboard</h1>
@@ -189,7 +189,7 @@ export default async function AdminDashboardOverview() {
           </div>
           <Link
             href="/admin/listings"
-            className="text-xs font-bold text-[#111111] hover:text-[#e0660f] underline"
+            className="text-xs font-bold text-[#111111] hover:text-[#E04600] underline"
           >
             Room Map →
           </Link>
@@ -202,7 +202,7 @@ export default async function AdminDashboardOverview() {
             </p>
             <Link
               href="/admin/bookings"
-              className="text-xs font-bold text-[#111111] hover:text-[#e0660f] underline"
+              className="text-xs font-bold text-[#111111] hover:text-[#E04600] underline"
             >
               Bookings
             </Link>
@@ -243,7 +243,7 @@ export default async function AdminDashboardOverview() {
             </Link>
             <Link
               href="/admin/broadcast"
-              className="px-3.5 py-2 rounded-full bg-[#ff7a1a] hover:bg-[#d6b06c] text-[#000000] text-xs font-bold transition-colors"
+              className="px-3.5 py-2 rounded-full bg-[#FF5A00] hover:bg-[#FFB400] text-[#000000] text-xs font-bold transition-colors"
             >
               Broadcast
             </Link>
@@ -258,7 +258,7 @@ export default async function AdminDashboardOverview() {
               <h2 className="font-display text-xl text-[#111111]">Recent Pending Bookings</h2>
               <Link
                 href="/admin/bookings"
-                className="text-sm font-semibold text-[#111111] hover:text-[#e0660f] underline"
+                className="text-sm font-semibold text-[#111111] hover:text-[#E04600] underline"
               >
                 View all
               </Link>
@@ -322,7 +322,7 @@ export default async function AdminDashboardOverview() {
                 <h2 className="font-display text-xl text-[#111111]">Recent Inquiries</h2>
                 <Link
                   href="/admin/inquiries"
-                  className="text-sm font-semibold text-[#111111] hover:text-[#e0660f] underline"
+                  className="text-sm font-semibold text-[#111111] hover:text-[#E04600] underline"
                 >
                   View all
                 </Link>
@@ -335,7 +335,7 @@ export default async function AdminDashboardOverview() {
                       key={inq.id}
                       className={`p-4 rounded-xl border ${
                         inq.status === "UNREAD"
-                          ? "border-[#ff7a1a] bg-[#f7f1ea]"
+                          ? "border-[#FF5A00] bg-[#f7f1ea]"
                           : "border-[#ddd3c6] bg-white"
                       }`}
                     >
@@ -368,7 +368,7 @@ export default async function AdminDashboardOverview() {
                 <h2 className="font-display text-xl text-[#111111]">Expected Check-Ins</h2>
                 <Link
                   href="/admin/bookings"
-                  className="text-sm font-semibold text-[#111111] hover:text-[#e0660f] underline"
+                  className="text-sm font-semibold text-[#111111] hover:text-[#E04600] underline"
                 >
                   View all
                 </Link>
@@ -429,7 +429,7 @@ export default async function AdminDashboardOverview() {
             <h2 className="font-display text-xl text-[#111111]">Upcoming Due Dates</h2>
             <Link
               href="/admin/residents"
-              className="text-sm font-semibold text-[#111111] hover:text-[#e0660f] underline"
+              className="text-sm font-semibold text-[#111111] hover:text-[#E04600] underline"
             >
               View all
             </Link>
@@ -472,7 +472,7 @@ export default async function AdminDashboardOverview() {
                       </span>
                       <Link
                         href="/admin/residents"
-                        className="text-xs font-bold text-[#111111] hover:text-[#e0660f]"
+                        className="text-xs font-bold text-[#111111] hover:text-[#E04600]"
                       >
                         Manage &rarr;
                       </Link>
@@ -512,13 +512,13 @@ function StatCard({
     <div
       className={`p-6 rounded-2xl border ${
         showAlert
-          ? "border-[#ff7a1a] bg-[#111111] text-white"
+          ? "border-[#FF5A00] bg-[#111111] text-white"
           : "border-[#ddd3c6] bg-white text-[#1c1917]"
       } relative overflow-hidden flex flex-col justify-center shadow-sm`}
     >
       <h3
         className={`text-xs font-bold uppercase tracking-wider mb-1 ${
-          showAlert ? "text-[#ff7a1a]" : "text-[#57534e]"
+          showAlert ? "text-[#FF5A00]" : "text-[#57534e]"
         }`}
       >
         {title}
@@ -535,7 +535,7 @@ function StatCard({
         {description}
       </p>
       {showAlert && (
-        <div className="absolute top-4 right-4 w-3 h-3 rounded-full bg-[#ff7a1a] animate-pulse" />
+        <div className="absolute top-4 right-4 w-3 h-3 rounded-full bg-[#FF5A00] animate-pulse" />
       )}
     </div>
   );

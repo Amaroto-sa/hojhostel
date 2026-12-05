@@ -271,7 +271,7 @@ export default function AdminListingsPage() {
     <div>
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 gap-4">
         <div>
-          <span className="inline-block text-xs font-bold uppercase tracking-widest text-[#e0660f] mb-1">
+          <span className="inline-block text-xs font-bold uppercase tracking-widest text-[#E04600] mb-1">
             Property &amp; Room Inventory
           </span>
           <h1 className="font-display text-3xl text-[#111111]">
@@ -634,7 +634,7 @@ export default function AdminListingsPage() {
                   >
                     <td className="py-4 px-5">
                       <div className="flex items-center gap-2">
-                        {l.isFeatured && <Star size={14} className="text-[#e0660f]" />}
+                        {l.isFeatured && <Star size={14} className="text-[#E04600]" />}
                         <span className="font-semibold text-[#111111]">{l.title}</span>
                       </div>
                       <span className="text-xs text-[#57534e]">{l.type.replace(/_/g, " ")}</span>

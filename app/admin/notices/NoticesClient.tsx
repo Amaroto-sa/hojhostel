@@ -41,7 +41,7 @@ export default function NoticesClient({ initialNotices }: { initialNotices: any[
     <div>
       <div className="flex flex-wrap justify-between items-center gap-4 mb-8">
         <div>
-          <span className="inline-block text-xs font-bold uppercase tracking-widest text-[#e0660f] mb-1">
+          <span className="inline-block text-xs font-bold uppercase tracking-widest text-[#E04600] mb-1">
             Resident Dashboard Alerts
           </span>
           <h1 className="font-display text-3xl text-[#111111]">Broadcast Notices</h1>
@@ -152,7 +152,7 @@ export default function NoticesClient({ initialNotices }: { initialNotices: any[
                 <Globe size={14} className="text-[#111111]" /> Global
               </span>
               <span className="flex items-center gap-1.5">
-                <ShieldAlert size={14} className="text-[#e0660f]" /> {n.type}
+                <ShieldAlert size={14} className="text-[#E04600]" /> {n.type}
               </span>
               <span>{new Date(n.createdAt).toLocaleDateString()}</span>
             </div>

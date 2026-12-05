@@ -52,18 +52,18 @@ export default function Navbar() {
         <div className="mx-auto w-[min(1200px,100%-2rem)] py-2 flex flex-wrap items-center justify-between gap-3">
           <ul className="flex flex-wrap items-center gap-x-6 gap-y-1">
             <li className="hidden sm:flex items-center gap-1.5 text-[#e9e2d6]">
-              <MapPin size={14} className="text-[#ff7a1a] shrink-0" />
+              <MapPin size={14} className="text-[#FF5A00] shrink-0" />
               <span>Olokonla, Ajah, Lagos State</span>
             </li>
             <li className="flex items-center gap-1.5">
-              <Phone size={14} className="text-[#ff7a1a] shrink-0" />
-              <a href={`tel:+${whatsapp}`} className="hover:text-[#ff7a1a] transition-colors">
+              <Phone size={14} className="text-[#FF5A00] shrink-0" />
+              <a href={`tel:+${whatsapp}`} className="hover:text-[#FF5A00] transition-colors">
                 {formattedPhone}
               </a>
             </li>
             <li className="hidden md:flex items-center gap-1.5">
-              <Mail size={14} className="text-[#ff7a1a] shrink-0" />
-              <a href={`mailto:${contactEmail}`} className="hover:text-[#ff7a1a] transition-colors">
+              <Mail size={14} className="text-[#FF5A00] shrink-0" />
+              <a href={`mailto:${contactEmail}`} className="hover:text-[#FF5A00] transition-colors">
                 {contactEmail}
               </a>
             </li>
@@ -71,17 +71,17 @@ export default function Navbar() {
 
           <ul className="flex flex-wrap items-center gap-3 sm:gap-4">
             <li>
-              <Link href={sectionLink("about")} className="hover:text-[#ff7a1a] transition-colors">
+              <Link href={sectionLink("about")} className="hover:text-[#FF5A00] transition-colors">
                 About Us
               </Link>
             </li>
-            <li className="border-l border-[#4b6a5f] pl-3 sm:pl-4">
-              <Link href={sectionLink("faq")} className="hover:text-[#ff7a1a] transition-colors">
+            <li className="border-l border-[#5A4F46] pl-3 sm:pl-4">
+              <Link href={sectionLink("faq")} className="hover:text-[#FF5A00] transition-colors">
                 FAQ
               </Link>
             </li>
-            <li className="border-l border-[#4b6a5f] pl-3 sm:pl-4">
-              <Link href={sectionLink("contact")} className="hover:text-[#ff7a1a] transition-colors">
+            <li className="border-l border-[#5A4F46] pl-3 sm:pl-4">
+              <Link href={sectionLink("contact")} className="hover:text-[#FF5A00] transition-colors">
                 Contact Us
               </Link>
             </li>
@@ -93,7 +93,7 @@ export default function Navbar() {
                       ? "/admin"
                       : "/dashboard"
                   }
-                  className="border border-[#6f8b80] hover:border-[#ff7a1a] hover:text-[#ff7a1a] rounded-full px-3.5 py-1 inline-flex items-center gap-1.5 font-medium transition-colors"
+                  className="border border-[#8A7F73] hover:border-[#FF5A00] hover:text-[#FF5A00] rounded-full px-3.5 py-1 inline-flex items-center gap-1.5 font-medium transition-colors"
                 >
                   <User size={13} />
                   {session.user?.role === "ADMIN" || session.user?.role === "SUPER_ADMIN"
@@ -105,7 +105,7 @@ export default function Navbar() {
               <li>
                 <Link
                   href="/login"
-                  className="border border-[#6f8b80] hover:border-[#ff7a1a] hover:text-[#ff7a1a] rounded-full px-3.5 py-1 inline-flex items-center gap-1.5 font-medium transition-colors"
+                  className="border border-[#8A7F73] hover:border-[#FF5A00] hover:text-[#FF5A00] rounded-full px-3.5 py-1 inline-flex items-center gap-1.5 font-medium transition-colors"
                 >
                   <User size={13} />
                   Resident Login
@@ -161,7 +161,7 @@ export default function Navbar() {
                     className={`block px-4 py-2 rounded-full font-medium text-[0.94rem] transition-colors ${
                       item.active
                         ? "bg-[#111111] text-white font-semibold"
-                        : "text-[#1c1917] hover:text-[#e0660f] hover:bg-[#111111]/5"
+                        : "text-[#1c1917] hover:text-[#E04600] hover:bg-[#111111]/5"
                     }`}
                   >
                     {item.label}
@@ -264,7 +264,7 @@ export default function Navbar() {
               <Link
                 href="/book?mode=renew"
                 onClick={() => setIsOpen(false)}
-                className="inline-flex items-center justify-center gap-2 rounded-full font-semibold py-3 px-5 bg-[#ff7a1a] text-[#000000]"
+                className="inline-flex items-center justify-center gap-2 rounded-full font-semibold py-3 px-5 bg-[#FF5A00] text-[#000000]"
               >
                 <RefreshCw size={16} />
                 Extend / Renew Stay

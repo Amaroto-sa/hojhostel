@@ -68,7 +68,7 @@ export default function AdminSidebar({ session, logoUrl }: AdminSidebarProps) {
       {/* Mobile Top Bar */}
       <div className="admin-sidebar lg:hidden fixed top-0 left-0 right-0 z-50 bg-[#111111] border-b border-[#000000] px-5 py-3.5 flex items-center justify-between text-white">
         <Link href="/" className="flex items-center gap-3">
-          <div className="w-9 h-9 rounded-xl border border-[#ff7a1a]/40 flex items-center justify-center bg-[#000000] overflow-hidden">
+          <div className="w-9 h-9 rounded-xl border border-[#FF5A00]/40 flex items-center justify-center bg-[#000000] overflow-hidden">
             {logoUrl && !imageError ? (
               <img
                 src={logoUrl}
@@ -77,20 +77,20 @@ export default function AdminSidebar({ session, logoUrl }: AdminSidebarProps) {
                 onError={() => setImageError(true)}
               />
             ) : (
-              <span className="font-display font-bold text-[#ff7a1a] text-xs">HOJ</span>
+              <span className="font-display font-bold text-[#FF5A00] text-xs">HOJ</span>
             )}
           </div>
           <div>
             <span className="font-display text-white text-sm font-semibold block leading-none">
               HOJ HOSTEL
             </span>
-            <small className="text-[10px] text-[#ff7a1a] font-medium">Admin Console</small>
+            <small className="text-[10px] text-[#FF5A00] font-medium">Admin Console</small>
           </div>
         </Link>
         <button
           type="button"
           onClick={() => setIsOpen(!isOpen)}
-          className="p-2 rounded-xl bg-[#000000] border border-[#ff7a1a]/30 text-white hover:bg-[#000000]/80 transition"
+          className="p-2 rounded-xl bg-[#000000] border border-[#FF5A00]/30 text-white hover:bg-[#000000]/80 transition"
         >
           {isOpen ? <X size={20} /> : <Menu size={20} />}
         </button>
@@ -114,9 +114,9 @@ export default function AdminSidebar({ session, logoUrl }: AdminSidebarProps) {
         `}
       >
         {/* Logo Section */}
-        <div className="p-6 pb-5 border-b border-[#2b5245]">
+        <div className="p-6 pb-5 border-b border-[#2A2420]">
           <Link href="/" className="flex items-center gap-3 group">
-            <div className="w-[46px] h-[46px] rounded-xl border border-[#ff7a1a]/40 flex items-center justify-center relative overflow-hidden bg-[#000000] shrink-0">
+            <div className="w-[46px] h-[46px] rounded-xl border border-[#FF5A00]/40 flex items-center justify-center relative overflow-hidden bg-[#000000] shrink-0">
               {logoUrl && !imageError ? (
                 <img
                   src={logoUrl}
@@ -125,14 +125,14 @@ export default function AdminSidebar({ session, logoUrl }: AdminSidebarProps) {
                   onError={() => setImageError(true)}
                 />
               ) : (
-                <span className="font-display font-bold text-[#ff7a1a] text-base">HOJ</span>
+                <span className="font-display font-bold text-[#FF5A00] text-base">HOJ</span>
               )}
             </div>
             <div className="min-w-0">
-              <strong className="font-display text-white text-base block group-hover:text-[#ff7a1a] transition-colors leading-tight">
+              <strong className="font-display text-white text-base block group-hover:text-[#FF5A00] transition-colors leading-tight">
                 HOJ HOSTEL
               </strong>
-              <small className="text-[#ff7a1a] text-xs font-medium flex items-center gap-1 mt-0.5">
+              <small className="text-[#FF5A00] text-xs font-medium flex items-center gap-1 mt-0.5">
                 Admin Console <ExternalLink size={11} />
               </small>
             </div>
@@ -151,7 +151,7 @@ export default function AdminSidebar({ session, logoUrl }: AdminSidebarProps) {
                   flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-150 group
                   ${
                     isActive
-                      ? "bg-[#ff7a1a] text-[#000000] font-bold shadow-md"
+                      ? "bg-[#FF5A00] text-[#000000] font-bold shadow-md"
                       : "text-[#e9e2d6] hover:bg-[#000000]/60 hover:text-white font-medium"
                   }
                 `}
@@ -161,7 +161,7 @@ export default function AdminSidebar({ session, logoUrl }: AdminSidebarProps) {
                   className={
                     isActive
                       ? "text-[#000000]"
-                      : "text-[#ff7a1a] opacity-90 group-hover:opacity-100"
+                      : "text-[#FF5A00] opacity-90 group-hover:opacity-100"
                   }
                 />
                 <span className="text-sm">{item.label}</span>
@@ -171,9 +171,9 @@ export default function AdminSidebar({ session, logoUrl }: AdminSidebarProps) {
         </nav>
 
         {/* User / Sign Out */}
-        <div className="p-5 border-t border-[#2b5245] mt-auto">
-          <div className="mb-3 px-3.5 py-2.5 rounded-xl bg-[#000000] border border-[#2b5245]">
-            <p className="text-[10px] text-[#ff7a1a] uppercase tracking-widest font-bold mb-0.5">
+        <div className="p-5 border-t border-[#2A2420] mt-auto">
+          <div className="mb-3 px-3.5 py-2.5 rounded-xl bg-[#000000] border border-[#2A2420]">
+            <p className="text-[10px] text-[#FF5A00] uppercase tracking-widest font-bold mb-0.5">
               Signed In As
             </p>
             <p className="text-white text-xs font-semibold truncate">{adminName}</p>

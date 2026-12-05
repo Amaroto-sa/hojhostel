@@ -80,7 +80,7 @@ export default async function BroadcastPage() {
   return (
     <div className="w-full max-w-7xl mx-auto">
       <div className="mb-8">
-        <span className="inline-block text-xs font-bold uppercase tracking-widest text-[#e0660f] mb-1">
+        <span className="inline-block text-xs font-bold uppercase tracking-widest text-[#E04600] mb-1">
           Meta Cloud API
         </span>
         <h1 className="text-3xl font-display font-bold text-[#111111] mb-2">

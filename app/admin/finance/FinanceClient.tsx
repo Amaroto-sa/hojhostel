@@ -53,7 +53,7 @@ export default function FinanceClient({
     <div>
       <div className="flex flex-wrap justify-between items-center gap-4 mb-8">
         <div>
-          <span className="inline-block text-xs font-bold uppercase tracking-widest text-[#e0660f] mb-1">
+          <span className="inline-block text-xs font-bold uppercase tracking-widest text-[#E04600] mb-1">
             Accounting &amp; Ledger
           </span>
           <h1 className="font-display text-3xl text-[#111111]">Finance &amp; Net Profit</h1>
@@ -94,9 +94,9 @@ export default function FinanceClient({
             ₦{totalExpenses.toLocaleString()}
           </p>
         </div>
-        <div className="glass p-6 border-l-4 border-l-[#ff7a1a]">
+        <div className="glass p-6 border-l-4 border-l-[#FF5A00]">
           <div className="flex items-center gap-3 mb-2">
-            <DollarSign className="text-[#e0660f]" size={20} />
+            <DollarSign className="text-[#E04600]" size={20} />
             <h3 className="text-[#57534e] font-bold text-xs uppercase tracking-wider">
               Net Profit
             </h3>

@@ -97,18 +97,18 @@ export function bookingSubmisionEmail(customerName: string, houseName: string, c
   return {
     subject: "Booking Request Received - HOJ Hostel",
     html: `
-      <div style="font-family:Arial,sans-serif;max-width:600px;margin:0 auto;padding:24px;background:#0a0a0c;color:#f5f5f7;border-radius:16px;border:1px solid rgba(255,122,26,0.1);">
-        <h1 style="color:#ff7a1a;font-size:24px;margin-bottom:20px;">Reservation Request Received</h1>
+      <div style="font-family:Arial,sans-serif;max-width:600px;margin:0 auto;padding:24px;background:#0a0a0c;color:#f5f5f7;border-radius:16px;border:1px solid rgba(255,90,0,0.1);">
+        <h1 style="color:#FF5A00;font-size:24px;margin-bottom:20px;">Reservation Request Received</h1>
         <p style="font-size:16px;line-height:1.6;">Hi ${customerName},</p>
         <p style="font-size:16px;line-height:1.6;">Your single bed space reservation request at <strong>${houseName}</strong> has been safely received by House of Jesse Hostel.</p>
-        ${bookingRef ? `<p style="font-size:15px;color:#ff7a1a;margin-top:0;"><strong>Booking Reference:</strong> ${bookingRef}</p>` : ''}
+        ${bookingRef ? `<p style="font-size:15px;color:#FF5A00;margin-top:0;"><strong>Booking Reference:</strong> ${bookingRef}</p>` : ''}
         <div style="background:rgba(255,255,255,0.05);padding:20px;border-radius:12px;margin:24px 0;">
           <p style="margin:0;font-size:14px;color:#b1b1ba;">Next Steps:</p>
           <p style="margin:8px 0 0;font-size:15px;color:#ececf0;line-height:1.6;">${messageHtml}</p>
         </div>
         <p style="font-size:14px;color:#b1b1ba;">If you have any urgent questions, reach out via WhatsApp:</p>
         <div style="margin:16px 0;">
-          <a href="{{WHATSAPP_LINK}}" style="background:#ff7a1a;color:#111;font-weight:bold;padding:12px 24px;border-radius:30px;text-decoration:none;display:inline-block;font-size:14px;">Chat on WhatsApp</a>
+          <a href="{{WHATSAPP_LINK}}" style="background:#FF5A00;color:#111;font-weight:bold;padding:12px 24px;border-radius:30px;text-decoration:none;display:inline-block;font-size:14px;">Chat on WhatsApp</a>
         </div>
         <hr style="border:none;border-top:1px solid rgba(255,255,255,0.1);margin:24px 0;" />
         <p style="color:#666;font-size:12px;">House of Jesse / HOJ Hostel &nbsp;|&nbsp; Ajah, Lagos</p>
@@ -124,13 +124,13 @@ export function adminBookingNotificationEmail(details: any) {
     subject: `[NEW BOOKING] ${customerName} - ${listingTitle}`,
     html: `
       <div style="font-family:Arial,sans-serif;max-width:600px;margin:0 auto;padding:24px;color:#333;background:#f9f9fb;border:1px solid #e1e1e8;border-radius:16px;">
-        <h1 style="color:#ff7a1a;font-size:20px;margin-bottom:16px;">New Booking Alert 📍</h1>
+        <h1 style="color:#FF5A00;font-size:20px;margin-bottom:16px;">New Booking Alert 📍</h1>
         
         <div style="background:#fff;padding:20px;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,0.05);margin-bottom:20px;">
           <h2 style="font-size:16px;border-bottom:1px solid #f0f0f4;padding-bottom:10px;margin-bottom:16px;color:#111;">Resident Information</h2>
           <table style="width:100%;font-size:14px;line-height:2.0;">
             <tr><td style="color:#666;width:140px;">Name:</td><td><strong>${customerName}</strong></td></tr>
-            ${details.bookingRef ? `<tr><td style="color:#666;">Booking Ref:</td><td><strong style="color:#ff7a1a;font-family:monospace;">${details.bookingRef}</strong></td></tr>` : ''}
+            ${details.bookingRef ? `<tr><td style="color:#666;">Booking Ref:</td><td><strong style="color:#FF5A00;font-family:monospace;">${details.bookingRef}</strong></td></tr>` : ''}
             <tr><td style="color:#666;">Email:</td><td>${customerEmail} ${isVerified ? '✅ (Verified)' : '❌ (Not Verified)'}</td></tr>
             <tr><td style="color:#666;">Phone:</td><td>${residentPhone}</td></tr>
             <tr><td style="color:#666;">Emergency:</td><td>${emergencyContact} (${emergencyRel})</td></tr>
@@ -144,7 +144,7 @@ export function adminBookingNotificationEmail(details: any) {
             <tr><td style="color:#666;">Hostel Location:</td><td>${houseName}</td></tr>
             <tr><td style="color:#666;">Check-in Date:</td><td>${new Date(checkInDate).toDateString()}</td></tr>
             <tr><td style="color:#666;">Duration:</td><td>${durationCount} ${duration.toLowerCase()}</td></tr>
-            <tr><td style="color:#666;">Total Amount:</td><td><strong style="color:#ff7a1a;font-size:16px;">₦${totalPrice.toLocaleString()}</strong></td></tr>
+            <tr><td style="color:#666;">Total Amount:</td><td><strong style="color:#FF5A00;font-size:16px;">₦${totalPrice.toLocaleString()}</strong></td></tr>
           </table>
         </div>
 
@@ -208,11 +208,11 @@ export function bookingStatusEmail(customerName: string, status: string, customT
     subject: `Booking ${status} - HOJ Hostel`,
     html: `
       <div style="font-family:Arial,sans-serif;max-width:600px;margin:0 auto;padding:24px;background:#0a0a0c;color:#f5f5f7;border-radius:16px;">
-        <h1 style="color:#ff7a1a;">Booking Update</h1>
+        <h1 style="color:#FF5A00;">Booking Update</h1>
         <p>Hi ${customerName},</p>
-        <p>Your booking has been <strong style="color:#ff7a1a;">${status.toLowerCase()}</strong>.</p>
+        <p>Your booking has been <strong style="color:#FF5A00;">${status.toLowerCase()}</strong>.</p>
         ${messageHtml}
-        <p>Contact us on WhatsApp: <a href='{{WHATSAPP_LINK}}' style='color:#ff7a1a;'>{{WHATSAPP_NUMBER}}</a></p>
+        <p>Contact us on WhatsApp: <a href='{{WHATSAPP_LINK}}' style='color:#FF5A00;'>{{WHATSAPP_NUMBER}}</a></p>
         <hr style="border-color:rgba(255,255,255,0.1);margin:20px 0;" />
         <p style="color:#b1b1ba;font-size:13px;">House of Jesse / HOJ Hostel</p>
       </div>
@@ -225,13 +225,13 @@ export function welcomeEmail(customerName: string, houseRules: string) {
     subject: "Welcome to HOJ Hostel!",
     html: `
       <div style="font-family:Arial,sans-serif;max-width:600px;margin:0 auto;padding:24px;background:#0a0a0c;color:#f5f5f7;border-radius:16px;">
-        <h1 style="color:#ff7a1a;">Welcome to House of Jesse!</h1>
+        <h1 style="color:#FF5A00;">Welcome to House of Jesse!</h1>
         <p>Hi ${customerName},</p>
         <p>We are excited to have you at HOJ Hostel. Below are the house rules for your stay:</p>
         <div style="background:rgba(255,255,255,0.06);padding:16px;border-radius:12px;margin:16px 0;">
           ${houseRules || "<p>House rules will be provided by the management team.</p>"}
         </div>
-        <p>For any questions or concerns, contact us via WhatsApp: <a href='{{WHATSAPP_LINK}}' style='color:#ff7a1a;'>{{WHATSAPP_NUMBER}}</a></p>
+        <p>For any questions or concerns, contact us via WhatsApp: <a href='{{WHATSAPP_LINK}}' style='color:#FF5A00;'>{{WHATSAPP_NUMBER}}</a></p>
         <hr style="border-color:rgba(255,255,255,0.1);margin:20px 0;" />
         <p style="color:#b1b1ba;font-size:13px;">House of Jesse / HOJ Hostel</p>
       </div>
@@ -244,15 +244,15 @@ export function verificationEmail(customerName: string, verifyUrl: string) {
     subject: "Verify your email — HOJ Hostel",
     html: `
       <div style="font-family:Arial,sans-serif;max-width:600px;margin:0 auto;padding:24px;background:#0a0a0c;color:#f5f5f7;border-radius:16px;">
-        <h1 style="color:#ff7a1a;">Verify Your Email</h1>
+        <h1 style="color:#FF5A00;">Verify Your Email</h1>
         <p>Hi ${customerName},</p>
         <p>Thanks for registering with HOJ Hostel. Please verify your email address by clicking the button below to activate your account.</p>
         <div style="text-align:center;margin:32px 0;">
-          <a href="${verifyUrl}" style="background:#ff7a1a;color:#111;font-weight:bold;padding:14px 32px;border-radius:12px;text-decoration:none;display:inline-block;font-size:15px;">Verify Email Address</a>
+          <a href="${verifyUrl}" style="background:#FF5A00;color:#111;font-weight:bold;padding:14px 32px;border-radius:12px;text-decoration:none;display:inline-block;font-size:15px;">Verify Email Address</a>
         </div>
         <p style="color:#b1b1ba;font-size:13px;">This link expires in <strong style="color:#f5f5f7;">24 hours</strong>. If you did not register, you can safely ignore this email.</p>
         <hr style="border-color:rgba(255,255,255,0.1);margin:20px 0;" />
-        <p style="color:#b1b1ba;font-size:13px;">House of Jesse / HOJ Hostel &nbsp;|&nbsp; <a href="{{WHATSAPP_LINK}}" style="color:#ff7a1a;">{{WHATSAPP_NUMBER}}</a></p>
+        <p style="color:#b1b1ba;font-size:13px;">House of Jesse / HOJ Hostel &nbsp;|&nbsp; <a href="{{WHATSAPP_LINK}}" style="color:#FF5A00;">{{WHATSAPP_NUMBER}}</a></p>
       </div>
     `,
   };

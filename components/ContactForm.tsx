@@ -109,7 +109,7 @@ export default function ContactForm() {
       </div>
 
       <div className="mb-7">
-        <span className="inline-block text-xs font-bold uppercase tracking-widest text-[#e0660f] mb-1">
+        <span className="inline-block text-xs font-bold uppercase tracking-widest text-[#E04600] mb-1">
           Direct Message
         </span>
         <h3 className="font-display text-2xl mb-1.5 text-[#111111]">Send us a Message</h3>
@@ -128,7 +128,7 @@ export default function ContactForm() {
               type="text"
               required
               placeholder="John Doe"
-              className="w-full bg-[#f7f1ea] border border-[#ddd3c6] rounded-xl px-4 py-3 text-[#1c1917] font-medium focus:outline-none focus:border-[#111111] transition-all placeholder:text-[#5d6a63]/70"
+              className="w-full bg-[#f7f1ea] border border-[#ddd3c6] rounded-xl px-4 py-3 text-[#1c1917] font-medium focus:outline-none focus:border-[#111111] transition-all placeholder:text-[#6B625A]/70"
               value={formData.name}
               onChange={(e) => setFormData({ ...formData, name: e.target.value })}
             />
@@ -141,7 +141,7 @@ export default function ContactForm() {
               type="email"
               required
               placeholder="john@example.com"
-              className="w-full bg-[#f7f1ea] border border-[#ddd3c6] rounded-xl px-4 py-3 text-[#1c1917] font-medium focus:outline-none focus:border-[#111111] transition-all placeholder:text-[#5d6a63]/70"
+              className="w-full bg-[#f7f1ea] border border-[#ddd3c6] rounded-xl px-4 py-3 text-[#1c1917] font-medium focus:outline-none focus:border-[#111111] transition-all placeholder:text-[#6B625A]/70"
               value={formData.email}
               onChange={(e) => setFormData({ ...formData, email: e.target.value })}
             />
@@ -156,7 +156,7 @@ export default function ContactForm() {
             <input
               type="tel"
               placeholder="+234..."
-              className="w-full bg-[#f7f1ea] border border-[#ddd3c6] rounded-xl px-4 py-3 text-[#1c1917] font-medium focus:outline-none focus:border-[#111111] transition-all placeholder:text-[#5d6a63]/70"
+              className="w-full bg-[#f7f1ea] border border-[#ddd3c6] rounded-xl px-4 py-3 text-[#1c1917] font-medium focus:outline-none focus:border-[#111111] transition-all placeholder:text-[#6B625A]/70"
               value={formData.phone}
               onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
             />
@@ -169,7 +169,7 @@ export default function ContactForm() {
               type="text"
               required
               placeholder="Room Inquiry"
-              className="w-full bg-[#f7f1ea] border border-[#ddd3c6] rounded-xl px-4 py-3 text-[#1c1917] font-medium focus:outline-none focus:border-[#111111] transition-all placeholder:text-[#5d6a63]/70"
+              className="w-full bg-[#f7f1ea] border border-[#ddd3c6] rounded-xl px-4 py-3 text-[#1c1917] font-medium focus:outline-none focus:border-[#111111] transition-all placeholder:text-[#6B625A]/70"
               value={formData.subject}
               onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
             />
@@ -184,7 +184,7 @@ export default function ContactForm() {
             required
             rows={4}
             placeholder="Tell us how we can help you..."
-            className="w-full bg-[#f7f1ea] border border-[#ddd3c6] rounded-xl px-4 py-3 text-[#1c1917] font-medium focus:outline-none focus:border-[#111111] transition-all placeholder:text-[#5d6a63]/70 resize-none"
+            className="w-full bg-[#f7f1ea] border border-[#ddd3c6] rounded-xl px-4 py-3 text-[#1c1917] font-medium focus:outline-none focus:border-[#111111] transition-all placeholder:text-[#6B625A]/70 resize-none"
             value={formData.message}
             onChange={(e) => setFormData({ ...formData, message: e.target.value })}
           />

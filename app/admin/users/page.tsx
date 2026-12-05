@@ -66,14 +66,14 @@ export default function AdminUsersPage() {
   const roleColors: Record<string, string> = {
     CUSTOMER: "text-[#111111] bg-[#f7f1ea] border border-[#ddd3c6]",
     ADMIN: "text-blue-800 bg-blue-50 border border-blue-300",
-    SUPER_ADMIN: "text-amber-900 bg-[#ff7a1a]/25 border border-[#ff7a1a]",
+    SUPER_ADMIN: "text-amber-900 bg-[#FF5A00]/25 border border-[#FF5A00]",
   };
 
   return (
     <div>
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 gap-4">
         <div>
-          <span className="inline-block text-xs font-bold uppercase tracking-widest text-[#e0660f] mb-1">
+          <span className="inline-block text-xs font-bold uppercase tracking-widest text-[#E04600] mb-1">
             Accounts &amp; Permissions
           </span>
           <h1 className="font-display text-3xl text-[#111111]">Registered Users</h1>

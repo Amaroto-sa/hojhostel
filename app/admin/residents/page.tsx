@@ -221,7 +221,7 @@ export default function AdminResidentsPage() {
     <div>
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-8">
         <div>
-          <span className="inline-block text-xs font-bold uppercase tracking-widest text-[#e0660f] mb-1">
+          <span className="inline-block text-xs font-bold uppercase tracking-widest text-[#E04600] mb-1">
             Occupancy &amp; Renewals
           </span>
           <h1 className="font-display text-3xl text-[#111111]">Resident Management</h1>
@@ -249,7 +249,7 @@ export default function AdminResidentsPage() {
               placeholder="Search residents or room..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full sm:w-[250px] bg-white border border-[#ddd3c6] rounded-xl pl-10 pr-4 py-2.5 text-sm text-[#1c1917] font-medium focus:outline-none focus:border-[#111111] transition-all placeholder:text-[#5d6a63]/75"
+              className="w-full sm:w-[250px] bg-white border border-[#ddd3c6] rounded-xl pl-10 pr-4 py-2.5 text-sm text-[#1c1917] font-medium focus:outline-none focus:border-[#111111] transition-all placeholder:text-[#6B625A]/75"
             />
           </div>
 
@@ -368,7 +368,7 @@ export default function AdminResidentsPage() {
                       <div className="flex items-center gap-2">
                         <span className="font-semibold text-[#111111]">{r.name}</span>
                         {isLoyaltyVip ? (
-                          <span className="inline-flex items-center gap-1 text-[10px] px-2 py-0.5 rounded-full bg-[#ff7a1a] text-[#000000] font-bold">
+                          <span className="inline-flex items-center gap-1 text-[10px] px-2 py-0.5 rounded-full bg-[#FF5A00] text-[#000000] font-bold">
                             <Award size={10} /> 3% VIP ({renewalsCount}x)
                           </span>
                         ) : renewalsCount > 0 ? (
@@ -381,7 +381,7 @@ export default function AdminResidentsPage() {
                         {r.phone} {r.email ? `· ${r.email}` : ""}
                       </span>
                       <br />
-                      <span className="text-xs text-[#5d6a63]">
+                      <span className="text-xs text-[#6B625A]">
                         {r.emergencyContact} ({r.emergencyRel})
                       </span>
                     </td>
@@ -628,13 +628,13 @@ export default function AdminResidentsPage() {
             <div className="bg-[#111111] text-white rounded-xl p-4 mb-6 space-y-1.5">
               <div className="flex items-center justify-between">
                 <span className="text-sm text-[#e9e2d6] font-medium">New Due Date</span>
-                <span className="text-[#ff7a1a] font-bold">{previewNewDueDate()}</span>
+                <span className="text-[#FF5A00] font-bold">{previewNewDueDate()}</span>
               </div>
               <div className="flex items-center justify-between text-sm">
                 <span className="text-[#e9e2d6]">Amount Due</span>
                 <div className="text-right">
                   {pricePreview.eligible && (
-                    <span className="text-xs text-[#ff7a1a] mr-2 font-semibold">
+                    <span className="text-xs text-[#FF5A00] mr-2 font-semibold">
                       (-₦{pricePreview.discount.toLocaleString()} 3% VIP)
                     </span>
                   )}

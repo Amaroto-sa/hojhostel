@@ -47,7 +47,7 @@ export default async function ReceiptPage({ params }: { params: { id: string } }
             <p className="text-[#57534e] text-sm">{contactEmail}</p>
           </div>
           <div className="text-right">
-            <h2 className="text-3xl font-display font-bold text-[#e0660f] tracking-wider">
+            <h2 className="text-3xl font-display font-bold text-[#E04600] tracking-wider">
               RECEIPT
             </h2>
             <p className="font-mono text-[#111111] font-bold mt-2">{receipt.receiptNumber}</p>
@@ -60,14 +60,14 @@ export default async function ReceiptPage({ params }: { params: { id: string } }
         {/* Info Grid */}
         <div className="grid grid-cols-2 gap-10 mb-8 border-b-2 border-[#ddd3c6] pb-8">
           <div>
-            <h3 className="text-xs uppercase text-[#e0660f] font-bold tracking-wider mb-2">
+            <h3 className="text-xs uppercase text-[#E04600] font-bold tracking-wider mb-2">
               Billed To
             </h3>
             <p className="font-bold text-[#111111] text-lg">{clientName}</p>
             <p className="text-[#57534e] text-sm">{clientEmail}</p>
           </div>
           <div className="text-right">
-            <h3 className="text-xs uppercase text-[#e0660f] font-bold tracking-wider mb-2">
+            <h3 className="text-xs uppercase text-[#E04600] font-bold tracking-wider mb-2">
               Payment Details
             </h3>
             <p className="text-[#57534e] text-sm">

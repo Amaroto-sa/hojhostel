@@ -45,7 +45,7 @@ export default function ComplaintsAdminPage() {
     <div className="pb-10">
       <div className="flex justify-between items-center mb-8">
         <div>
-          <span className="inline-block text-xs font-bold uppercase tracking-widest text-[#e0660f] mb-1">
+          <span className="inline-block text-xs font-bold uppercase tracking-widest text-[#E04600] mb-1">
             Maintenance &amp; Support
           </span>
           <h1 className="font-display text-3xl text-[#111111]">Complaints &amp; Issues</h1>
@@ -90,7 +90,7 @@ export default function ComplaintsAdminPage() {
                     </span>
                   </div>
                   <h2 className="text-xl font-display font-bold text-[#111111]">{c.subject}</h2>
-                  <p className="text-xs text-[#e0660f] mt-1 font-bold uppercase tracking-wider">
+                  <p className="text-xs text-[#E04600] mt-1 font-bold uppercase tracking-wider">
                     {c.category}
                   </p>
                 </div>
@@ -122,7 +122,7 @@ export default function ComplaintsAdminPage() {
 
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 text-xs border-t border-[#ddd3c6] pt-5">
                 <div className="flex items-center gap-3">
-                  <div className="w-8 h-8 rounded-lg bg-[#111111] flex items-center justify-center text-[#ff7a1a]">
+                  <div className="w-8 h-8 rounded-lg bg-[#111111] flex items-center justify-center text-[#FF5A00]">
                     <AlertCircle size={14} />
                   </div>
                   <div>
@@ -135,7 +135,7 @@ export default function ComplaintsAdminPage() {
                   </div>
                 </div>
                 <div className="flex items-center gap-3">
-                  <div className="w-8 h-8 rounded-lg bg-[#111111] flex items-center justify-center text-[#ff7a1a]">
+                  <div className="w-8 h-8 rounded-lg bg-[#111111] flex items-center justify-center text-[#FF5A00]">
                     <Home size={14} />
                   </div>
                   <div>
@@ -148,7 +148,7 @@ export default function ComplaintsAdminPage() {
                   </div>
                 </div>
                 <div className="flex items-center gap-3">
-                  <div className="w-8 h-8 rounded-lg bg-[#111111] flex items-center justify-center text-[#ff7a1a]">
+                  <div className="w-8 h-8 rounded-lg bg-[#111111] flex items-center justify-center text-[#FF5A00]">
                     <Phone size={14} />
                   </div>
                   <div>
@@ -159,7 +159,7 @@ export default function ComplaintsAdminPage() {
                   </div>
                 </div>
                 <div className="flex items-center gap-3">
-                  <div className="w-8 h-8 rounded-lg bg-[#111111] flex items-center justify-center text-[#ff7a1a]">
+                  <div className="w-8 h-8 rounded-lg bg-[#111111] flex items-center justify-center text-[#FF5A00]">
                     <Clock size={14} />
                   </div>
                   <div>

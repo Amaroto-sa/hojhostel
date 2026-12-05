@@ -47,7 +47,7 @@ export default function AdminGuestsPage() {
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
         <div>
           <h1 className="font-display text-3xl font-bold text-[#111111] flex items-center gap-2">
-            <UserCheck className="text-[#e0660f]" /> Guest Register
+            <UserCheck className="text-[#E04600]" /> Guest Register
           </h1>
           <p className="text-[#57534e] text-sm mt-1">
             Visitors who signed in at reception at <code>/guest</code>. Today: <b>{todayCount}</b>

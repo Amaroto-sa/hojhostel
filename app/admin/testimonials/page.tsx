@@ -71,7 +71,7 @@ export default function AdminTestimonialsPage() {
     <div>
       <div className="flex flex-wrap justify-between items-center gap-4 mb-8">
         <div>
-          <span className="inline-block text-xs font-bold uppercase tracking-widest text-[#e0660f] mb-1">
+          <span className="inline-block text-xs font-bold uppercase tracking-widest text-[#E04600] mb-1">
             Resident Reviews
           </span>
           <h1 className="font-display text-3xl text-[#111111]">Testimonials</h1>
@@ -138,7 +138,7 @@ export default function AdminTestimonialsPage() {
                 type="button"
                 key={n}
                 onClick={() => setForm({ ...form, rating: n })}
-                className={`text-xl ${n <= form.rating ? "text-[#e0660f]" : "text-gray-300"}`}
+                className={`text-xl ${n <= form.rating ? "text-[#E04600]" : "text-gray-300"}`}
               >
                 ★
               </button>
@@ -204,7 +204,7 @@ export default function AdminTestimonialsPage() {
                   )}
                 </div>
                 <p className="text-sm text-[#1c1917] mb-2">{t.content}</p>
-                <div className="text-[#e0660f] text-sm">
+                <div className="text-[#E04600] text-sm">
                   {"★".repeat(t.rating)}
                   {"☆".repeat(5 - t.rating)}
                 </div>

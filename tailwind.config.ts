@@ -10,10 +10,12 @@ const config: Config = {
         extend: {
             colors: {
                 hoj: {
-                    green: "#111111",
+                    green: "#0B0907",
                     deep: "#000000",
-                    gold: "#ff7a1a",
-                    goldDark: "#e0660f",
+                    gold: "#FFB400",
+                    goldDark: "#E09A00",
+                    orange: "#FF5A00",
+                    orangeDeep: "#E04600",
                     cream: "#f7f1ea",
                     ink: "#1c1917",
                     muted: "#57534e",
@@ -33,9 +35,9 @@ const config: Config = {
                     muted: "#57534e"
                 },
                 orange: {
-                    DEFAULT: "#ff7a1a",
-                    2: "#e0660f",
-                    soft: "rgba(255,122,26,0.15)"
+                    DEFAULT: "#FF5A00",
+                    2: "#E04600",
+                    soft: "rgba(255,90,0,0.15)"
                 }
             },
             fontFamily: {
@@ -44,7 +46,7 @@ const config: Config = {
                 serif: ["var(--serif)"],
             },
             boxShadow: {
-                glow: "0 10px 30px rgba(255,122,26,0.28)",
+                glow: "0 10px 30px rgba(255,90,0,0.28)",
                 card: "0 25px 70px rgba(0,0,0,0.35)",
             },
             backgroundImage: {

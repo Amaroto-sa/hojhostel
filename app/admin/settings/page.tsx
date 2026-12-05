@@ -105,7 +105,7 @@ export default function AdminSettingsPage() {
     <div>
       <div className="flex flex-wrap justify-between items-center gap-4 mb-8">
         <div>
-          <span className="inline-block text-xs font-bold uppercase tracking-widest text-[#e0660f] mb-1">
+          <span className="inline-block text-xs font-bold uppercase tracking-widest text-[#E04600] mb-1">
             Global Configuration
           </span>
           <h1 className="font-display text-3xl text-[#111111]">Site Settings</h1>

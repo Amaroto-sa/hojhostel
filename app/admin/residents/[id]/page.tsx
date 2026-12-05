@@ -32,7 +32,7 @@ export default async function ResidentDetailPage({ params }: { params: { id: str
         </h1>
         <Link
           href="/admin/residents"
-          className="text-[#111111] font-semibold hover:text-[#e0660f] underline"
+          className="text-[#111111] font-semibold hover:text-[#E04600] underline"
         >
           Return to Residents
         </Link>
@@ -75,7 +75,7 @@ export default async function ResidentDetailPage({ params }: { params: { id: str
         {/* Left Col: Info */}
         <div className="lg:col-span-1 space-y-6">
           <div className="glass p-6">
-            <div className="w-16 h-16 rounded-full bg-[#111111] border border-[#ff7a1a]/40 flex items-center justify-center text-2xl font-display font-bold text-[#ff7a1a] mb-4">
+            <div className="w-16 h-16 rounded-full bg-[#111111] border border-[#FF5A00]/40 flex items-center justify-center text-2xl font-display font-bold text-[#FF5A00] mb-4">
               {resident.name.charAt(0).toUpperCase()}
             </div>
             <h2 className="text-xl font-display font-bold text-[#111111] mb-2">
@@ -126,7 +126,7 @@ export default async function ResidentDetailPage({ params }: { params: { id: str
                     href={resident.booking.idDocumentUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="text-[#111111] hover:text-[#e0660f] underline text-sm font-bold"
+                    className="text-[#111111] hover:text-[#E04600] underline text-sm font-bold"
                   >
                     View Document
                   </a>
@@ -140,7 +140,7 @@ export default async function ResidentDetailPage({ params }: { params: { id: str
         <div className="lg:col-span-2 space-y-8">
           <div className="glass p-6">
             <h3 className="flex items-center gap-2 font-display text-xl text-[#111111] mb-6">
-              <Calendar size={20} className="text-[#e0660f]" />
+              <Calendar size={20} className="text-[#E04600]" />
               Renewal History
             </h3>
 
@@ -179,7 +179,7 @@ export default async function ResidentDetailPage({ params }: { params: { id: str
 
           <div className="glass p-6">
             <h3 className="flex items-center gap-2 font-display text-xl text-[#111111] mb-6">
-              <FileText size={20} className="text-[#e0660f]" />
+              <FileText size={20} className="text-[#E04600]" />
               Receipts
             </h3>
 
@@ -210,7 +210,7 @@ export default async function ResidentDetailPage({ params }: { params: { id: str
                         </td>
                         <td className="py-3 px-4 text-[#1c1917]">
                           <span className="block font-medium">{receipt.description}</span>
-                          <span className="text-[10px] uppercase font-bold text-[#e0660f]">
+                          <span className="text-[10px] uppercase font-bold text-[#E04600]">
                             {receipt.type}
                           </span>
                         </td>

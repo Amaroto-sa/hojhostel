@@ -100,7 +100,7 @@ export default function AdminInquiries() {
     <div>
       <div className="flex flex-wrap justify-between items-center gap-4 mb-8">
         <div>
-          <span className="inline-block text-xs font-bold uppercase tracking-widest text-[#e0660f] mb-1">
+          <span className="inline-block text-xs font-bold uppercase tracking-widest text-[#E04600] mb-1">
             Contact Form Messages
           </span>
           <h1 className="text-3xl font-display text-[#111111] mb-1">Website Inquiries</h1>
@@ -109,7 +109,7 @@ export default function AdminInquiries() {
           </p>
         </div>
         <div className="bg-white border border-[#ddd3c6] px-4 py-2 rounded-full text-xs text-[#111111] font-bold flex items-center gap-2 shadow-sm">
-          <Mail size={14} className="text-[#e0660f]" />
+          <Mail size={14} className="text-[#E04600]" />
           Total: {inquiries.length}
         </div>
       </div>
@@ -148,17 +148,17 @@ export default function AdminInquiries() {
                       {inquiry.name}
                     </span>
                     <span className="flex items-center gap-1.5 font-medium">
-                      <Mail size={14} className="text-[#e0660f]" />
+                      <Mail size={14} className="text-[#E04600]" />
                       {inquiry.email}
                     </span>
                     {inquiry.phone && (
                       <span className="flex items-center gap-1.5 font-medium">
-                        <Phone size={14} className="text-[#e0660f]" />
+                        <Phone size={14} className="text-[#E04600]" />
                         {inquiry.phone}
                       </span>
                     )}
                     <span className="flex items-center gap-1.5">
-                      <Calendar size={14} className="text-[#e0660f]" />
+                      <Calendar size={14} className="text-[#E04600]" />
                       {new Date(inquiry.createdAt).toLocaleString()}
                     </span>
                   </div>
@@ -225,7 +225,7 @@ export default function AdminInquiries() {
             </button>
 
             <h2 className="font-display text-2xl text-[#111111] mb-4 flex items-center gap-2">
-              <Reply size={22} className="text-[#e0660f]" /> Reply via Email
+              <Reply size={22} className="text-[#E04600]" /> Reply via Email
             </h2>
 
             <div className="bg-[#f7f1ea] border border-[#ddd3c6] rounded-xl p-4 mb-6 space-y-2 text-sm">

@@ -79,11 +79,11 @@ export default function AdminQrPage() {
   return (
     <div>
       <div className="mb-8 print:hidden">
-        <span className="inline-block text-xs font-bold uppercase tracking-widest text-[#e0660f] mb-1">
+        <span className="inline-block text-xs font-bold uppercase tracking-widest text-[#E04600] mb-1">
           3-Click Self-Service
         </span>
         <h1 className="font-display text-3xl text-[#111111] flex items-center gap-3">
-          <QrCode className="text-[#e0660f]" /> Reception QR Code Generator
+          <QrCode className="text-[#E04600]" /> Reception QR Code Generator
         </h1>
         <p className="text-[#57534e] text-sm mt-1">
           Print and display at reception so guests can book or renew their stay in 3 clicks.
@@ -168,7 +168,7 @@ export default function AdminQrPage() {
                 onClick={handleCopy}
                 className="px-4 py-2.5 rounded-xl bg-[#111111] hover:bg-[#000000] text-white text-xs font-bold flex items-center gap-1.5 transition"
               >
-                {copied ? <Check size={14} className="text-[#ff7a1a]" /> : <Copy size={14} />}
+                {copied ? <Check size={14} className="text-[#FF5A00]" /> : <Copy size={14} />}
                 {copied ? "Copied" : "Copy"}
               </button>
             </div>
@@ -185,7 +185,7 @@ export default function AdminQrPage() {
             <button
               type="button"
               onClick={() => window.print()}
-              className="flex-1 py-3 px-4 rounded-full bg-[#ff7a1a] hover:bg-[#d6b06c] text-[#000000] font-bold text-sm flex items-center justify-center gap-2 transition-colors"
+              className="flex-1 py-3 px-4 rounded-full bg-[#FF5A00] hover:bg-[#FFB400] text-[#000000] font-bold text-sm flex items-center justify-center gap-2 transition-colors"
             >
               <Printer size={16} /> Print Poster
             </button>
@@ -194,7 +194,7 @@ export default function AdminQrPage() {
 
         {/* Printable Reception Poster */}
         <div className="bg-white text-[#1c1917] rounded-3xl p-8 md:p-10 shadow-xl text-center border border-[#ddd3c6] print:shadow-none print:border-none print:mx-auto">
-          <div className="inline-block px-4 py-1 rounded-full bg-[#111111] text-[#ff7a1a] font-bold text-xs uppercase tracking-widest mb-4">
+          <div className="inline-block px-4 py-1 rounded-full bg-[#111111] text-[#FF5A00] font-bold text-xs uppercase tracking-widest mb-4">
             House of Jesse Hostel
           </div>
           <h2 className="font-display text-3xl font-bold tracking-tight text-[#111111] mb-2">
